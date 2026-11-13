@@ -1,0 +1,272 @@
+{% extends 'vendors/base_vendor.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Inventory Management" %} - ShopSense Vendor Portal{% endblock %}
+
+{% block vendor_content %}
+<!-- Page Banner -->
+<div class="vp-page-banner">
+    <div>
+        <h1 class="vp-page-title">{% trans "Inventory Management" %}</h1>
+        <p class="vp-page-subtitle">
+            {% trans "Monitor stock levels, set low-stock thresholds, and adjust inventory quantities in real time." %}
+        </p>
+    </div>
+    <div class="vp-page-actions">
+        <a href="{% url 'vendors:product_list' %}" class="btn btn-outline btn-sm">
+            <i data-lucide="package" style="width: 16px; height: 16px;"></i>
+            {% trans "Manage Products" %}
+        </a>
+        <a href="{% url 'vendors:product_create' %}" class="btn btn-primary btn-sm">
+            <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+            {% trans "Add New Product" %}
+        </a>
+    </div>
+</div>
+
+<!-- Stock Health KPI Cards -->
+<div class="vp-kpi-grid">
+    <div class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Tracked SKUs" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-navy">
+                <i data-lucide="boxes" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value">{{ counts.total_skus }}</div>
+        <div class="vp-kpi-sub">
+            <span>{% trans "active inventory items" %}</span>
+        </div>
+    </div>
+
+    <div class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Total Units in Stock" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-blue">
+                <i data-lucide="layers" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value">{{ counts.total_units }}</div>
+        <div class="vp-kpi-sub">
+            <span>{% trans "available for order delivery" %}</span>
+        </div>
+    </div>
+
+    <a href="{% url 'vendors:inventory_list' %}?filter=low_stock" class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Low-Stock Alerts" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-amber">
+                <i data-lucide="alert-triangle" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value" style="color: #D97706;">{{ counts.low_stock }}</div>
+        <div class="vp-kpi-sub">
+            <span>{% trans "approaching safety threshold" %}</span>
+        </div>
+    </a>
+
+    <a href="{% url 'vendors:inventory_list' %}?filter=out_of_stock" class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Out of Stock" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-red">
+                <i data-lucide="x-circle" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value" style="color: #DC2626;">{{ counts.out_of_stock }}</div>
+        <div class="vp-kpi-sub">
+            <span>{% trans "requires immediate restocking" %}</span>
+        </div>
+    </a>
+</div>
+
+<!-- Tabs & Search Row -->
+<div class="vp-tabs-row">
+    <a href="{% url 'vendors:inventory_list' %}" class="vp-tab-pill {% if not current_filter %}active{% endif %}">
+        {% trans "All Inventory" %}
+        <span class="vp-tab-count">{{ counts.total_skus }}</span>
+    </a>
+    <a href="{% url 'vendors:inventory_list' %}?filter=low_stock" class="vp-tab-pill {% if current_filter == 'low_stock' %}active{% endif %}">
+        {% trans "Low Stock" %}
+        <span class="vp-tab-count">{{ counts.low_stock }}</span>
+    </a>
+    <a href="{% url 'vendors:inventory_list' %}?filter=out_of_stock" class="vp-tab-pill {% if current_filter == 'out_of_stock' %}active{% endif %}">
+        {% trans "Out of Stock" %}
+        <span class="vp-tab-count">{{ counts.out_of_stock }}</span>
+    </a>
+    <a href="{% url 'vendors:inventory_list' %}?filter=in_stock" class="vp-tab-pill {% if current_filter == 'in_stock' %}active{% endif %}">
+        {% trans "In Stock" %}
+        <span class="vp-tab-count">{{ counts.in_stock }}</span>
+    </a>
+</div>
+
+<!-- Search Input -->
+<div class="vp-filter-card">
+    <form method="get" action="{% url 'vendors:inventory_list' %}" class="vp-filter-row">
+        {% if current_filter %}
+        <input type="hidden" name="filter" value="{{ current_filter }}">
+        {% endif %}
+        <div class="vp-filter-inputs">
+            <div style="position: relative; min-width: 280px; flex: 1;">
+                <input type="text" name="search" value="{{ current_search }}" placeholder="{% trans 'Search inventory by product name or SKU...' %}" class="form-input" style="padding-left: 36px;">
+                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94A3B8;"></i>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">
+                <i data-lucide="search" style="width: 14px; height: 14px;"></i>
+                {% trans "Search" %}
+            </button>
+            {% if current_search %}
+            <a href="{% url 'vendors:inventory_list' %}{% if current_filter %}?filter={{ current_filter }}{% endif %}" class="btn btn-outline btn-sm">
+                {% trans "Clear" %}
+            </a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Inventory Table -->
+<div class="vp-card">
+    <div class="vp-table-wrap">
+        <table class="vp-table">
+            <thead>
+                <tr>
+                    <th style="min-width: 260px;">{% trans "Product & SKU" %}</th>
+                    <th>{% trans "Category" %}</th>
+                    <th>{% trans "Stock Level" %}</th>
+                    <th>{% trans "Threshold" %}</th>
+                    <th>{% trans "Stock Status" %}</th>
+                    <th style="min-width: 220px; text-align: right;">{% trans "Quick Stock Adjustment" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inv in inventories %}
+                <tr>
+                    <!-- Product info with thumbnail -->
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="vp-thumb-box">
+                                {% with inv.product.images.first as primary_img %}
+                                {% if primary_img and primary_img.image %}
+                                <img src="{{ primary_img.image.url }}" alt="{{ inv.product.name }}" class="vp-thumb-img">
+                                {% else %}
+                                <i data-lucide="package" style="width: 22px; height: 22px; color: #94A3B8;"></i>
+                                {% endif %}
+                                {% endwith %}
+                            </div>
+                            <div style="min-width: 0;">
+                                <a href="{% url 'vendors:product_edit' pk=inv.product.pk %}" style="font-weight: 700; color: #111827; text-decoration: none;" class="hover-underline">
+                                    {{ inv.product.name }}
+                                </a>
+                                <div style="font-size: 0.75rem; color: #64748B; margin-top: 2px;">
+                                    SKU: <code>{{ inv.product.sku }}</code> &bull; ${{ inv.product.price|floatformat:2 }}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Category -->
+                    <td>
+                        <span style="font-size: 0.8125rem; color: #475569;">
+                            {{ inv.product.category.name|default:"-" }}
+                        </span>
+                    </td>
+
+                    <!-- Current Quantity -->
+                    <td>
+                        <span style="font-weight: 800; font-size: 1.1rem; color: #111827;">
+                            {{ inv.quantity }}
+                        </span>
+                        <span style="font-size: 0.75rem; color: #64748B; display: block;">
+                            {% trans "units" %}
+                        </span>
+                    </td>
+
+                    <!-- Threshold -->
+                    <td>
+                        <span style="font-size: 0.875rem; color: #64748B;">
+                            &le; {{ inv.low_stock_threshold }} {% trans "units" %}
+                        </span>
+                    </td>
+
+                    <!-- Stock Status Badge -->
+                    <td>
+                        {% if inv.is_out_of_stock or inv.product.status == 'OUT_OF_STOCK' %}
+                        <span class="vp-stock-badge vp-stock-out">
+                            <i data-lucide="x-circle" style="width: 12px; height: 12px;"></i>
+                            {% trans "Out of Stock" %}
+                        </span>
+                        {% elif inv.is_low_stock %}
+                        <span class="vp-stock-badge vp-stock-low">
+                            <i data-lucide="alert-triangle" style="width: 12px; height: 12px;"></i>
+                            {% trans "Low Stock" %}
+                        </span>
+                        {% else %}
+                        <span class="vp-stock-badge vp-stock-in">
+                            <i data-lucide="check" style="width: 12px; height: 12px;"></i>
+                            {% trans "Healthy" %}
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Quick Stock Update Form -->
+                    <td style="text-align: right;">
+                        <form method="post" action="{% url 'vendors:inventory_update' pk=inv.pk %}" style="display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end;">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="{{ inv.quantity }}" min="0" class="form-input" style="width: 80px; padding: 4px 8px; font-size: 0.875rem;" title="{% trans 'Units in stock' %}">
+                            <button type="submit" class="btn btn-primary btn-sm" style="padding: 5px 10px; font-size: 0.8125rem;">
+                                {% trans "Save" %}
+                            </button>
+                            <a href="{% url 'vendors:product_edit' pk=inv.product.pk %}" class="btn btn-outline btn-sm" title="{% trans 'Full Edit' %}" style="padding: 5px 8px;">
+                                <i data-lucide="edit-2" style="width: 13px; height: 13px;"></i>
+                            </a>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div class="vp-empty-state">
+                            <div class="vp-empty-icon">
+                                <i data-lucide="boxes" style="width: 32px; height: 32px;"></i>
+                            </div>
+                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #111827; margin: 0 0 4px;">
+                                {% trans "No inventory records found" %}
+                            </h3>
+                            <p style="color: #64748B; font-size: 0.875rem;">
+                                {% trans "Your inventory quantities will be populated as you add products." %}
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid #E5E7EB; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.8125rem; color: #64748B;">
+            {% trans "Showing" %} {{ page_obj.start_index }} - {{ page_obj.end_index }} {% trans "of" %} {{ paginator.count }} {% trans "items" %}
+        </span>
+        <div style="display: flex; gap: 4px;">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if current_filter %}&filter={{ current_filter }}{% endif %}{% if current_search %}&search={{ current_search }}{% endif %}" class="btn btn-outline btn-sm">
+                &larr; {% trans "Previous" %}
+            </a>
+            {% endif %}
+
+            <span class="btn btn-outline btn-sm active" style="background: #2563EB; color: #fff; border-color: #2563EB;">
+                {{ page_obj.number }}
+            </span>
+
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if current_filter %}&filter={{ current_filter }}{% endif %}{% if current_search %}&search={{ current_search }}{% endif %}" class="btn btn-outline btn-sm">
+                {% trans "Next" %} &rarr;
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

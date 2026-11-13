@@ -1,0 +1,315 @@
+{% extends 'vendors/base_vendor.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Manage Products" %} - ShopSense Vendor Portal{% endblock %}
+
+{% block vendor_content %}
+<!-- Page Banner -->
+<div class="vp-page-banner">
+    <div>
+        <h1 class="vp-page-title">{% trans "Products Management" %}</h1>
+        <p class="vp-page-subtitle">
+            {% trans "Manage product details, pricing, discount levels, and inventory stock." %}
+        </p>
+    </div>
+    <div class="vp-page-actions">
+        <a href="{% url 'vendors:product_create' %}" class="btn btn-primary">
+            <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
+            {% trans "Add New Product" %}
+        </a>
+    </div>
+</div>
+
+<!-- Filter Tabs -->
+<div class="vp-tabs-row">
+    <a href="{% url 'vendors:product_list' %}" class="vp-tab-pill {% if not current_status and not current_stock_status %}active{% endif %}">
+        {% trans "All Products" %}
+        <span class="vp-tab-count">{{ counts.total }}</span>
+    </a>
+    <a href="{% url 'vendors:product_list' %}?status=ACTIVE" class="vp-tab-pill {% if current_status == 'ACTIVE' %}active{% endif %}">
+        {% trans "Active" %}
+        <span class="vp-tab-count">{{ counts.active }}</span>
+    </a>
+    <a href="{% url 'vendors:product_list' %}?status=DRAFT" class="vp-tab-pill {% if current_status == 'DRAFT' %}active{% endif %}">
+        {% trans "Draft" %}
+        <span class="vp-tab-count">{{ counts.draft }}</span>
+    </a>
+    <a href="{% url 'vendors:product_list' %}?stock_status=low_stock" class="vp-tab-pill {% if current_stock_status == 'low_stock' %}active{% endif %}">
+        {% trans "Low Stock" %}
+        <span class="vp-tab-count">{{ counts.low_stock }}</span>
+    </a>
+    <a href="{% url 'vendors:product_list' %}?stock_status=out_of_stock" class="vp-tab-pill {% if current_stock_status == 'out_of_stock' %}active{% endif %}">
+        {% trans "Out of Stock" %}
+        <span class="vp-tab-count">{{ counts.out_of_stock }}</span>
+    </a>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="vp-filter-card">
+    <form method="get" action="{% url 'vendors:product_list' %}" class="vp-filter-row">
+        <div class="vp-filter-inputs">
+            <!-- Search -->
+            <div style="position: relative; min-width: 240px; flex: 1;">
+                <input type="text" name="search" value="{{ current_search }}" placeholder="{% trans 'Search by product name, SKU...' %}" class="form-input" style="padding-left: 36px;">
+                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94A3B8;"></i>
+            </div>
+
+            <!-- Category Filter -->
+            <select name="category" class="form-select" style="min-width: 170px;">
+                <option value="">{% trans "All Categories" %}</option>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if current_category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Status Filter -->
+            <select name="status" class="form-select" style="min-width: 130px;">
+                <option value="">{% trans "All Statuses" %}</option>
+                {% for key, val in status_choices %}
+                <option value="{{ key }}" {% if current_status == key %}selected{% endif %}>{{ val }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Stock Status -->
+            <select name="stock_status" class="form-select" style="min-width: 140px;">
+                <option value="">{% trans "All Stock" %}</option>
+                <option value="in_stock" {% if current_stock_status == 'in_stock' %}selected{% endif %}>{% trans "In Stock" %}</option>
+                <option value="low_stock" {% if current_stock_status == 'low_stock' %}selected{% endif %}>{% trans "Low Stock" %}</option>
+                <option value="out_of_stock" {% if current_stock_status == 'out_of_stock' %}selected{% endif %}>{% trans "Out of Stock" %}</option>
+            </select>
+
+            <!-- Sorting -->
+            <select name="sort" class="form-select" style="min-width: 160px;">
+                <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>{% trans "Newest First" %}</option>
+                <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>{% trans "Price: Low to High" %}</option>
+                <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>{% trans "Price: High to Low" %}</option>
+                <option value="name_asc" {% if current_sort == 'name_asc' %}selected{% endif %}>{% trans "Name: A to Z" %}</option>
+                <option value="stock_asc" {% if current_sort == 'stock_asc' %}selected{% endif %}>{% trans "Stock: Low to High" %}</option>
+                <option value="stock_desc" {% if current_sort == 'stock_desc' %}selected{% endif %}>{% trans "Stock: High to Low" %}</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+            <button type="submit" class="btn btn-primary btn-sm">
+                <i data-lucide="filter" style="width: 14px; height: 14px;"></i>
+                {% trans "Apply" %}
+            </button>
+            {% if current_search or current_category or current_status or current_stock_status or current_sort != '-created_at' %}
+            <a href="{% url 'vendors:product_list' %}" class="btn btn-outline btn-sm">
+                {% trans "Reset" %}
+            </a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Product Table -->
+<div class="vp-card">
+    <div class="vp-table-wrap">
+        <table class="vp-table">
+            <thead>
+                <tr>
+                    <th style="min-width: 280px;">{% trans "Product Details" %}</th>
+                    <th>{% trans "Category" %}</th>
+                    <th>{% trans "Pricing" %}</th>
+                    <th>{% trans "Stock" %}</th>
+                    <th>{% trans "Status" %}</th>
+                    <th style="text-align: right; min-width: 160px;">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <!-- Product details with thumbnail -->
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="vp-thumb-box">
+                                {% with product.images.first as primary_img %}
+                                {% if primary_img and primary_img.image %}
+                                <img src="{{ primary_img.image.url }}" alt="{{ product.name }}" class="vp-thumb-img">
+                                {% else %}
+                                <i data-lucide="package" style="width: 22px; height: 22px; color: #94A3B8;"></i>
+                                {% endif %}
+                                {% endwith %}
+                            </div>
+                            <div style="min-width: 0;">
+                                <a href="{% url 'vendors:product_edit' pk=product.pk %}" style="font-weight: 700; color: #111827; text-decoration: none; font-size: 0.9375rem; display: block;" class="hover-underline">
+                                    {{ product.name }}
+                                </a>
+                                <div style="font-size: 0.75rem; color: #64748B; margin-top: 2px;">
+                                    SKU: <code>{{ product.sku }}</code>
+                                    {% if product.is_featured %}
+                                    <span style="color: #EA580C; font-weight: 600; margin-left: 4px;">&bull; {% trans "Featured" %}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Category -->
+                    <td>
+                        <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; background: #F1F5F9; color: #475569; font-size: 0.8125rem; font-weight: 500;">
+                            {{ product.category.name|default:"Uncategorized" }}
+                        </span>
+                    </td>
+
+                    <!-- Pricing & Discount -->
+                    <td>
+                        <div style="font-weight: 700; font-size: 0.9375rem; color: #111827;">
+                            ${{ product.price|floatformat:2 }}
+                        </div>
+                        {% if product.compare_at_price and product.compare_at_price > product.price %}
+                        <div style="font-size: 0.75rem; color: #94A3B8; text-decoration: line-through;">
+                            ${{ product.compare_at_price|floatformat:2 }}
+                        </div>
+                        {% endif %}
+                    </td>
+
+                    <!-- Stock Level -->
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-weight: 700; font-size: 0.9375rem;">
+                                {{ product.inventory.quantity|default:"0" }}
+                            </span>
+                            {% if product.inventory.is_out_of_stock or product.status == 'OUT_OF_STOCK' %}
+                            <span class="vp-stock-badge vp-stock-out">
+                                <i data-lucide="x-circle" style="width: 12px; height: 12px;"></i>
+                                {% trans "Out of Stock" %}
+                            </span>
+                            {% elif product.inventory.is_low_stock %}
+                            <span class="vp-stock-badge vp-stock-low">
+                                <i data-lucide="alert-triangle" style="width: 12px; height: 12px;"></i>
+                                {% trans "Low Stock" %} (≤{{ product.inventory.low_stock_threshold }})
+                            </span>
+                            {% else %}
+                            <span class="vp-stock-badge vp-stock-in">
+                                <i data-lucide="check" style="width: 12px; height: 12px;"></i>
+                                {% trans "In Stock" %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        <span class="vp-status-pill vp-status-{{ product.status|lower }}">
+                            {{ product.get_status_display }}
+                        </span>
+                    </td>
+
+                    <!-- Actions -->
+                    <td style="text-align: right;">
+                        <div style="display: inline-flex; align-items: center; gap: 6px;">
+                            <!-- Edit -->
+                            <a href="{% url 'vendors:product_edit' pk=product.pk %}" class="btn btn-outline btn-sm" title="{% trans 'Edit Product' %}" style="padding: 4px 8px;">
+                                <i data-lucide="edit-3" style="width: 14px; height: 14px;"></i>
+                            </a>
+
+                            <!-- View Storefront -->
+                            <a href="{% url 'store:product_detail' pk=product.pk %}" target="_blank" class="btn btn-ghost btn-sm" title="{% trans 'View on Storefront' %}" style="padding: 4px 8px;">
+                                <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                            </a>
+
+                            <!-- Toggle Status Form -->
+                            <form method="post" action="{% url 'vendors:product_toggle_status' pk=product.pk %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-ghost btn-sm" title="{% if product.status == 'ACTIVE' %}{% trans 'Deactivate' %}{% else %}{% trans 'Activate' %}{% endif %}" style="padding: 4px 8px;">
+                                    <i data-lucide="{% if product.status == 'ACTIVE' %}power{% else %}check-circle-2{% endif %}" style="width: 14px; height: 14px; color: {% if product.status == 'ACTIVE' %}#64748B{% else %}#16A34A{% endif %};"></i>
+                                </button>
+                            </form>
+
+                            <!-- Delete Trigger -->
+                            <button type="button" class="btn btn-ghost btn-sm text-danger" title="{% trans 'Delete Product' %}" style="padding: 4px 8px; color: #DC2626;" onclick="openDeleteModal('{{ product.pk }}', '{{ product.name|escapejs }}', '{{ product.sku|escapejs }}')">
+                                <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">
+                        <div class="vp-empty-state">
+                            <div class="vp-empty-icon">
+                                <i data-lucide="package-x" style="width: 32px; height: 32px;"></i>
+                            </div>
+                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #111827; margin: 0 0 4px;">
+                                {% trans "No products found" %}
+                            </h3>
+                            <p style="color: #64748B; font-size: 0.875rem; max-width: 400px; margin: 0 auto 16px;">
+                                {% if current_search or current_category or current_status %}
+                                {% trans "Try adjusting your search criteria or clear the filters to see all products." %}
+                                {% else %}
+                                {% trans "You have not created any products in your catalog yet. Click below to add your first product." %}
+                                {% endif %}
+                            </p>
+                            {% if current_search or current_category or current_status %}
+                            <a href="{% url 'vendors:product_list' %}" class="btn btn-outline btn-sm">
+                                {% trans "Clear Filters" %}
+                            </a>
+                            {% else %}
+                            <a href="{% url 'vendors:product_create' %}" class="btn btn-primary">
+                                <i data-lucide="plus-circle" style="width: 16px; height: 16px;"></i>
+                                {% trans "Add Your First Product" %}
+                            </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid #E5E7EB; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.8125rem; color: #64748B;">
+            {% trans "Showing" %} {{ page_obj.start_index }} - {{ page_obj.end_index }} {% trans "of" %} {{ paginator.count }} {% trans "products" %}
+        </span>
+        <div style="display: flex; gap: 4px;">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if current_search %}&search={{ current_search }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_status %}&status={{ current_status }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="btn btn-outline btn-sm">
+                &larr; {% trans "Previous" %}
+            </a>
+            {% endif %}
+
+            <span class="btn btn-outline btn-sm active" style="background: #2563EB; color: #fff; border-color: #2563EB;">
+                {{ page_obj.number }}
+            </span>
+
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if current_search %}&search={{ current_search }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_status %}&status={{ current_status }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="btn btn-outline btn-sm">
+                {% trans "Next" %} &rarr;
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="modal-overlay" hidden style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 1rem;">
+    <div style="background: #FFFFFF; border-radius: 12px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <i data-lucide="alert-octagon" style="width: 24px; height: 24px;"></i>
+        </div>
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: #111827; margin: 0 0 8px;">
+            {% trans "Delete Product?" %}
+        </h3>
+        <p style="color: #64748B; font-size: 0.875rem; margin: 0 0 20px; line-height: 1.5;">
+            {% trans "Are you sure you want to permanently delete" %} <strong id="deleteProductName" style="color: #111827;"></strong> (<span id="deleteProductSku"></span>)? {% trans "This action cannot be undone." %}
+        </p>
+        <form method="post" id="deleteProductForm" action="">
+            {% csrf_token %}
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn btn-outline" onclick="closeDeleteModal()">
+                    {% trans "Cancel" %}
+                </button>
+                <button type="submit" class="btn" style="background: #DC2626; color: #FFFFFF; border: 1px solid #DC2626;">
+                    {% trans "Yes, Delete Product" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

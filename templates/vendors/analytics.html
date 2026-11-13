@@ -1,0 +1,135 @@
+{% extends 'vendors/base_vendor.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Sales Analytics" %} - ShopSense Vendor Portal{% endblock %}
+
+{% block vendor_content %}
+<div class="vp-page-banner">
+    <div>
+        <h1 class="vp-page-title">{% trans "Sales Analytics" %}</h1>
+        <p class="vp-page-subtitle">
+            {% trans "Detailed metrics on store revenue, average order value, order status volume, and category performance." %}
+        </p>
+    </div>
+    <div class="vp-page-actions">
+        <a href="{% url 'vendors:reports' %}" class="btn btn-outline btn-sm">
+            <i data-lucide="file-text" style="width: 14px; height: 14px;"></i>
+            {% trans "Reports Summary" %}
+        </a>
+    </div>
+</div>
+
+<!-- Primary Metric Cards -->
+<div class="vp-kpi-grid">
+    <div class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Gross Sales Revenue" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-blue">
+                <i data-lucide="dollar-sign" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value">${{ total_revenue|floatformat:2 }}</div>
+        <div class="vp-kpi-sub">
+            <span>{% trans "Excluding cancelled orders" %}</span>
+        </div>
+    </div>
+
+    <div class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Total Order Volume" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-navy">
+                <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value">{{ total_orders }}</div>
+        <div class="vp-kpi-sub">
+            <span>{{ items_sold }} {% trans "total units delivered" %}</span>
+        </div>
+    </div>
+
+    <div class="vp-kpi-card">
+        <div class="vp-kpi-top">
+            <span class="vp-kpi-label">{% trans "Average Order Value (AOV)" %}</span>
+            <div class="vp-kpi-icon vp-kpi-icon-green">
+                <i data-lucide="trending-up" style="width: 18px; height: 18px;"></i>
+            </div>
+        </div>
+        <div class="vp-kpi-value">${{ aov|floatformat:2 }}</div>
+        <div class="vp-kpi-sub">
+            <span>{% trans "Average per customer basket" %}</span>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6, 1.5rem); margin-top: var(--space-6, 1.5rem);">
+    <!-- Category Sales Breakdown -->
+    <div class="vp-card">
+        <div class="vp-card-header">
+            <h2 class="vp-card-title">
+                <i data-lucide="pie-chart" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                {% trans "Sales by Product Category" %}
+            </h2>
+        </div>
+        <div class="vp-card-body" style="padding: 0;">
+            {% for cat in category_sales %}
+            <div style="padding: 14px 18px; border-bottom: 1px solid #E5E7EB; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <div style="font-weight: 700; color: #111827; font-size: 0.9375rem;">
+                        {{ cat.product__category__name|default:"General" }}
+                    </div>
+                    <div style="font-size: 0.75rem; color: #64748B;">
+                        {{ cat.units }} {% trans "units sold" %}
+                    </div>
+                </div>
+                <div style="font-weight: 800; color: #2563EB; font-size: 1.05rem;">
+                    ${{ cat.revenue|floatformat:2 }}
+                </div>
+            </div>
+            {% empty %}
+            <div style="padding: var(--space-8, 2rem); text-align: center; color: #64748B;">
+                <p style="margin: 0;">{% trans "Category sales will appear here as orders are placed." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Fulfillment Status Distribution -->
+    <div class="vp-card">
+        <div class="vp-card-header">
+            <h2 class="vp-card-title">
+                <i data-lucide="truck" style="width: 18px; height: 18px; color: #16A34A;"></i>
+                {% trans "Order Fulfillment Breakdown" %}
+            </h2>
+        </div>
+        <div class="vp-card-body">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
+                    <span style="font-weight: 600; color: #111827;">{% trans "Pending Review" %}</span>
+                    <span class="vp-stock-badge vp-stock-low">{{ status_map.PENDING|default:0 }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
+                    <span style="font-weight: 600; color: #111827;">{% trans "Confirmed" %}</span>
+                    <span class="vp-stock-badge vp-stock-in">{{ status_map.CONFIRMED|default:0 }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
+                    <span style="font-weight: 600; color: #111827;">{% trans "Processing / In Fulfillment" %}</span>
+                    <span class="vp-stock-badge vp-stock-low">{{ status_map.PROCESSING|default:0 }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
+                    <span style="font-weight: 600; color: #111827;">{% trans "Shipped & In Transit" %}</span>
+                    <span class="vp-stock-badge vp-stock-in">{{ status_map.SHIPPED|default:0 }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
+                    <span style="font-weight: 600; color: #111827;">{% trans "Delivered" %}</span>
+                    <span class="vp-stock-badge vp-stock-in" style="background: #DCFCE7; color: #15803D;">{{ status_map.DELIVERED|default:0 }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
+                    <span style="font-weight: 600; color: #111827;">{% trans "Cancelled" %}</span>
+                    <span class="vp-stock-badge vp-stock-out">{{ status_map.CANCELLED|default:0 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

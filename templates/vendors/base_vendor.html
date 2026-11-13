@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ page_title|default:"Vendor Portal" }} - ShopSense{% endblock %}
+
+{% block body_class %}vendor-portal-page{% endblock %}
+
+{% block app_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/vendor-admin.css' %}">
+<link rel="stylesheet" href="{% static 'css/vendor-portal.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Skip to content -->
+<a href="#mainContent" class="sr-only focus:not-sr-only">{% trans "Skip to main content" %}</a>
+
+<!-- Sidebar Overlay (Mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="vp-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Vendor Portal Navigation">
+        <div class="sidebar-header">
+            <a href="{% url 'vendors:dashboard' %}" class="sidebar-logo" aria-label="ShopSense Vendor Dashboard">
+                <div class="sidebar-logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div style="display: flex; flex-direction: column;">
+                    <span class="sidebar-logo-text" style="line-height: 1.2;">ShopSense</span>
+                    <span style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary-600, #2563EB); font-weight: 700;">{% trans "Vendor Portal" %}</span>
+                </div>
+            </a>
+            <button class="sidebar-toggle" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-expanded="false">
+                <i data-lucide="chevron-left" class="nav-icon"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Vendor navigation">
+            <div class="nav-section">
+                <h3 class="nav-section-title">{% trans "Overview" %}</h3>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                            <i data-lucide="layout-dashboard" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Dashboard" %}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-section-title">{% trans "Catalog & Stock" %}</h3>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:product_list' %}" class="nav-link {% if request.resolver_match.url_name == 'product_list' or request.resolver_match.url_name == 'product_edit' %}active{% endif %}">
+                            <i data-lucide="package" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Products" %}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:product_create' %}" class="nav-link {% if request.resolver_match.url_name == 'product_create' %}active{% endif %}">
+                            <i data-lucide="plus-circle" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Add Product" %}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:inventory_list' %}" class="nav-link {% if request.resolver_match.url_name == 'inventory_list' %}active{% endif %}">
+                            <i data-lucide="boxes" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Inventory" %}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-section-title">{% trans "Sales & Orders" %}</h3>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:order_list' %}" class="nav-link {% if 'order' in request.resolver_match.url_name %}active{% endif %}">
+                            <i data-lucide="shopping-cart" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Orders" %}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:analytics' %}" class="nav-link {% if request.resolver_match.url_name == 'analytics' %}active{% endif %}">
+                            <i data-lucide="bar-chart-3" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Sales Analytics" %}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:reports' %}" class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+                            <i data-lucide="file-text" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Reports" %}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-section-title">{% trans "Store Management" %}</h3>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:profile' %}" class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                            <i data-lucide="store" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Store Profile" %}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'vendors:profile_edit' %}" class="nav-link {% if request.resolver_match.url_name == 'profile_edit' %}active{% endif %}">
+                            <i data-lucide="settings" class="nav-icon" aria-hidden="true"></i>
+                            <span class="nav-text">{% trans "Settings" %}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" style="margin-top: var(--space-4);">
+                        <form method="post" action="{% url 'accounts:logout' %}" id="vendorLogoutForm" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link" style="width: 100%; background: none; border: none; text-align: left; cursor: pointer; color: var(--color-danger, #DC2626);">
+                                <i data-lucide="log-out" class="nav-icon" aria-hidden="true"></i>
+                                <span class="nav-text">{% trans "Logout" %}</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Shell Content -->
+    <div class="vp-main">
+        <!-- Top Header Bar -->
+        <header class="vp-header">
+            <div class="vp-header-left">
+                <button class="btn btn-ghost btn-sm" id="mobileMenuToggle" aria-label="Toggle navigation" aria-expanded="false" style="padding: 6px;">
+                    <i data-lucide="menu" style="width: 22px; height: 22px;"></i>
+                </button>
+                <div class="vp-header-title">
+                    <span>{{ user.vendor_profile.business_name|default:"My Store" }}</span>
+                    {% if user.vendor_profile.is_active %}
+                    <span class="vp-header-badge vp-badge-active">
+                        <i data-lucide="check-circle" style="width: 12px; height: 12px;"></i>
+                        {% trans "Active Vendor" %}
+                    </span>
+                    {% else %}
+                    <span class="vp-header-badge vp-badge-pending">
+                        <i data-lucide="clock" style="width: 12px; height: 12px;"></i>
+                        {% trans "Pending Review" %}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="vp-header-right">
+                <a href="{% url 'store:home' %}" class="btn btn-outline btn-sm" target="_blank" title="{% trans 'View public storefront' %}">
+                    <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
+                    <span class="hidden sm:inline">{% trans "Storefront" %}</span>
+                </a>
+                <a href="{% url 'vendors:product_create' %}" class="btn btn-primary btn-sm">
+                    <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
+                    <span class="hidden sm:inline">{% trans "Add Product" %}</span>
+                </a>
+                <div style="display: flex; align-items: center; gap: 8px; margin-left: 8px; border-left: 1px solid #E5E7EB; padding-left: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #172554; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">
+                        {{ user.first_name|default:user.email|slice:":1"|upper }}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body Content -->
+        <main class="vp-content" id="mainContent">
+            {% block vendor_content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor-portal.js' %}"></script>
+{% endblock %}

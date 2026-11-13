@@ -53,7 +53,7 @@ class CustomLoginView(LoginView):
             if not (user.is_authenticated and hasattr(user, 'can_access_admin_dashboard') and user.can_access_admin_dashboard()):
                 redirect_to = None
 
-        if redirect_to and ('/vendors/profile' in redirect_to or '/vendors/orders' in redirect_to):
+        if redirect_to and ('/vendors/' in redirect_to):
             if not (user.is_authenticated and hasattr(user, 'can_access_vendor_dashboard') and user.can_access_vendor_dashboard()):
                 redirect_to = None
 
@@ -64,7 +64,7 @@ class CustomLoginView(LoginView):
             if hasattr(user, 'can_access_admin_dashboard') and user.can_access_admin_dashboard():
                 return reverse_lazy('dashboard:admin_dashboard')
             elif hasattr(user, 'is_vendor') and user.is_vendor():
-                return reverse_lazy('vendors:profile')
+                return reverse_lazy('vendors:dashboard')
             else:
                 return reverse_lazy('store:home')
         return reverse_lazy('store:home')

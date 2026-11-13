@@ -1,0 +1,72 @@
+{% extends 'vendors/base_vendor.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Business Reports" %} - ShopSense Vendor Portal{% endblock %}
+
+{% block vendor_content %}
+<div class="vp-page-banner">
+    <div>
+        <h1 class="vp-page-title">{% trans "Store Performance Reports" %}</h1>
+        <p class="vp-page-subtitle">
+            {% trans "Executive summary of product catalog volume, inventory health, and lifetime sales revenue." %}
+        </p>
+    </div>
+    <div class="vp-page-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">
+            <i data-lucide="printer" style="width: 14px; height: 14px;"></i>
+            {% trans "Print Report" %}
+        </button>
+    </div>
+</div>
+
+<div class="vp-card">
+    <div class="vp-card-header">
+        <h2 class="vp-card-title">
+            <i data-lucide="file-check" style="width: 18px; height: 18px; color: #16A34A;"></i>
+            {% trans "Vendor Performance Summary" %}
+        </h2>
+        <span style="font-size: 0.8125rem; color: #64748B;">
+            {% trans "Generated on" %} {% now "M d, Y" %}
+        </span>
+    </div>
+    <div class="vp-card-body">
+        <table class="vp-table">
+            <tbody>
+                <tr>
+                    <td style="font-weight: 600; width: 40%;">{% trans "Store Name" %}</td>
+                    <td><strong>{{ vendor.business_name }}</strong> (Vendor ID: <code>{{ vendor.vendor_id }}</code>)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">{% trans "Contact Email" %}</td>
+                    <td>{{ vendor.contact_email }}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">{% trans "Total Catalog SKUs" %}</td>
+                    <td>{{ product_count }} {% trans "products" %} ({{ active_count }} {% trans "active on storefront" %})</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">{% trans "Low-Stock Alerts" %}</td>
+                    <td>
+                        {% if low_stock_count > 0 %}
+                        <span class="vp-stock-badge vp-stock-low">{{ low_stock_count }} {% trans "SKUs need attention" %}</span>
+                        {% else %}
+                        <span class="vp-stock-badge vp-stock-in">{% trans "All inventory healthy" %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">{% trans "Delivered Items Sold" %}</td>
+                    <td><strong>{{ total_items_sold }}</strong> {% trans "units" %}</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600;">{% trans "Lifetime Revenue" %}</td>
+                    <td style="font-weight: 800; font-size: 1.15rem; color: #16A34A;">
+                        ${{ total_revenue|floatformat:2 }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

@@ -265,7 +265,7 @@ class TestLoginView:
             'password': 'VendorPass123!',
         })
         assert res_vendor.status_code == 302
-        assert res_vendor.url == reverse('vendors:profile')
+        assert res_vendor.url == reverse('vendors:dashboard')
         client.logout()
 
         # Admin redirect

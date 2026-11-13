@@ -15,7 +15,26 @@ urlpatterns = [
     path('onboarding/', views.VendorOnboardingView.as_view(), name='onboarding'),
     path('application/submitted/', views.ApplicationSubmittedView.as_view(), name='application_submitted'),
 
-    # Vendor self-service (requires vendor role)
+    # Vendor Dashboard
+    path('dashboard/', views.VendorDashboardView.as_view(), name='dashboard'),
+
+    # Vendor Products Management
+    path('products/', views.VendorProductListView.as_view(), name='product_list'),
+    path('products/create/', views.VendorProductCreateView.as_view(), name='product_create'),
+    path('products/<int:pk>/edit/', views.VendorProductUpdateView.as_view(), name='product_edit'),
+    path('products/<int:pk>/delete/', views.VendorProductDeleteView.as_view(), name='product_delete'),
+    path('products/<int:pk>/toggle-status/', views.VendorProductToggleStatusView.as_view(), name='product_toggle_status'),
+    path('products/<int:pk>/quick-update/', views.VendorProductQuickUpdateView.as_view(), name='product_quick_update'),
+
+    # Vendor Inventory Management
+    path('inventory/', views.VendorInventoryListView.as_view(), name='inventory_list'),
+    path('inventory/<int:pk>/update/', views.VendorInventoryUpdateView.as_view(), name='inventory_update'),
+
+    # Vendor Analytics & Reports
+    path('analytics/', views.VendorAnalyticsView.as_view(), name='analytics'),
+    path('reports/', views.VendorReportsView.as_view(), name='reports'),
+
+    # Vendor Store Profile & Settings
     path('profile/', views.VendorProfileView.as_view(), name='profile'),
     path('profile/edit/', views.VendorUpdateView.as_view(), name='profile_edit'),
 
