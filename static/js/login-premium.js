@@ -151,6 +151,9 @@
 
     function showRoleSelector() {
         document.body.classList.remove('vendor-mode');
+        if (els.loginCard) {
+            els.loginCard.removeAttribute('data-role');
+        }
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
         currentRole = null;
         clearAllErrors();
@@ -181,11 +184,17 @@
         var stored = null;
         try { stored = sessionStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
 
+        var urlParams = new URLSearchParams(window.location.search);
+        var paramRole = urlParams.get('role');
+        if (!paramRole && urlParams.get('next') && urlParams.get('next').indexOf('/vendors/') !== -1) {
+            paramRole = 'vendor';
+        }
+
         var hasServerErrors = !!(els.alertContainer && els.alertContainer.children.length) ||
             !!(els.fields.username && els.fields.username.parentElement.querySelector('.field-error')) ||
             !!(els.fields.password && els.fields.password.parentElement.querySelector('.field-error'));
 
-        var role = stored || (hasServerErrors ? 'customer' : null);
+        var role = paramRole || stored || (hasServerErrors ? 'customer' : null);
 
         if (role) {
             selectRole(role, false);

@@ -977,16 +977,16 @@
    Scoped Vendor Login Colour Blocking System
    Theme: Soft grey background (#F5F7FA), White card (#FFFFFF), Navy branding (#0F172A), Blue action button (#2563EB)
    ========================================================================== */
-body.vendor-mode,
-body.vendor-mode .login-bg,
-body:has(.login-card-x[data-role="vendor"]) .login-bg {
+body.vendor-mode:has(#loginPanel:not([hidden])),
+body.vendor-mode:has(#loginPanel:not([hidden])) .login-bg,
+body:has(#loginPanel:not([hidden]) .login-card-x[data-role="vendor"]) .login-bg {
     background: #F5F7FA !important;
 }
 
-body.vendor-mode .particle-canvas,
-body.vendor-mode .gradient-orbs,
-body:has(.login-card-x[data-role="vendor"]) .particle-canvas,
-body:has(.login-card-x[data-role="vendor"]) .gradient-orbs {
+body.vendor-mode:has(#loginPanel:not([hidden])) .particle-canvas,
+body.vendor-mode:has(#loginPanel:not([hidden])) .gradient-orbs,
+body:has(#loginPanel:not([hidden]) .login-card-x[data-role="vendor"]) .particle-canvas,
+body:has(#loginPanel:not([hidden]) .login-card-x[data-role="vendor"]) .gradient-orbs {
     opacity: 0 !important;
     display: none !important;
 }
@@ -1003,10 +1003,12 @@ body:has(.login-card-x[data-role="vendor"]) .gradient-orbs {
     border-color: #BFDBFE !important;
 }
 
+/* Vendor Login Card Shell */
 .login-card-x[data-role="vendor"] {
     background: #FFFFFF !important;
     border: 1px solid #E5E7EB !important;
     box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04) !important;
+    color: #111827 !important;
 }
 
 .login-card-x[data-role="vendor"] .login-logo-x {
@@ -1018,6 +1020,7 @@ body:has(.login-card-x[data-role="vendor"]) .gradient-orbs {
 
 .login-card-x[data-role="vendor"] .login-title-x {
     color: #111827 !important;
+    font-weight: 700 !important;
 }
 
 .login-card-x[data-role="vendor"] .login-subtitle-x {
@@ -1031,24 +1034,82 @@ body:has(.login-card-x[data-role="vendor"]) .gradient-orbs {
     color: #111827 !important;
 }
 
+/* Inputs & Form Controls */
 .login-card-x[data-role="vendor"] .form-input {
     background: #FFFFFF !important;
     border: 1px solid #CBD5E1 !important;
     color: #111827 !important;
+    caret-color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
 }
 .login-card-x[data-role="vendor"] .form-input:focus {
     border-color: #2563EB !important;
+    background: #FFFFFF !important;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
 }
+.login-card-x[data-role="vendor"] .form-input:-webkit-autofill,
+.login-card-x[data-role="vendor"] .form-input:-webkit-autofill:hover,
+.login-card-x[data-role="vendor"] .form-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #111827 !important;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    caret-color: #111827 !important;
+    border-color: #2563EB !important;
+}
 
+/* Floating labels */
 .login-card-x[data-role="vendor"] .floating-label-text {
     color: #64748B !important;
 }
+.login-card-x[data-role="vendor"] .form-group.floating-label:focus-within .floating-label-text,
+.login-card-x[data-role="vendor"] .form-group.floating-label.filled .floating-label-text {
+    color: #2563EB !important;
+}
 
+/* Input Icons */
 .login-card-x[data-role="vendor"] .input-icon {
     color: #64748B !important;
 }
+.login-card-x[data-role="vendor"] .form-group.floating-label:focus-within .input-icon {
+    color: #2563EB !important;
+}
 
+/* Password Toggle Icon */
+.login-card-x[data-role="vendor"] .password-toggle {
+    color: #64748B !important;
+}
+.login-card-x[data-role="vendor"] .password-toggle:hover {
+    color: #111827 !important;
+    background: #F1F5F9 !important;
+}
+
+/* Checkbox & Remember Me Label */
+.login-card-x[data-role="vendor"] .checkbox-animated .form-check-label {
+    color: #374151 !important;
+    font-weight: 500 !important;
+}
+.login-card-x[data-role="vendor"] .checkbox-box {
+    border: 1.5px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+}
+.login-card-x[data-role="vendor"] .form-checkbox-input:checked + .form-check-label .checkbox-box {
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+}
+.login-card-x[data-role="vendor"] .check-icon {
+    color: #FFFFFF !important;
+}
+
+/* Forgot Password Link */
+.login-card-x[data-role="vendor"] .forgot-password-x {
+    color: #2563EB !important;
+    font-weight: 600 !important;
+}
+.login-card-x[data-role="vendor"] .forgot-password-x:hover {
+    color: #1D4ED8 !important;
+    text-decoration: underline !important;
+}
+
+/* Submit Button */
 .login-card-x[data-role="vendor"] .submit-btn-x {
     background: #2563EB !important;
     border-color: #2563EB !important;
@@ -1061,12 +1122,42 @@ body:has(.login-card-x[data-role="vendor"]) .gradient-orbs {
     box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45) !important;
 }
 
+/* Divider & Text */
+.login-card-x[data-role="vendor"] .divider-x {
+    color: #64748B !important;
+    font-weight: 600 !important;
+}
+.login-card-x[data-role="vendor"] .divider-x::before,
+.login-card-x[data-role="vendor"] .divider-x::after {
+    background: #E5E7EB !important;
+}
+
+/* Footer & Secondary Links */
+.login-card-x[data-role="vendor"] .login-footer-x p {
+    color: #64748B !important;
+}
+.login-card-x[data-role="vendor"] .login-footer-x a {
+    color: #2563EB !important;
+    font-weight: 600 !important;
+}
+.login-card-x[data-role="vendor"] .login-footer-x a:hover {
+    color: #1D4ED8 !important;
+    text-decoration: underline !important;
+}
+
+/* Alerts and Validation */
 .login-card-x[data-role="vendor"] .alert-error {
     background: #FEE2E2 !important;
     border-color: #FECACA !important;
     color: #DC2626 !important;
 }
-
+.login-card-x[data-role="vendor"] .alert-error .alert-message {
+    color: #991B1B !important;
+}
+.login-card-x[data-role="vendor"] .field-error {
+    color: #DC2626 !important;
+    font-weight: 600 !important;
+}
 .login-card-x[data-role="vendor"] .alert-success {
     background: #DCFCE7 !important;
     border-color: #BBF7D0 !important;
