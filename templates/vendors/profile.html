@@ -27,15 +27,15 @@
 <div class="vp-card" style="margin-bottom: var(--space-6, 1.5rem);">
     <div class="vp-card-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div style="display: flex; align-items: center; gap: 16px;">
-            <div style="width: 72px; height: 72px; border-radius: 12px; border: 1px solid #E5E7EB; background: #F8FAFC; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            <div style="width: 72px; height: 72px; border-radius: 12px; border: 1px solid #E2E8F0; background: #F8FAFC; display: flex; align-items: center; justify-content: center; overflow: hidden;">
                 {% if vendor.logo %}
                 <img src="{{ vendor.logo.url }}" alt="{{ vendor.business_name }}" style="width: 100%; height: 100%; object-fit: cover;">
                 {% else %}
-                <i data-lucide="store" style="width: 32px; height: 32px; color: #2563EB;"></i>
+                <i data-lucide="store" style="width: 32px; height: 32px; color: #10B981;"></i>
                 {% endif %}
             </div>
             <div>
-                <h2 style="font-size: 1.35rem; font-weight: 800; color: #111827; margin: 0 0 4px;">
+                <h2 style="font-size: 1.35rem; font-weight: 800; color: #1E293B; margin: 0 0 4px;">
                     {{ vendor.business_name }}
                 </h2>
                 <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: #64748B;">
@@ -65,7 +65,7 @@
     <div class="vp-card">
         <div class="vp-card-header">
             <h3 class="vp-card-title">
-                <i data-lucide="building" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                <i data-lucide="building" style="width: 18px; height: 18px; color: #10B981;"></i>
                 {% trans "Business & Contact Information" %}
             </h3>
         </div>
@@ -82,7 +82,7 @@
                     </tr>
                     <tr>
                         <td style="font-weight: 600;">{% trans "Support Email" %}</td>
-                        <td><a href="mailto:{{ vendor.contact_email }}" style="color: #2563EB;">{{ vendor.contact_email }}</a></td>
+                        <td><a href="mailto:{{ vendor.contact_email }}" style="color: #10B981; font-weight: 500;">{{ vendor.contact_email }}</a></td>
                     </tr>
                     <tr>
                         <td style="font-weight: 600;">{% trans "Phone Number" %}</td>
@@ -92,7 +92,7 @@
                         <td style="font-weight: 600;">{% trans "Website" %}</td>
                         <td>
                             {% if vendor.website %}
-                            <a href="{{ vendor.website }}" target="_blank" rel="noopener" style="color: #2563EB;">{{ vendor.website }}</a>
+                            <a href="{{ vendor.website }}" target="_blank" rel="noopener" style="color: #10B981; font-weight: 500;">{{ vendor.website }}</a>
                             {% else %}
                             -
                             {% endif %}
@@ -111,7 +111,7 @@
     <div class="vp-card">
         <div class="vp-card-header">
             <h3 class="vp-card-title">
-                <i data-lucide="map-pin" style="width: 18px; height: 18px; color: #16A34A;"></i>
+                <i data-lucide="map-pin" style="width: 18px; height: 18px; color: #10B981;"></i>
                 {% trans "Operating Address & Account" %}
             </h3>
         </div>
@@ -140,7 +140,7 @@
                     </tr>
                     <tr>
                         <td style="font-weight: 600;">{% trans "Marketplace Commission" %}</td>
-                        <td><span style="font-weight: 700; color: #111827;">{{ vendor.commission_rate }}%</span></td>
+                        <td><span style="font-weight: 700; color: #1E293B;">{{ vendor.commission_rate }}%</span></td>
                     </tr>
                 </tbody>
             </table>

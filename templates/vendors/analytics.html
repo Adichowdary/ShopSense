@@ -66,22 +66,22 @@
     <div class="vp-card">
         <div class="vp-card-header">
             <h2 class="vp-card-title">
-                <i data-lucide="pie-chart" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                <i data-lucide="pie-chart" style="width: 18px; height: 18px; color: #10B981;"></i>
                 {% trans "Sales by Product Category" %}
             </h2>
         </div>
         <div class="vp-card-body" style="padding: 0;">
             {% for cat in category_sales %}
-            <div style="padding: 14px 18px; border-bottom: 1px solid #E5E7EB; display: flex; justify-content: space-between; align-items: center;">
+            <div style="padding: 14px 18px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <div style="font-weight: 700; color: #111827; font-size: 0.9375rem;">
+                    <div style="font-weight: 700; color: #1E293B; font-size: 0.9375rem;">
                         {{ cat.product__category__name|default:"General" }}
                     </div>
                     <div style="font-size: 0.75rem; color: #64748B;">
                         {{ cat.units }} {% trans "units sold" %}
                     </div>
                 </div>
-                <div style="font-weight: 800; color: #2563EB; font-size: 1.05rem;">
+                <div style="font-weight: 800; color: #10B981; font-size: 1.05rem;">
                     ${{ cat.revenue|floatformat:2 }}
                 </div>
             </div>
@@ -97,34 +97,34 @@
     <div class="vp-card">
         <div class="vp-card-header">
             <h2 class="vp-card-title">
-                <i data-lucide="truck" style="width: 18px; height: 18px; color: #16A34A;"></i>
+                <i data-lucide="truck" style="width: 18px; height: 18px; color: #10B981;"></i>
                 {% trans "Order Fulfillment Breakdown" %}
             </h2>
         </div>
         <div class="vp-card-body">
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
-                    <span style="font-weight: 600; color: #111827;">{% trans "Pending Review" %}</span>
+                    <span style="font-weight: 600; color: #1E293B;">{% trans "Pending Review" %}</span>
                     <span class="vp-stock-badge vp-stock-low">{{ status_map.PENDING|default:0 }}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
-                    <span style="font-weight: 600; color: #111827;">{% trans "Confirmed" %}</span>
+                    <span style="font-weight: 600; color: #1E293B;">{% trans "Confirmed" %}</span>
                     <span class="vp-stock-badge vp-stock-in">{{ status_map.CONFIRMED|default:0 }}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
-                    <span style="font-weight: 600; color: #111827;">{% trans "Processing / In Fulfillment" %}</span>
+                    <span style="font-weight: 600; color: #1E293B;">{% trans "Processing / In Fulfillment" %}</span>
                     <span class="vp-stock-badge vp-stock-low">{{ status_map.PROCESSING|default:0 }}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
-                    <span style="font-weight: 600; color: #111827;">{% trans "Shipped & In Transit" %}</span>
+                    <span style="font-weight: 600; color: #1E293B;">{% trans "Shipped & In Transit" %}</span>
                     <span class="vp-stock-badge vp-stock-in">{{ status_map.SHIPPED|default:0 }}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
-                    <span style="font-weight: 600; color: #111827;">{% trans "Delivered" %}</span>
-                    <span class="vp-stock-badge vp-stock-in" style="background: #DCFCE7; color: #15803D;">{{ status_map.DELIVERED|default:0 }}</span>
+                    <span style="font-weight: 600; color: #1E293B;">{% trans "Delivered" %}</span>
+                    <span class="vp-stock-badge vp-stock-in">{{ status_map.DELIVERED|default:0 }}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #F8FAFC; border-radius: 8px;">
-                    <span style="font-weight: 600; color: #111827;">{% trans "Cancelled" %}</span>
+                    <span style="font-weight: 600; color: #1E293B;">{% trans "Cancelled" %}</span>
                     <span class="vp-stock-badge vp-stock-out">{{ status_map.CANCELLED|default:0 }}</span>
                 </div>
             </div>

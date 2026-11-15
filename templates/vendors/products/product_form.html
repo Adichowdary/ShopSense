@@ -132,10 +132,10 @@
             <div class="vp-card">
                 <div class="vp-card-header">
                     <h2 class="vp-card-title">
-                        <i data-lucide="tag" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                        <i data-lucide="tag" style="width: 18px; height: 18px; color: #10B981;"></i>
                         {% trans "Pricing & Discount Calculator" %}
                     </h2>
-                    <span style="font-size: 0.75rem; color: #16A34A; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                    <span style="font-size: 0.75rem; color: #10B981; font-weight: 600; display: flex; align-items: center; gap: 4px;">
                         <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
                         {% trans "Live auto-sync" %}
                     </span>
@@ -152,7 +152,7 @@
                                 {% trans "Original retail / reference price." %}
                             </span>
                             {% if form.compare_at_price.errors %}
-                            <div class="field-error" style="color: #DC2626; font-size: 0.8125rem; margin-top: 4px;">
+                            <div class="field-error" style="color: #EF4444; font-size: 0.8125rem; margin-top: 4px;">
                                 {{ form.compare_at_price.errors.0 }}
                             </div>
                             {% endif %}
@@ -168,7 +168,7 @@
                                 {% trans "Calculates final selling price automatically." %}
                             </span>
                             {% if form.discount_percentage.errors %}
-                            <div class="field-error" style="color: #DC2626; font-size: 0.8125rem; margin-top: 4px;">
+                            <div class="field-error" style="color: #EF4444; font-size: 0.8125rem; margin-top: 4px;">
                                 {{ form.discount_percentage.errors.0 }}
                             </div>
                             {% endif %}
@@ -179,14 +179,14 @@
                         <!-- Selling Price -->
                         <div class="form-group">
                             <label for="{{ form.price.id_for_label }}" class="form-label" style="font-weight: 600;">
-                                {% trans "Selling Price ($)" %} <span style="color: #DC2626;">*</span>
+                                {% trans "Selling Price ($)" %} <span style="color: #EF4444;">*</span>
                             </label>
                             {{ form.price }}
                             <span style="font-size: 0.75rem; color: #64748B; display: block; margin-top: 4px;">
                                 {% trans "Actual price charged to customers." %}
                             </span>
                             {% if form.price.errors %}
-                            <div class="field-error" style="color: #DC2626; font-size: 0.8125rem; margin-top: 4px;">
+                            <div class="field-error" style="color: #EF4444; font-size: 0.8125rem; margin-top: 4px;">
                                 {{ form.price.errors.0 }}
                             </div>
                             {% endif %}
@@ -206,14 +206,17 @@
 
                     <!-- Live Calculation Preview Box -->
                     <div class="vp-calc-preview">
-                        <div class="vp-calc-title">{% trans "Customer Price & Margin Preview" %}</div>
+                        <div class="vp-calc-title">
+                            <i data-lucide="calculator" style="width: 14px; height: 14px;"></i>
+                            {% trans "Customer Price & Margin Preview" %}
+                        </div>
                         <div class="vp-calc-row">
                             <span style="color: #E2E8F0;">{% trans "Original Price" %}:</span>
                             <span id="previewOriginal" style="text-decoration: line-through; color: #94A3B8;">$0.00</span>
                         </div>
                         <div class="vp-calc-row">
                             <span style="color: #E2E8F0;">{% trans "Discount" %}:</span>
-                            <span id="previewDiscount" style="color: #EA580C; font-weight: 700;">0% OFF</span>
+                            <span id="previewDiscount" class="vp-savings-badge">0% OFF</span>
                         </div>
                         <div class="vp-calc-row" style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; margin-top: 6px;">
                             <span style="font-weight: 700; color: #FFFFFF;">{% trans "Customer Pays" %}:</span>
@@ -227,7 +230,7 @@
             <div class="vp-card">
                 <div class="vp-card-header">
                     <h2 class="vp-card-title">
-                        <i data-lucide="boxes" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                        <i data-lucide="boxes" style="width: 18px; height: 18px; color: #10B981;"></i>
                         {% trans "Inventory & Stock Levels" %}
                     </h2>
                 </div>
@@ -235,14 +238,14 @@
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4, 1rem);">
                         <div class="form-group">
                             <label for="{{ form.quantity.id_for_label }}" class="form-label" style="font-weight: 600;">
-                                {% trans "Available Stock Quantity" %} <span style="color: #DC2626;">*</span>
+                                {% trans "Available Stock Quantity" %} <span style="color: #EF4444;">*</span>
                             </label>
                             {{ form.quantity }}
                             <span style="font-size: 0.75rem; color: #64748B; display: block; margin-top: 4px;">
                                 {% trans "Units currently available for purchase." %}
                             </span>
                             {% if form.quantity.errors %}
-                            <div class="field-error" style="color: #DC2626; font-size: 0.8125rem; margin-top: 4px;">
+                            <div class="field-error" style="color: #EF4444; font-size: 0.8125rem; margin-top: 4px;">
                                 {{ form.quantity.errors.0 }}
                             </div>
                             {% endif %}
@@ -259,7 +262,7 @@
                         </div>
                     </div>
 
-                    <div id="stockStatusBadge" style="margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.875rem;">
+                    <div id="stockStatusBadge" style="margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.875rem;">
                         <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
                         <span id="stockStatusText">{% trans "Stock status is healthy" %}</span>
                     </div>
@@ -273,15 +276,15 @@
             <div class="vp-card">
                 <div class="vp-card-header">
                     <h2 class="vp-card-title">
-                        <i data-lucide="image" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                        <i data-lucide="image" style="width: 18px; height: 18px; color: #10B981;"></i>
                         {% trans "Product Photos" %}
                     </h2>
                 </div>
                 <div class="vp-card-body">
                     <!-- Recommended Image Guidelines Notice -->
                     <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 0.8125rem; color: #475569;">
-                        <strong style="color: #111827; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
-                            <i data-lucide="camera" style="width: 15px; height: 15px; color: #2563EB;"></i>
+                        <strong style="color: #1E293B; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                            <i data-lucide="camera" style="width: 15px; height: 15px; color: #10B981;"></i>
                             {% trans "Recommended Photo Guidelines" %}
                         </strong>
                         <ul style="margin: 0; padding-left: 18px; line-height: 1.5;">
@@ -293,8 +296,8 @@
 
                     <!-- File Dropzone -->
                     <div class="vp-upload-zone" onclick="document.getElementById('id_product_images').click()">
-                        <i data-lucide="upload-cloud" style="width: 36px; height: 36px; color: #2563EB; margin: 0 auto 8px;"></i>
-                        <div style="font-weight: 600; font-size: 0.9375rem; color: #111827;">
+                        <i data-lucide="upload-cloud" style="width: 36px; height: 36px; color: #10B981; margin: 0 auto 8px;"></i>
+                        <div style="font-weight: 600; font-size: 0.9375rem; color: #1E293B;">
                             {% trans "Choose Photos or Drag & Drop" %}
                         </div>
                         <div style="font-size: 0.75rem; color: #64748B; margin-top: 4px;">
@@ -311,8 +314,8 @@
 
                     <!-- Existing Images (when editing) -->
                     {% if is_edit and existing_images %}
-                    <div style="margin-top: 20px; border-top: 1px solid #E5E7EB; padding-top: 16px;">
-                        <h4 style="font-size: 0.875rem; font-weight: 700; color: #111827; margin: 0 0 10px;">
+                    <div style="margin-top: 20px; border-top: 1px solid #E2E8F0; padding-top: 16px;">
+                        <h4 style="font-size: 0.875rem; font-weight: 700; color: #1E293B; margin: 0 0 10px;">
                             {% trans "Existing Photos" %} ({{ existing_images.count }})
                         </h4>
                         <div class="vp-image-preview-grid">
@@ -327,7 +330,7 @@
                                         <input type="radio" name="primary_existing_image" value="{{ img.id }}" {% if img.is_primary %}checked{% endif %}>
                                         <span>{% trans "Primary" %}</span>
                                     </label>
-                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer; color: #DC2626;">
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer; color: #EF4444;">
                                         <input type="checkbox" name="delete_images" value="{{ img.id }}">
                                         <span>{% trans "Delete" %}</span>
                                     </label>
@@ -344,7 +347,7 @@
             <div class="vp-card">
                 <div class="vp-card-header">
                     <h2 class="vp-card-title">
-                        <i data-lucide="eye" style="width: 18px; height: 18px; color: #2563EB;"></i>
+                        <i data-lucide="eye" style="width: 18px; height: 18px; color: #10B981;"></i>
                         {% trans "Visibility & Actions" %}
                     </h2>
                 </div>
@@ -364,7 +367,7 @@
                     <div class="form-group" style="margin-bottom: var(--space-5, 1.25rem);">
                         <label class="form-check-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                             {{ form.is_featured }}
-                            <span style="font-weight: 600; font-size: 0.875rem; color: #111827;">
+                            <span style="font-weight: 600; font-size: 0.875rem; color: #1E293B;">
                                 {% trans "Feature this product in store highlights" %}
                             </span>
                         </label>
