@@ -975,8 +975,22 @@
 
 /* ==========================================================================
    Scoped Vendor Login Colour Blocking System
-   Theme: Soft grey background, White card, Navy branding, Blue action button
+   Theme: Soft grey background (#F5F7FA), White card (#FFFFFF), Navy branding (#0F172A), Blue action button (#2563EB)
    ========================================================================== */
+body.vendor-mode,
+body.vendor-mode .login-bg,
+body:has(.login-card-x[data-role="vendor"]) .login-bg {
+    background: #F5F7FA !important;
+}
+
+body.vendor-mode .particle-canvas,
+body.vendor-mode .gradient-orbs,
+body:has(.login-card-x[data-role="vendor"]) .particle-canvas,
+body:has(.login-card-x[data-role="vendor"]) .gradient-orbs {
+    opacity: 0 !important;
+    display: none !important;
+}
+
 .role-option[data-role="vendor"]:hover,
 .role-option[data-role="vendor"]:focus-visible {
     border-color: #2563EB !important;
@@ -992,18 +1006,18 @@
 .login-card-x[data-role="vendor"] {
     background: #FFFFFF !important;
     border: 1px solid #E5E7EB !important;
-    box-shadow: 0 20px 25px -5px rgba(23, 37, 84, 0.1), 0 10px 10px -5px rgba(23, 37, 84, 0.04) !important;
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04) !important;
 }
 
 .login-card-x[data-role="vendor"] .login-logo-x {
-    background: #172554 !important;
+    background: #0F172A !important;
     color: #FFFFFF !important;
-    border: 1px solid rgba(23, 37, 84, 0.3) !important;
-    box-shadow: 0 4px 10px rgba(23, 37, 84, 0.25) !important;
+    border: 1px solid rgba(15, 23, 42, 0.3) !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25) !important;
 }
 
 .login-card-x[data-role="vendor"] .login-title-x {
-    color: #172554 !important;
+    color: #111827 !important;
 }
 
 .login-card-x[data-role="vendor"] .login-subtitle-x {
@@ -1014,12 +1028,12 @@
     color: #64748B !important;
 }
 .login-card-x[data-role="vendor"] .back-btn:hover {
-    color: #172554 !important;
+    color: #111827 !important;
 }
 
 .login-card-x[data-role="vendor"] .form-input {
     background: #FFFFFF !important;
-    border: 1px solid #E5E7EB !important;
+    border: 1px solid #CBD5E1 !important;
     color: #111827 !important;
 }
 .login-card-x[data-role="vendor"] .form-input:focus {

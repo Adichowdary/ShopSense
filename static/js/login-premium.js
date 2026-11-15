@@ -121,6 +121,7 @@
     function showLoginPanel(role, animate) {
         var conf = ROLE_CONFIG[role] || ROLE_CONFIG.customer;
 
+        document.body.classList.toggle('vendor-mode', role === 'vendor');
         els.loginCard.setAttribute('data-role', role);
         els.loginLogo.innerHTML = conf.icon;
         els.loginTitle.textContent = conf.title;
@@ -149,6 +150,7 @@
     }
 
     function showRoleSelector() {
+        document.body.classList.remove('vendor-mode');
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
         currentRole = null;
         clearAllErrors();

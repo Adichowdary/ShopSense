@@ -1,24 +1,34 @@
 /* ==========================================================================
    ShopSense - Vendor Portal & Management System Styles
-   Theme: Official Vendor Colour-Blocking System
+   Theme: Premium Light Colour-Blocking System
    Palette:
-     Main: Background #FFFFFF, Secondary #F5F7FA, Sidebar #172554, Action #2563EB, Text #111827, Secondary Text #64748B, Border #E5E7EB
-     Status: Success #16A34A (#DCFCE7), Warning #D97706 (#FEF3C7), Danger #DC2626 (#FEE2E2), Info #0284C7 (#E0F2FE), Discount #EA580C (#FFEDD5), Neutral #64748B (#F1F5F9)
+     Sidebar: #0F172A | Main background: #F5F7FA | Top navigation: #FFFFFF
+     Content cards: #FFFFFF | Card borders: #E5E7EB
+     Headings: #111827 | Main text: #374151 | Secondary text: #64748B
+     Primary buttons: #2563EB | Button text: #FFFFFF
+     Input backgrounds: #FFFFFF | Input text: #111827 | Input borders: #CBD5E1
+     Table headers: #F1F5F9
+     Status: Success #16A34A (#DCFCE7), Warning #D97706 (#FEF3C7), Danger #DC2626 (#FEE2E2), Discount #EA580C (#FFEDD5)
    ========================================================================== */
 
 :root {
     /* Main Colours */
     --vp-bg-primary: #FFFFFF;
     --vp-bg-secondary: #F5F7FA;
-    --vp-sidebar-bg: #172554;
+    --vp-sidebar-bg: #0F172A;
     --vp-sidebar-text: #FFFFFF;
     --vp-sidebar-icon: #CBD5E1;
-    --vp-sidebar-hover: #1E3A8A;
+    --vp-sidebar-hover: #1E293B;
     --vp-primary-action: #2563EB;
     --vp-primary-action-hover: #1D4ED8;
-    --vp-text-main: #111827;
+    --vp-headings: #111827;
+    --vp-text-main: #374151;
     --vp-text-secondary: #64748B;
     --vp-border: #E5E7EB;
+    --vp-input-bg: #FFFFFF;
+    --vp-input-text: #111827;
+    --vp-input-border: #CBD5E1;
+    --vp-table-header-bg: #F1F5F9;
 
     /* Status Colours */
     --vp-success: #16A34A;
@@ -44,20 +54,25 @@
     --vp-shadow-lg: 0 10px 15px -3px rgba(17, 24, 39, 0.08), 0 4px 6px -4px rgba(17, 24, 39, 0.04);
 }
 
-/* ===== Shell & Layout (Secondary Background #F5F7FA) ===== */
+/* ===== Force Body & Shell to Light Theme (#F5F7FA) ===== */
+body.vendor-portal-page {
+    background-color: #F5F7FA !important;
+    color: #374151 !important;
+}
+
 .vp-shell {
     display: flex;
     min-height: 100vh;
-    background-color: var(--vp-bg-secondary);
-    color: var(--vp-text-main);
+    background-color: #F5F7FA !important;
+    color: #374151 !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* ===== Section 4: Sidebar Navigation (#172554) ===== */
+/* ===== Sidebar Navigation (#0F172A) ===== */
 .vp-shell .sidebar {
-    background-color: var(--vp-sidebar-bg) !important;
+    background-color: #0F172A !important;
     border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: var(--vp-sidebar-text);
+    color: #FFFFFF !important;
     display: flex;
     flex-direction: column;
     width: var(--sidebar-width, 260px);
@@ -75,7 +90,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: var(--vp-sidebar-bg);
+    background-color: #0F172A !important;
 }
 
 .vp-shell .sidebar-logo {
@@ -83,15 +98,15 @@
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
-    color: var(--vp-sidebar-text);
+    color: #FFFFFF !important;
 }
 
 .vp-shell .sidebar-logo-icon {
     width: 36px;
     height: 36px;
     border-radius: var(--vp-radius-md);
-    background: var(--vp-primary-action) !important;
-    color: #FFFFFF;
+    background: #2563EB !important;
+    color: #FFFFFF !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -214,8 +229,8 @@ body.sidebar-collapsed .vp-main {
 
 /* ===== Top Header Bar (White #FFFFFF, Border #E5E7EB) ===== */
 .vp-header {
-    background-color: var(--vp-bg-primary);
-    border-bottom: 1px solid var(--vp-border);
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E5E7EB !important;
     padding: 0.75rem 1.75rem;
     display: flex;
     align-items: center;
@@ -236,7 +251,7 @@ body.sidebar-collapsed .vp-main {
 .vp-header-title {
     font-size: 1.125rem;
     font-weight: 700;
-    color: var(--vp-sidebar-bg);
+    color: #111827 !important;
     margin: 0;
     display: flex;
     align-items: center;
@@ -254,15 +269,15 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-badge-active {
-    background-color: var(--vp-success-bg);
-    color: var(--vp-success);
-    border: 1px solid #BBF7D0;
+    background-color: #DCFCE7 !important;
+    color: #16A34A !important;
+    border: 1px solid #BBF7D0 !important;
 }
 
 .vp-badge-pending {
-    background-color: var(--vp-warning-bg);
-    color: var(--vp-warning);
-    border: 1px solid #FDE68A;
+    background-color: #FEF3C7 !important;
+    color: #D97706 !important;
+    border: 1px solid #FDE68A !important;
 }
 
 .vp-header-right {
@@ -278,6 +293,7 @@ body.sidebar-collapsed .vp-main {
     max-width: 1440px;
     width: 100%;
     margin: 0 auto;
+    background-color: #F5F7FA !important;
 }
 
 /* ===== Page Header Banner ===== */
@@ -293,7 +309,7 @@ body.sidebar-collapsed .vp-main {
 .vp-page-title {
     font-size: 1.625rem;
     font-weight: 800;
-    color: var(--vp-sidebar-bg);
+    color: #111827 !important;
     margin: 0;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -301,7 +317,7 @@ body.sidebar-collapsed .vp-main {
 
 .vp-page-subtitle {
     font-size: 0.875rem;
-    color: var(--vp-text-secondary);
+    color: #64748B !important;
     margin: 4px 0 0;
 }
 
@@ -367,7 +383,7 @@ body.sidebar-collapsed .vp-main {
     border-color: #B91C1C !important;
 }
 
-/* ===== KPI Metric Cards (White #FFFFFF, Border #E5E7EB, Subtle Gray Accents) ===== */
+/* ===== KPI Metric Cards (White #FFFFFF, Border #E5E7EB, Light Grey Backdrop) ===== */
 .vp-kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -376,8 +392,8 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-kpi-card {
-    background: var(--vp-bg-primary);
-    border: 1px solid var(--vp-border);
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
     border-radius: var(--vp-radius-lg);
     padding: 1.25rem;
     box-shadow: var(--vp-shadow-sm);
@@ -407,7 +423,7 @@ body.sidebar-collapsed .vp-main {
 .vp-kpi-label {
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--vp-text-secondary);
+    color: #64748B !important;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -423,41 +439,41 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-kpi-icon-blue {
-    background: #EFF6FF;
-    color: var(--vp-primary-action);
+    background: #EFF6FF !important;
+    color: #2563EB !important;
 }
 
 .vp-kpi-icon-navy {
-    background: var(--vp-sidebar-bg);
-    color: #FFFFFF;
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
 }
 
 .vp-kpi-icon-green {
-    background: var(--vp-success-bg);
-    color: var(--vp-success);
+    background: #DCFCE7 !important;
+    color: #16A34A !important;
 }
 
 .vp-kpi-icon-amber {
-    background: var(--vp-warning-bg);
-    color: var(--vp-warning);
+    background: #FEF3C7 !important;
+    color: #D97706 !important;
 }
 
 .vp-kpi-icon-red {
-    background: var(--vp-danger-bg);
-    color: var(--vp-danger);
+    background: #FEE2E2 !important;
+    color: #DC2626 !important;
 }
 
 .vp-kpi-value {
     font-size: 1.875rem;
     font-weight: 800;
-    color: var(--vp-text-main);
+    color: #111827 !important;
     line-height: 1.2;
     margin: 2px 0 4px;
 }
 
 .vp-kpi-sub {
     font-size: 0.8125rem;
-    color: var(--vp-text-secondary);
+    color: #64748B !important;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -465,8 +481,8 @@ body.sidebar-collapsed .vp-main {
 
 /* ===== Filter Card & Category Tabs ===== */
 .vp-filter-card {
-    background: var(--vp-bg-primary);
-    border: 1px solid var(--vp-border);
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
     border-radius: var(--vp-radius-lg);
     padding: 1rem 1.25rem;
     margin-bottom: 1.5rem;
@@ -506,24 +522,24 @@ body.sidebar-collapsed .vp-main {
     border-radius: 9999px;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--vp-text-secondary);
-    background-color: var(--vp-bg-primary);
-    border: 1px solid var(--vp-border);
+    color: #64748B !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
     text-decoration: none;
     transition: all 0.15s ease;
     white-space: nowrap;
 }
 
 .vp-tab-pill:hover {
-    background-color: var(--vp-neutral-bg);
-    color: var(--vp-text-main);
-    border-color: #CBD5E1;
+    background-color: #F1F5F9 !important;
+    color: #111827 !important;
+    border-color: #CBD5E1 !important;
 }
 
 .vp-tab-pill.active {
-    background-color: var(--vp-primary-action) !important;
+    background-color: #2563EB !important;
     color: #FFFFFF !important;
-    border-color: var(--vp-primary-action) !important;
+    border-color: #2563EB !important;
     box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
 }
 
@@ -542,8 +558,8 @@ body.sidebar-collapsed .vp-main {
 
 /* ===== Card Container (White Surface #FFFFFF, Border #E5E7EB) ===== */
 .vp-card {
-    background: var(--vp-bg-primary);
-    border: 1px solid var(--vp-border);
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
     border-radius: var(--vp-radius-lg);
     overflow: hidden;
     box-shadow: var(--vp-shadow-sm);
@@ -552,18 +568,18 @@ body.sidebar-collapsed .vp-main {
 
 .vp-card-header {
     padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--vp-border);
+    border-bottom: 1px solid #E5E7EB !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    background: var(--vp-bg-secondary);
+    background: #FFFFFF !important;
 }
 
 .vp-card-title {
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--vp-sidebar-bg);
+    color: #111827 !important;
     margin: 0;
     display: flex;
     align-items: center;
@@ -572,6 +588,50 @@ body.sidebar-collapsed .vp-main {
 
 .vp-card-body {
     padding: 1.25rem;
+}
+
+/* ===== Form Inputs, Dropdowns & Textareas (White #FFFFFF, Border #CBD5E1, Text #111827) ===== */
+.vp-shell .form-input,
+.vp-shell .form-select,
+.vp-shell .form-textarea,
+.vp-shell input[type="text"],
+.vp-shell input[type="number"],
+.vp-shell input[type="search"],
+.vp-shell input[type="date"],
+.vp-shell input[type="email"],
+.vp-shell input[type="password"],
+.vp-shell select,
+.vp-shell textarea {
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.vp-shell .form-input:focus,
+.vp-shell .form-select:focus,
+.vp-shell .form-textarea:focus,
+.vp-shell input:focus,
+.vp-shell select:focus,
+.vp-shell textarea:focus {
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    outline: none !important;
+}
+
+.vp-shell .form-input::placeholder,
+.vp-shell input::placeholder,
+.vp-shell textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+.vp-shell label,
+.vp-shell .form-label {
+    color: #111827 !important;
+    font-weight: 600 !important;
 }
 
 /* ===== Product & Order Data Tables ===== */
@@ -587,26 +647,31 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-table th {
-    background: #F8FAFC;
-    color: var(--vp-text-secondary);
+    background-color: #F1F5F9 !important;
+    color: #64748B !important;
     font-weight: 600;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 12px 16px;
-    border-bottom: 1px solid var(--vp-border);
+    border-bottom: 1px solid #E5E7EB !important;
     white-space: nowrap;
 }
 
 .vp-table td {
     padding: 14px 16px;
-    border-bottom: 1px solid var(--vp-border);
-    color: var(--vp-text-main);
+    border-bottom: 1px solid #E5E7EB !important;
+    background-color: #FFFFFF !important;
+    color: #374151 !important;
     vertical-align: middle;
 }
 
-.vp-table tbody tr:hover {
-    background-color: #F8FAFC;
+.vp-table tbody tr:hover td {
+    background-color: #F8FAFC !important;
+}
+
+.vp-table td a {
+    color: #111827 !important;
 }
 
 /* Thumbnails */
@@ -721,19 +786,20 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-calc-preview {
-    background: linear-gradient(135deg, var(--vp-sidebar-bg) 0%, var(--vp-sidebar-hover) 100%);
-    color: #FFFFFF;
+    background: #F1F5F9 !important;
+    border: 1px solid #E5E7EB !important;
+    color: #111827 !important;
     border-radius: var(--vp-radius-lg);
     padding: 1.25rem;
     margin-top: 1rem;
-    box-shadow: var(--vp-shadow-md);
+    box-shadow: var(--vp-shadow-sm);
 }
 
 .vp-calc-title {
     font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #93C5FD;
+    color: #111827 !important;
     font-weight: 700;
     margin: 0 0 10px;
     display: flex;
@@ -747,17 +813,19 @@ body.sidebar-collapsed .vp-main {
     align-items: baseline;
     margin-bottom: 6px;
     font-size: 0.9rem;
+    color: #374151 !important;
 }
 
 .vp-calc-selling {
     font-size: 1.625rem;
     font-weight: 800;
-    color: #FFFFFF;
+    color: #111827 !important;
 }
 
 .vp-savings-badge {
-    background: var(--vp-discount);
-    color: #FFFFFF;
+    background: #FFEDD5 !important;
+    color: #EA580C !important;
+    border: 1px solid #FED7AA !important;
     padding: 2px 8px;
     border-radius: var(--vp-radius-sm);
     font-size: 0.75rem;
@@ -766,18 +834,19 @@ body.sidebar-collapsed .vp-main {
 
 /* ===== Image Upload Dropzone ===== */
 .vp-upload-zone {
-    border: 2px dashed #CBD5E1;
+    border: 2px dashed #CBD5E1 !important;
     border-radius: var(--vp-radius-lg);
     padding: 1.5rem;
     text-align: center;
-    background: var(--vp-neutral-bg);
+    background: #F8FAFC !important;
+    color: #111827 !important;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .vp-upload-zone:hover {
-    border-color: var(--vp-primary-action);
-    background: #EFF6FF;
+    border-color: #2563EB !important;
+    background: #EFF6FF !important;
 }
 
 .vp-image-preview-grid {
