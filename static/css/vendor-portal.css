@@ -1,51 +1,63 @@
 /* ==========================================================================
    ShopSense - Vendor Portal & Management System Styles
-   Theme: Premium Modern UI — Deep Navy (#14213D) + Emerald Green (#10B981)
-   Design Proportions: 70% White/Light (#F3F6FA, #FFFFFF), 20% Navy (#14213D), 10% Accents (#10B981, #F59E0B, #EF4444)
+   Theme: Official Vendor Colour-Blocking System
+   Palette:
+     Main: Background #FFFFFF, Secondary #F5F7FA, Sidebar #172554, Action #2563EB, Text #111827, Secondary Text #64748B, Border #E5E7EB
+     Status: Success #16A34A (#DCFCE7), Warning #D97706 (#FEF3C7), Danger #DC2626 (#FEE2E2), Info #0284C7 (#E0F2FE), Discount #EA580C (#FFEDD5), Neutral #64748B (#F1F5F9)
    ========================================================================== */
 
 :root {
-    /* Design Tokens */
-    --vp-navy: #14213D;
-    --vp-navy-light: #1E293B;
-    --vp-navy-dark: #0B132B;
-    --vp-emerald: #10B981;
-    --vp-emerald-hover: #059669;
-    --vp-emerald-light: #ECFDF5;
-    --vp-emerald-border: #A7F3D0;
-    --vp-white: #FFFFFF;
-    --vp-bg-light: #F3F6FA;
-    --vp-text-main: #1E293B;
+    /* Main Colours */
+    --vp-bg-primary: #FFFFFF;
+    --vp-bg-secondary: #F5F7FA;
+    --vp-sidebar-bg: #172554;
+    --vp-sidebar-text: #FFFFFF;
+    --vp-sidebar-icon: #CBD5E1;
+    --vp-sidebar-hover: #1E3A8A;
+    --vp-primary-action: #2563EB;
+    --vp-primary-action-hover: #1D4ED8;
+    --vp-text-main: #111827;
     --vp-text-secondary: #64748B;
-    --vp-border: #E2E8F0;
-    --vp-border-focus: #10B981;
-    --vp-warning: #F59E0B;
-    --vp-warning-light: #FFFBEB;
-    --vp-danger: #EF4444;
-    --vp-danger-light: #FEF2F2;
+    --vp-border: #E5E7EB;
+
+    /* Status Colours */
+    --vp-success: #16A34A;
+    --vp-success-bg: #DCFCE7;
+    --vp-warning: #D97706;
+    --vp-warning-bg: #FEF3C7;
+    --vp-danger: #DC2626;
+    --vp-danger-bg: #FEE2E2;
+    --vp-info: #0284C7;
+    --vp-info-bg: #E0F2FE;
+    --vp-discount: #EA580C;
+    --vp-discount-bg: #FFEDD5;
+    --vp-neutral: #64748B;
+    --vp-neutral-bg: #F1F5F9;
+
+    /* Spacing & Radii */
     --vp-radius-sm: 6px;
     --vp-radius-md: 8px;
     --vp-radius-lg: 12px;
     --vp-radius-xl: 16px;
-    --vp-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-    --vp-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
-    --vp-shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+    --vp-shadow-sm: 0 1px 2px 0 rgba(17, 24, 39, 0.05);
+    --vp-shadow-md: 0 4px 6px -1px rgba(17, 24, 39, 0.07), 0 2px 4px -2px rgba(17, 24, 39, 0.05);
+    --vp-shadow-lg: 0 10px 15px -3px rgba(17, 24, 39, 0.08), 0 4px 6px -4px rgba(17, 24, 39, 0.04);
 }
 
-/* ===== Layout Structure (70% Light Base) ===== */
+/* ===== Shell & Layout (Secondary Background #F5F7FA) ===== */
 .vp-shell {
     display: flex;
     min-height: 100vh;
-    background-color: var(--vp-bg-light);
+    background-color: var(--vp-bg-secondary);
     color: var(--vp-text-main);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* ===== 20% Deep Navy: Vendor Navigation Sidebar ===== */
+/* ===== Section 4: Sidebar Navigation (#172554) ===== */
 .vp-shell .sidebar {
-    background-color: var(--vp-navy) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-    color: #FFFFFF;
+    background-color: var(--vp-sidebar-bg) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--vp-sidebar-text);
     display: flex;
     flex-direction: column;
     width: var(--sidebar-width, 260px);
@@ -59,11 +71,11 @@
 
 .vp-shell .sidebar-header {
     padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: var(--vp-navy);
+    background-color: var(--vp-sidebar-bg);
 }
 
 .vp-shell .sidebar-logo {
@@ -71,20 +83,20 @@
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
-    color: #FFFFFF;
+    color: var(--vp-sidebar-text);
 }
 
 .vp-shell .sidebar-logo-icon {
     width: 36px;
     height: 36px;
     border-radius: var(--vp-radius-md);
-    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    background: var(--vp-primary-action) !important;
     color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
 }
 
 .vp-shell .sidebar-logo-text {
@@ -95,9 +107,9 @@
 }
 
 .vp-shell .sidebar-toggle {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.75);
     border-radius: var(--vp-radius-sm);
     padding: 6px;
     cursor: pointer;
@@ -105,7 +117,7 @@
 }
 
 .vp-shell .sidebar-toggle:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.15);
     color: #FFFFFF;
 }
 
@@ -124,7 +136,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.5) !important;
     padding: 0 0.75rem;
     margin-bottom: 0.35rem;
 }
@@ -144,41 +156,40 @@
     align-items: center;
     gap: 0.75rem;
     padding: 0.625rem 0.75rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.85) !important;
     border-radius: var(--vp-radius-md);
     text-decoration: none;
     font-size: 0.875rem;
     font-weight: 500;
     transition: all 0.15s ease;
-    border-left: 3px solid transparent;
-}
-
-.vp-shell .nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #FFFFFF;
-}
-
-.vp-shell .nav-link.active {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #FFFFFF;
-    font-weight: 600;
-    border-left-color: var(--vp-emerald);
-}
-
-.vp-shell .nav-link.active .nav-icon {
-    color: var(--vp-emerald);
 }
 
 .vp-shell .nav-icon {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--vp-sidebar-icon) !important;
     transition: color 0.15s ease;
 }
 
+.vp-shell .nav-link:hover {
+    background-color: var(--vp-sidebar-hover) !important;
+    color: #FFFFFF !important;
+}
+
 .vp-shell .nav-link:hover .nav-icon {
-    color: #FFFFFF;
+    color: #FFFFFF !important;
+}
+
+.vp-shell .nav-link.active {
+    background-color: var(--vp-primary-action) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.vp-shell .nav-link.active .nav-icon {
+    color: #FFFFFF !important;
 }
 
 .vp-main {
@@ -201,9 +212,9 @@ body.sidebar-collapsed .vp-main {
     }
 }
 
-/* ===== Top Header Bar (White with Navy + Emerald Accents) ===== */
+/* ===== Top Header Bar (White #FFFFFF, Border #E5E7EB) ===== */
 .vp-header {
-    background-color: var(--vp-white);
+    background-color: var(--vp-bg-primary);
     border-bottom: 1px solid var(--vp-border);
     padding: 0.75rem 1.75rem;
     display: flex;
@@ -225,7 +236,7 @@ body.sidebar-collapsed .vp-main {
 .vp-header-title {
     font-size: 1.125rem;
     font-weight: 700;
-    color: var(--vp-navy);
+    color: var(--vp-sidebar-bg);
     margin: 0;
     display: flex;
     align-items: center;
@@ -243,14 +254,14 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-badge-active {
-    background-color: var(--vp-emerald-light);
-    color: #047857;
-    border: 1px solid var(--vp-emerald-border);
+    background-color: var(--vp-success-bg);
+    color: var(--vp-success);
+    border: 1px solid #BBF7D0;
 }
 
 .vp-badge-pending {
-    background-color: var(--vp-warning-light);
-    color: #B45309;
+    background-color: var(--vp-warning-bg);
+    color: var(--vp-warning);
     border: 1px solid #FDE68A;
 }
 
@@ -260,7 +271,7 @@ body.sidebar-collapsed .vp-main {
     gap: 0.75rem;
 }
 
-/* ===== Content Area (70% Light Canvas) ===== */
+/* ===== Content Area ===== */
 .vp-content {
     flex: 1;
     padding: 1.75rem;
@@ -282,7 +293,7 @@ body.sidebar-collapsed .vp-main {
 .vp-page-title {
     font-size: 1.625rem;
     font-weight: 800;
-    color: var(--vp-navy);
+    color: var(--vp-sidebar-bg);
     margin: 0;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -301,26 +312,26 @@ body.sidebar-collapsed .vp-main {
     flex-wrap: wrap;
 }
 
-/* ===== 10% Accent: Buttons ===== */
+/* ===== Section 5: Button System ===== */
 .vp-shell .btn-primary {
-    background-color: var(--vp-emerald) !important;
-    border-color: var(--vp-emerald) !important;
+    background-color: var(--vp-primary-action) !important;
+    border-color: var(--vp-primary-action) !important;
     color: #FFFFFF !important;
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(16, 185, 129, 0.25);
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
     transition: all 0.15s ease;
 }
 
 .vp-shell .btn-primary:hover,
 .vp-shell .btn-primary:focus {
-    background-color: var(--vp-emerald-hover) !important;
-    border-color: var(--vp-emerald-hover) !important;
-    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
+    background-color: var(--vp-primary-action-hover) !important;
+    border-color: var(--vp-primary-action-hover) !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
     transform: translateY(-1px);
 }
 
 .vp-shell .btn-outline {
-    background-color: var(--vp-white) !important;
+    background-color: var(--vp-bg-primary) !important;
     border: 1px solid var(--vp-border) !important;
     color: var(--vp-text-main) !important;
     font-weight: 500;
@@ -328,9 +339,9 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-shell .btn-outline:hover {
-    background-color: #F8FAFC !important;
-    border-color: var(--vp-emerald) !important;
-    color: var(--vp-emerald) !important;
+    background-color: var(--vp-neutral-bg) !important;
+    border-color: #CBD5E1 !important;
+    color: var(--vp-primary-action) !important;
 }
 
 .vp-shell .btn-ghost {
@@ -341,7 +352,7 @@ body.sidebar-collapsed .vp-main {
 
 .vp-shell .btn-ghost:hover {
     background: rgba(0, 0, 0, 0.04);
-    color: var(--vp-navy);
+    color: var(--vp-sidebar-bg);
 }
 
 .vp-shell .btn-danger {
@@ -352,11 +363,11 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-shell .btn-danger:hover {
-    background-color: #DC2626 !important;
-    border-color: #DC2626 !important;
+    background-color: #B91C1C !important;
+    border-color: #B91C1C !important;
 }
 
-/* ===== KPI Metric Cards (Clean White with Color-Coded Badges) ===== */
+/* ===== KPI Metric Cards (White #FFFFFF, Border #E5E7EB, Subtle Gray Accents) ===== */
 .vp-kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -365,7 +376,7 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-kpi-card {
-    background: var(--vp-white);
+    background: var(--vp-bg-primary);
     border: 1px solid var(--vp-border);
     border-radius: var(--vp-radius-lg);
     padding: 1.25rem;
@@ -383,7 +394,7 @@ body.sidebar-collapsed .vp-main {
 .vp-kpi-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--vp-shadow-md);
-    border-color: var(--vp-emerald-border);
+    border-color: #BFDBFE;
 }
 
 .vp-kpi-top {
@@ -411,38 +422,35 @@ body.sidebar-collapsed .vp-main {
     flex-shrink: 0;
 }
 
-.vp-kpi-icon-green {
-    background: var(--vp-emerald-light);
-    color: var(--vp-emerald);
-    border: 1px solid var(--vp-emerald-border);
+.vp-kpi-icon-blue {
+    background: #EFF6FF;
+    color: var(--vp-primary-action);
 }
 
 .vp-kpi-icon-navy {
-    background: var(--vp-navy);
+    background: var(--vp-sidebar-bg);
     color: #FFFFFF;
 }
 
+.vp-kpi-icon-green {
+    background: var(--vp-success-bg);
+    color: var(--vp-success);
+}
+
 .vp-kpi-icon-amber {
-    background: var(--vp-warning-light);
+    background: var(--vp-warning-bg);
     color: var(--vp-warning);
-    border: 1px solid #FDE68A;
 }
 
 .vp-kpi-icon-red {
-    background: var(--vp-danger-light);
+    background: var(--vp-danger-bg);
     color: var(--vp-danger);
-    border: 1px solid #FECACA;
-}
-
-.vp-kpi-icon-blue {
-    background: rgba(20, 33, 61, 0.08);
-    color: var(--vp-navy);
 }
 
 .vp-kpi-value {
     font-size: 1.875rem;
     font-weight: 800;
-    color: var(--vp-navy);
+    color: var(--vp-text-main);
     line-height: 1.2;
     margin: 2px 0 4px;
 }
@@ -455,9 +463,9 @@ body.sidebar-collapsed .vp-main {
     gap: 4px;
 }
 
-/* ===== Filter Bar & Category Pills ===== */
+/* ===== Filter Card & Category Tabs ===== */
 .vp-filter-card {
-    background: var(--vp-white);
+    background: var(--vp-bg-primary);
     border: 1px solid var(--vp-border);
     border-radius: var(--vp-radius-lg);
     padding: 1rem 1.25rem;
@@ -499,7 +507,7 @@ body.sidebar-collapsed .vp-main {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--vp-text-secondary);
-    background-color: var(--vp-white);
+    background-color: var(--vp-bg-primary);
     border: 1px solid var(--vp-border);
     text-decoration: none;
     transition: all 0.15s ease;
@@ -507,16 +515,16 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-tab-pill:hover {
-    background-color: #F8FAFC;
-    color: var(--vp-navy);
+    background-color: var(--vp-neutral-bg);
+    color: var(--vp-text-main);
     border-color: #CBD5E1;
 }
 
 .vp-tab-pill.active {
-    background-color: var(--vp-emerald) !important;
+    background-color: var(--vp-primary-action) !important;
     color: #FFFFFF !important;
-    border-color: var(--vp-emerald) !important;
-    box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
+    border-color: var(--vp-primary-action) !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
 }
 
 .vp-tab-count {
@@ -532,9 +540,9 @@ body.sidebar-collapsed .vp-main {
     color: #FFFFFF;
 }
 
-/* ===== Card Container ===== */
+/* ===== Card Container (White Surface #FFFFFF, Border #E5E7EB) ===== */
 .vp-card {
-    background: var(--vp-white);
+    background: var(--vp-bg-primary);
     border: 1px solid var(--vp-border);
     border-radius: var(--vp-radius-lg);
     overflow: hidden;
@@ -549,13 +557,13 @@ body.sidebar-collapsed .vp-main {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    background: #FAFAFC;
+    background: var(--vp-bg-secondary);
 }
 
 .vp-card-title {
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--vp-navy);
+    color: var(--vp-sidebar-bg);
     margin: 0;
     display: flex;
     align-items: center;
@@ -566,7 +574,7 @@ body.sidebar-collapsed .vp-main {
     padding: 1.25rem;
 }
 
-/* ===== Data Table (70% Clean Surface) ===== */
+/* ===== Product & Order Data Tables ===== */
 .vp-table-wrap {
     overflow-x: auto;
 }
@@ -601,7 +609,7 @@ body.sidebar-collapsed .vp-main {
     background-color: #F8FAFC;
 }
 
-/* Product Thumbnails */
+/* Thumbnails */
 .vp-thumb-box {
     width: 48px;
     height: 48px;
@@ -619,10 +627,10 @@ body.sidebar-collapsed .vp-main {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: var(--vp-white);
+    background: var(--vp-bg-primary);
 }
 
-/* Stock Badges (Emerald / Amber / Red) */
+/* ===== Status Badges ===== */
 .vp-stock-badge {
     display: inline-flex;
     align-items: center;
@@ -635,24 +643,30 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-stock-in {
-    background-color: var(--vp-emerald-light);
-    color: #047857;
-    border: 1px solid var(--vp-emerald-border);
+    background-color: var(--vp-success-bg);
+    color: var(--vp-success);
+    border: 1px solid #BBF7D0;
 }
 
 .vp-stock-low {
-    background-color: var(--vp-warning-light);
-    color: #B45309;
+    background-color: var(--vp-warning-bg);
+    color: var(--vp-warning);
     border: 1px solid #FDE68A;
 }
 
 .vp-stock-out {
-    background-color: var(--vp-danger-light);
+    background-color: var(--vp-danger-bg);
     color: var(--vp-danger);
     border: 1px solid #FECACA;
 }
 
-/* Product Status Pill */
+.vp-stock-info {
+    background-color: var(--vp-info-bg);
+    color: var(--vp-info);
+    border: 1px solid #BAE6FD;
+}
+
+/* Product Status Pills */
 .vp-status-pill {
     display: inline-block;
     padding: 3px 8px;
@@ -663,27 +677,36 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-status-active {
-    background: var(--vp-emerald-light);
-    color: #047857;
-    border: 1px solid var(--vp-emerald-border);
+    background: var(--vp-success-bg);
+    color: var(--vp-success);
+    border: 1px solid #BBF7D0;
 }
 
 .vp-status-draft {
-    background: #F1F5F9;
-    color: var(--vp-navy);
+    background: var(--vp-neutral-bg);
+    color: var(--vp-neutral);
+    border: 1px solid #E2E8F0;
 }
 
 .vp-status-inactive {
-    background: #F1F5F9;
+    background: var(--vp-neutral-bg);
     color: var(--vp-text-secondary);
+    border: 1px solid #E2E8F0;
 }
 
 .vp-status-out_of_stock {
-    background: var(--vp-danger-light);
+    background: var(--vp-danger-bg);
     color: var(--vp-danger);
+    border: 1px solid #FECACA;
 }
 
-/* ===== Form Layout & Pricing Calculator (20% Navy Contrast Block) ===== */
+.vp-status-discount {
+    background: var(--vp-discount-bg);
+    color: var(--vp-discount);
+    border: 1px solid #FED7AA;
+}
+
+/* ===== Form Layout & Pricing Calculator ===== */
 .vp-form-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -698,7 +721,7 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-calc-preview {
-    background: linear-gradient(135deg, var(--vp-navy) 0%, var(--vp-navy-light) 100%);
+    background: linear-gradient(135deg, var(--vp-sidebar-bg) 0%, var(--vp-sidebar-hover) 100%);
     color: #FFFFFF;
     border-radius: var(--vp-radius-lg);
     padding: 1.25rem;
@@ -710,7 +733,7 @@ body.sidebar-collapsed .vp-main {
     font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #A7F3D0; /* subtle emerald accent */
+    color: #93C5FD;
     font-weight: 700;
     margin: 0 0 10px;
     display: flex;
@@ -733,7 +756,7 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-savings-badge {
-    background: var(--vp-emerald);
+    background: var(--vp-discount);
     color: #FFFFFF;
     padding: 2px 8px;
     border-radius: var(--vp-radius-sm);
@@ -747,14 +770,14 @@ body.sidebar-collapsed .vp-main {
     border-radius: var(--vp-radius-lg);
     padding: 1.5rem;
     text-align: center;
-    background: #F8FAFC;
+    background: var(--vp-neutral-bg);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .vp-upload-zone:hover {
-    border-color: var(--vp-emerald);
-    background: var(--vp-emerald-light);
+    border-color: var(--vp-primary-action);
+    background: #EFF6FF;
 }
 
 .vp-image-preview-grid {
@@ -768,7 +791,7 @@ body.sidebar-collapsed .vp-main {
     position: relative;
     border-radius: var(--vp-radius-md);
     border: 2px solid var(--vp-border);
-    background: var(--vp-white);
+    background: var(--vp-bg-primary);
     padding: 4px;
     display: flex;
     flex-direction: column;
@@ -777,8 +800,8 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-preview-item.is-primary {
-    border-color: var(--vp-emerald);
-    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    border-color: var(--vp-primary-action);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
 }
 
 .vp-preview-img {
@@ -793,7 +816,7 @@ body.sidebar-collapsed .vp-main {
     position: absolute;
     top: 6px;
     left: 6px;
-    background: var(--vp-emerald);
+    background: var(--vp-primary-action);
     color: #FFFFFF;
     font-size: 0.65rem;
     font-weight: 700;
@@ -809,7 +832,7 @@ body.sidebar-collapsed .vp-main {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: rgba(239, 68, 68, 0.95);
+    background: rgba(220, 38, 38, 0.95);
     color: #FFFFFF;
     display: inline-flex;
     align-items: center;
@@ -820,7 +843,7 @@ body.sidebar-collapsed .vp-main {
     padding: 0;
 }
 
-/* ===== Sales Chart Bars (Emerald Bars on Clean Card) ===== */
+/* ===== Sales Chart Bars (Blue #2563EB) ===== */
 .vp-chart-wrap {
     display: flex;
     align-items: flex-end;
@@ -844,7 +867,7 @@ body.sidebar-collapsed .vp-main {
 .vp-chart-bar {
     width: 100%;
     max-width: 44px;
-    background: var(--vp-emerald);
+    background: var(--vp-primary-action);
     border-radius: 6px 6px 0 0;
     min-height: 4px;
     transition: height 0.3s ease, background 0.15s ease;
@@ -853,7 +876,7 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-chart-bar:hover {
-    background: var(--vp-emerald-hover);
+    background: var(--vp-primary-action-hover);
 }
 
 .vp-chart-label {

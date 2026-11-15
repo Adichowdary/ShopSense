@@ -972,3 +972,90 @@
         transition: none !important;
     }
 }
+
+/* ==========================================================================
+   Scoped Vendor Login Colour Blocking System
+   Theme: Soft grey background, White card, Navy branding, Blue action button
+   ========================================================================== */
+.role-option[data-role="vendor"]:hover,
+.role-option[data-role="vendor"]:focus-visible {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 1px #2563EB, 0 10px 25px -5px rgba(37, 99, 235, 0.2) !important;
+}
+
+.role-option[data-role="vendor"] .role-icon {
+    background: #EFF6FF !important;
+    color: #2563EB !important;
+    border-color: #BFDBFE !important;
+}
+
+.login-card-x[data-role="vendor"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 20px 25px -5px rgba(23, 37, 84, 0.1), 0 10px 10px -5px rgba(23, 37, 84, 0.04) !important;
+}
+
+.login-card-x[data-role="vendor"] .login-logo-x {
+    background: #172554 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(23, 37, 84, 0.3) !important;
+    box-shadow: 0 4px 10px rgba(23, 37, 84, 0.25) !important;
+}
+
+.login-card-x[data-role="vendor"] .login-title-x {
+    color: #172554 !important;
+}
+
+.login-card-x[data-role="vendor"] .login-subtitle-x {
+    color: #64748B !important;
+}
+
+.login-card-x[data-role="vendor"] .back-btn {
+    color: #64748B !important;
+}
+.login-card-x[data-role="vendor"] .back-btn:hover {
+    color: #172554 !important;
+}
+
+.login-card-x[data-role="vendor"] .form-input {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    color: #111827 !important;
+}
+.login-card-x[data-role="vendor"] .form-input:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+.login-card-x[data-role="vendor"] .floating-label-text {
+    color: #64748B !important;
+}
+
+.login-card-x[data-role="vendor"] .input-icon {
+    color: #64748B !important;
+}
+
+.login-card-x[data-role="vendor"] .submit-btn-x {
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+}
+.login-card-x[data-role="vendor"] .submit-btn-x:hover {
+    background: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45) !important;
+}
+
+.login-card-x[data-role="vendor"] .alert-error {
+    background: #FEE2E2 !important;
+    border-color: #FECACA !important;
+    color: #DC2626 !important;
+}
+
+.login-card-x[data-role="vendor"] .alert-success {
+    background: #DCFCE7 !important;
+    border-color: #BBF7D0 !important;
+    color: #16A34A !important;
+}
+

@@ -91,19 +91,19 @@
             var thr = parseInt(thresholdInput ? thresholdInput.value : 10) || 10;
 
             if (qty === 0) {
-                stockBadge.style.backgroundColor = '#FEF2F2';
-                stockBadge.style.color = '#EF4444';
+                stockBadge.style.backgroundColor = '#FEE2E2';
+                stockBadge.style.color = '#DC2626';
                 stockBadge.style.borderColor = '#FECACA';
                 stockText.textContent = 'Out of Stock (Customers cannot order)';
             } else if (qty <= thr) {
-                stockBadge.style.backgroundColor = '#FFFBEB';
-                stockBadge.style.color = '#B45309';
+                stockBadge.style.backgroundColor = '#FEF3C7';
+                stockBadge.style.color = '#D97706';
                 stockBadge.style.borderColor = '#FDE68A';
                 stockText.textContent = 'Low Stock Alert (Stock ≤ ' + thr + ')';
             } else {
-                stockBadge.style.backgroundColor = '#ECFDF5';
-                stockBadge.style.color = '#047857';
-                stockBadge.style.borderColor = '#A7F3D0';
+                stockBadge.style.backgroundColor = '#DCFCE7';
+                stockBadge.style.color = '#16A34A';
+                stockBadge.style.borderColor = '#BBF7D0';
                 stockText.textContent = 'In Stock & Ready for Fulfillment (' + qty + ' units)';
             }
         }
