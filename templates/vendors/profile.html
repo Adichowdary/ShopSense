@@ -35,10 +35,10 @@
                 {% endif %}
             </div>
             <div>
-                <h2 style="font-size: 1.35rem; font-weight: 800; color: #111827; margin: 0 0 4px;">
+                <h2 style="font-size: 1.35rem; font-weight: 800; color: #000000; margin: 0 0 4px;">
                     {{ vendor.business_name }}
                 </h2>
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: #64748B;">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: #000000;">
                     <span>Vendor ID: <code>{{ vendor.vendor_id }}</code></span>
                     &bull;
                     <span>{% trans "Joined" %} {{ vendor.created_at|date:"M Y" }}</span>
@@ -140,7 +140,7 @@
                     </tr>
                     <tr>
                         <td style="font-weight: 600;">{% trans "Marketplace Commission" %}</td>
-                        <td><span style="font-weight: 700; color: #111827;">{{ vendor.commission_rate }}%</span></td>
+                        <td><span style="font-weight: 700; color: #000000;">{{ vendor.commission_rate }}%</span></td>
                     </tr>
                 </tbody>
             </table>

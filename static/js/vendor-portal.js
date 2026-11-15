@@ -59,8 +59,8 @@
                 sellingInput.value = sell.toFixed(2);
             }
 
-            if (prevOriginal) prevOriginal.textContent = '$' + reg.toFixed(2);
-            if (prevSelling) prevSelling.textContent = '$' + sell.toFixed(2);
+            if (prevOriginal) prevOriginal.textContent = '₹' + reg.toFixed(2);
+            if (prevSelling) prevSelling.textContent = '₹' + sell.toFixed(2);
             if (prevDiscount) prevDiscount.textContent = (disc > 0) ? (disc.toFixed(1) + '% OFF') : 'No Discount';
         }
 

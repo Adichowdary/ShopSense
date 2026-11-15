@@ -25,7 +25,7 @@
             <i data-lucide="file-check" style="width: 18px; height: 18px; color: #2563EB;"></i>
             {% trans "Vendor Performance Summary" %}
         </h2>
-        <span style="font-size: 0.8125rem; color: #64748B;">
+        <span style="font-size: 0.8125rem; color: #000000;">
             {% trans "Generated on" %} {% now "M d, Y" %}
         </span>
     </div>
@@ -61,7 +61,7 @@
                 <tr>
                     <td style="font-weight: 600;">{% trans "Lifetime Revenue" %}</td>
                     <td style="font-weight: 800; font-size: 1.15rem; color: #16A34A;">
-                        ${{ total_revenue|floatformat:2 }}
+                        ₹{{ total_revenue|floatformat:2 }}
                     </td>
                 </tr>
             </tbody>

@@ -51,7 +51,7 @@
             <!-- Search -->
             <div style="position: relative; min-width: 240px; flex: 1;">
                 <input type="text" name="search" value="{{ current_search }}" placeholder="{% trans 'Search by product name, SKU...' %}" class="form-input" style="padding-left: 36px;">
-                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #94A3B8;"></i>
+                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #000000;"></i>
             </div>
 
             <!-- Category Filter -->
@@ -128,15 +128,15 @@
                                 {% if primary_img and primary_img.image %}
                                 <img src="{{ primary_img.image.url }}" alt="{{ product.name }}" class="vp-thumb-img">
                                 {% else %}
-                                <i data-lucide="package" style="width: 22px; height: 22px; color: #94A3B8;"></i>
+                                <i data-lucide="package" style="width: 22px; height: 22px; color: #000000;"></i>
                                 {% endif %}
                                 {% endwith %}
                             </div>
                             <div style="min-width: 0;">
-                                <a href="{% url 'vendors:product_edit' pk=product.pk %}" style="font-weight: 700; color: #111827; text-decoration: none; font-size: 0.9375rem; display: block;" class="hover-underline">
+                                <a href="{% url 'vendors:product_edit' pk=product.pk %}" style="font-weight: 700; color: #000000; text-decoration: none; font-size: 0.9375rem; display: block;" class="hover-underline">
                                     {{ product.name }}
                                 </a>
-                                <div style="font-size: 0.75rem; color: #64748B; margin-top: 2px;">
+                                <div style="font-size: 0.75rem; color: #000000; margin-top: 2px;">
                                     SKU: <code>{{ product.sku }}</code>
                                     {% if product.is_featured %}
                                     <span style="color: #16A34A; font-weight: 600; margin-left: 4px;">&bull; {% trans "Featured" %}</span>
@@ -148,19 +148,19 @@
 
                     <!-- Category -->
                     <td>
-                        <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; background: #F1F5F9; color: #475569; font-size: 0.8125rem; font-weight: 500;">
+                        <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; background: #F1F5F9; color: #000000; font-size: 0.8125rem; font-weight: 500;">
                             {{ product.category.name|default:"Uncategorized" }}
                         </span>
                     </td>
 
                     <!-- Pricing & Discount -->
                     <td>
-                        <div style="font-weight: 700; font-size: 0.9375rem; color: #111827;">
-                            ${{ product.price|floatformat:2 }}
+                        <div class="vp-price" style="font-weight: 700; font-size: 0.9375rem; color: #000000;">
+                            ₹{{ product.price|floatformat:2 }}
                         </div>
                         {% if product.compare_at_price and product.compare_at_price > product.price %}
-                        <div style="font-size: 0.75rem; color: #94A3B8; text-decoration: line-through;">
-                            ${{ product.compare_at_price|floatformat:2 }}
+                        <div style="font-size: 0.75rem; color: #000000; text-decoration: line-through;">
+                            ₹{{ product.compare_at_price|floatformat:2 }}
                         </div>
                         {% endif %}
                     </td>
@@ -168,7 +168,7 @@
                     <!-- Stock Level -->
                     <td>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-weight: 700; font-size: 0.9375rem; color: #374151;">
+                            <span style="font-weight: 700; font-size: 0.9375rem; color: #000000;">
                                 {{ product.inventory.quantity|default:"0" }}
                             </span>
                             {% if product.inventory.is_out_of_stock or product.status == 'OUT_OF_STOCK' %}
@@ -232,10 +232,10 @@
                             <div class="vp-empty-icon">
                                 <i data-lucide="package-x" style="width: 32px; height: 32px;"></i>
                             </div>
-                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #111827; margin: 0 0 4px;">
+                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #000000; margin: 0 0 4px;">
                                 {% trans "No products found" %}
                             </h3>
-                            <p style="color: #64748B; font-size: 0.875rem; max-width: 400px; margin: 0 auto 16px;">
+                            <p style="color: #000000; font-size: 0.875rem; max-width: 400px; margin: 0 auto 16px;">
                                 {% if current_search or current_category or current_status %}
                                 {% trans "Try adjusting your search criteria or clear the filters to see all products." %}
                                 {% else %}
@@ -263,7 +263,7 @@
     <!-- Pagination -->
     {% if is_paginated %}
     <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid #E5E7EB; flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 0.8125rem; color: #64748B;">
+        <span style="font-size: 0.8125rem; color: #000000;">
             {% trans "Showing" %} {{ page_obj.start_index }} - {{ page_obj.end_index }} {% trans "of" %} {{ paginator.count }} {% trans "products" %}
         </span>
         <div style="display: flex; gap: 4px;">
@@ -293,11 +293,11 @@
         <div style="width: 44px; height: 44px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
             <i data-lucide="alert-octagon" style="width: 24px; height: 24px;"></i>
         </div>
-        <h3 style="font-size: 1.25rem; font-weight: 700; color: #111827; margin: 0 0 8px;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: #000000; margin: 0 0 8px;">
             {% trans "Delete Product?" %}
         </h3>
-        <p style="color: #64748B; font-size: 0.875rem; margin: 0 0 20px; line-height: 1.5;">
-            {% trans "Are you sure you want to permanently delete" %} <strong id="deleteProductName" style="color: #111827;"></strong> (<span id="deleteProductSku"></span>)? {% trans "This action cannot be undone." %}
+        <p style="color: #000000; font-size: 0.875rem; margin: 0 0 20px; line-height: 1.5;">
+            {% trans "Are you sure you want to permanently delete" %} <strong id="deleteProductName" style="color: #000000;"></strong> (<span id="deleteProductSku"></span>)? {% trans "This action cannot be undone." %}
         </p>
         <form method="post" id="deleteProductForm" action="">
             {% csrf_token %}

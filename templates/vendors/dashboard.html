@@ -46,7 +46,7 @@
                 <i data-lucide="dollar-sign" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="vp-kpi-value">${{ stats.total_revenue|floatformat:2 }}</div>
+        <div class="vp-kpi-value">₹{{ stats.total_revenue|floatformat:2 }}</div>
         <div class="vp-kpi-sub">
             <i data-lucide="trending-up" style="width: 14px; height: 14px; color: #16A34A;"></i>
             <span>{{ stats.total_sales }} {% trans "items sold to date" %}</span>
@@ -115,13 +115,13 @@
         <div class="vp-chart-wrap">
             {% for day in daily_sales %}
             <div class="vp-chart-col">
-                <span class="vp-chart-val">${{ day.revenue|floatformat:0 }}</span>
-                <div class="vp-chart-bar" style="height: {% if day.revenue > 0 %}{% widthratio day.revenue 1000 120 %}px{% else %}6px{% endif %}; max-height: 120px;" title="{{ day.date }}: ${{ day.revenue }} ({{ day.units }} units)"></div>
+                <span class="vp-chart-val">₹{{ day.revenue|floatformat:0 }}</span>
+                <div class="vp-chart-bar" style="height: {% if day.revenue > 0 %}{% widthratio day.revenue 1000 120 %}px{% else %}6px{% endif %}; max-height: 120px;" title="{{ day.date }}: ₹{{ day.revenue }} ({{ day.units }} units)"></div>
                 <span class="vp-chart-label">{{ day.day_name }}</span>
             </div>
             {% endfor %}
         </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.8125rem; color: #64748B;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.8125rem; color: #000000;">
             <span>{% trans "Daily sales revenue across your product catalog" %}</span>
             <span><i data-lucide="info" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> {% trans "Bar heights scale relative to revenue volume" %}</span>
         </div>
@@ -161,14 +161,14 @@
                                 #{{ order.order_number }}
                             </a>
                         </td>
-                        <td style="color: #64748B; font-size: 0.8125rem;">
+                        <td style="color: #000000; font-size: 0.8125rem;">
                             {{ order.created_at|date:"M d, Y" }}
                         </td>
                         <td>
                             <span style="font-weight: 600;">{{ order.vendor_items_count }}</span>
                         </td>
-                        <td style="font-weight: 700; color: #111827;">
-                            ${{ order.vendor_subtotal|floatformat:2 }}
+                        <td style="font-weight: 700; color: #000000;">
+                            ₹{{ order.vendor_subtotal|floatformat:2 }}
                         </td>
                         <td>
                             <span class="vp-stock-badge {% if order.status == 'DELIVERED' %}vp-stock-in{% elif order.status == 'CANCELLED' %}vp-stock-out{% else %}vp-stock-low{% endif %}">
@@ -183,7 +183,7 @@
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="6" style="text-align: center; padding: var(--space-8, 2rem); color: #64748B;">
+                        <td colspan="6" style="text-align: center; padding: var(--space-8, 2rem); color: #000000;">
                             <i data-lucide="inbox" style="width: 32px; height: 32px; margin: 0 auto 8px; color: #CBD5E1;"></i>
                             <p style="margin: 0;">{% trans "No customer orders yet for your store products." %}</p>
                         </td>
@@ -213,21 +213,21 @@
                         {% if item.image_url %}
                         <img src="{{ item.image_url }}" alt="{{ item.product__name }}" class="vp-thumb-img">
                         {% else %}
-                        <i data-lucide="package" style="width: 20px; height: 20px; color: #94A3B8;"></i>
+                        <i data-lucide="package" style="width: 20px; height: 20px; color: #000000;"></i>
                         {% endif %}
                     </div>
                     <div style="min-width: 0;">
-                        <div style="font-weight: 600; font-size: 0.875rem; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="{{ item.product__name }}">
+                        <div style="font-weight: 600; font-size: 0.875rem; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="{{ item.product__name }}">
                             {{ item.product__name }}
                         </div>
-                        <div style="font-size: 0.75rem; color: #64748B;">
+                        <div style="font-size: 0.75rem; color: #000000;">
                             SKU: <code>{{ item.product__sku }}</code>
                         </div>
                     </div>
                 </div>
                 <div style="text-align: right; flex-shrink: 0;">
-                    <div style="font-weight: 700; color: #111827; font-size: 0.875rem;">
-                        ${{ item.revenue|floatformat:2 }}
+                    <div style="font-weight: 700; color: #000000; font-size: 0.875rem;">
+                        ₹{{ item.revenue|floatformat:2 }}
                     </div>
                     <div style="font-size: 0.75rem; color: #16A34A; font-weight: 600;">
                         {{ item.units_sold }} {% trans "units sold" %}
@@ -235,7 +235,7 @@
                 </div>
             </div>
             {% empty %}
-            <div style="text-align: center; padding: var(--space-8, 2rem); color: #64748B;">
+            <div style="text-align: center; padding: var(--space-8, 2rem); color: #000000;">
                 <i data-lucide="package" style="width: 32px; height: 32px; margin: 0 auto 8px; color: #CBD5E1;"></i>
                 <p style="margin: 0;">{% trans "Sales data will appear here once items are ordered." %}</p>
             </div>

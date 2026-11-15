@@ -12,7 +12,7 @@
    ========================================================================== */
 
 :root {
-    /* Main Colours */
+    /* Main Colours - Light Palette with Crisp Black Text */
     --vp-bg-primary: #FFFFFF;
     --vp-bg-secondary: #F5F7FA;
     --vp-sidebar-bg: #0F172A;
@@ -21,12 +21,12 @@
     --vp-sidebar-hover: #1E293B;
     --vp-primary-action: #2563EB;
     --vp-primary-action-hover: #1D4ED8;
-    --vp-headings: #111827;
-    --vp-text-main: #374151;
-    --vp-text-secondary: #64748B;
+    --vp-headings: #000000;
+    --vp-text-main: #000000;
+    --vp-text-secondary: #000000;
     --vp-border: #E5E7EB;
     --vp-input-bg: #FFFFFF;
-    --vp-input-text: #111827;
+    --vp-input-text: #000000;
     --vp-input-border: #CBD5E1;
     --vp-table-header-bg: #F1F5F9;
 
@@ -41,7 +41,7 @@
     --vp-info-bg: #E0F2FE;
     --vp-discount: #EA580C;
     --vp-discount-bg: #FFEDD5;
-    --vp-neutral: #64748B;
+    --vp-neutral: #000000;
     --vp-neutral-bg: #F1F5F9;
 
     /* Spacing & Radii */
@@ -55,7 +55,7 @@
 }
 
 /* ==========================================================================
-   FORCE LIGHT THEME DESIGN TOKENS FOR VENDOR PORTAL
+   FORCE LIGHT THEME DESIGN TOKENS & SOLID BLACK TEXT FOR VENDOR PORTAL
    Overrides base.css dark theme leakage even if [data-theme="dark"] is set
    ========================================================================== */
 :root:has(body.vendor-portal-page),
@@ -70,12 +70,12 @@ body.vendor-portal-page,
     --color-bg-tertiary: #F1F5F9 !important;
     --color-bg-hover: #F8FAFC !important;
     --color-bg-active: #E2E8F0 !important;
-    --color-bg-inverse: #111827 !important;
+    --color-bg-inverse: #000000 !important;
 
-    --color-text-primary: #111827 !important;
-    --color-text-secondary: #64748B !important;
-    --color-text-tertiary: #94A3B8 !important;
-    --color-text-muted: #64748B !important;
+    --color-text-primary: #000000 !important;
+    --color-text-secondary: #000000 !important;
+    --color-text-tertiary: #000000 !important;
+    --color-text-muted: #000000 !important;
     --color-text-inverse: #FFFFFF !important;
     --color-text-link: #2563EB !important;
     --color-text-link-hover: #1D4ED8 !important;
@@ -95,25 +95,25 @@ body.vendor-portal-page,
         --color-bg-secondary: #F5F7FA !important;
         --color-bg-tertiary: #F1F5F9 !important;
         --color-bg-hover: #F8FAFC !important;
-        --color-text-primary: #111827 !important;
-        --color-text-secondary: #64748B !important;
-        --color-text-tertiary: #94A3B8 !important;
+        --color-text-primary: #000000 !important;
+        --color-text-secondary: #000000 !important;
+        --color-text-tertiary: #000000 !important;
         --color-border-primary: #E5E7EB !important;
         --color-border-secondary: #CBD5E1 !important;
     }
 }
 
-/* ===== Force Body & Shell to Light Theme (#F5F7FA) ===== */
+/* ===== Force Body & Shell to Light Theme (#F5F7FA) and Solid Black Text ===== */
 body.vendor-portal-page {
     background-color: #F5F7FA !important;
-    color: #374151 !important;
+    color: #000000 !important;
 }
 
 .vp-shell {
     display: flex;
     min-height: 100vh;
     background-color: #F5F7FA !important;
-    color: #374151 !important;
+    color: #000000 !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -358,7 +358,7 @@ body.sidebar-collapsed .vp-main {
 .vp-page-title {
     font-size: 1.625rem;
     font-weight: 800;
-    color: #111827 !important;
+    color: #000000 !important;
     margin: 0;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -366,7 +366,8 @@ body.sidebar-collapsed .vp-main {
 
 .vp-page-subtitle {
     font-size: 0.875rem;
-    color: #64748B !important;
+    color: #000000 !important;
+    font-weight: 500;
     margin: 4px 0 0;
 }
 
@@ -471,8 +472,8 @@ body.sidebar-collapsed .vp-main {
 
 .vp-kpi-label {
     font-size: 0.8125rem;
-    font-weight: 600;
-    color: #64748B !important;
+    font-weight: 700;
+    color: #000000 !important;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -515,14 +516,15 @@ body.sidebar-collapsed .vp-main {
 .vp-kpi-value {
     font-size: 1.875rem;
     font-weight: 800;
-    color: #111827 !important;
+    color: #000000 !important;
     line-height: 1.2;
     margin: 2px 0 4px;
 }
 
 .vp-kpi-sub {
     font-size: 0.8125rem;
-    color: #475569 !important;
+    color: #000000 !important;
+    font-weight: 500;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -530,7 +532,7 @@ body.sidebar-collapsed .vp-main {
 
 .vp-kpi-sub span,
 .vp-kpi-sub strong {
-    color: #475569 !important;
+    color: #000000 !important;
 }
 
 /* ===== Filter Card & Category Tabs ===== */
@@ -686,29 +688,29 @@ body.sidebar-collapsed .vp-main {
 .vp-shell .form-label,
 body.vendor-portal-page label,
 body.vendor-portal-page .form-label {
-    color: #374151 !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
     font-size: 0.875rem !important;
 }
 
 .vp-shell h1, .vp-shell h2, .vp-shell h3, .vp-shell h4,
 body.vendor-portal-page h1, body.vendor-portal-page h2, body.vendor-portal-page h3, body.vendor-portal-page h4,
 .vp-shell .vp-card-title, body.vendor-portal-page .vp-card-title {
-    color: #111827 !important;
+    color: #000000 !important;
     font-weight: 700 !important;
 }
 
 .vp-shell .form-help, .vp-shell .help-text, .vp-shell .form-text,
 body.vendor-portal-page .form-help, body.vendor-portal-page .help-text, body.vendor-portal-page .form-text,
 .vp-shell small, body.vendor-portal-page small {
-    color: #64748B !important;
+    color: #000000 !important;
     font-size: 0.75rem !important;
 }
 
 .vp-shell select option,
 body.vendor-portal-page select option {
     background-color: #FFFFFF !important;
-    color: #111827 !important;
+    color: #000000 !important;
 }
 
 /* ===== Product & Order Data Tables ===== */
@@ -725,13 +727,13 @@ body.vendor-portal-page select option {
 
 .vp-table th {
     background-color: #F1F5F9 !important;
-    color: #64748B !important;
-    font-weight: 600;
+    color: #000000 !important;
+    font-weight: 700;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     padding: 12px 16px;
-    border-bottom: 1px solid #E5E7EB !important;
+    border-bottom: 1px solid #CBD5E1 !important;
     white-space: nowrap;
 }
 
@@ -739,7 +741,7 @@ body.vendor-portal-page select option {
     padding: 14px 16px;
     border-bottom: 1px solid #E5E7EB !important;
     background-color: #FFFFFF !important;
-    color: #374151 !important;
+    color: #000000 !important;
     vertical-align: middle;
 }
 
@@ -750,30 +752,31 @@ body.vendor-portal-page select option {
 .vp-table td a,
 body.vendor-portal-page .vp-table td a,
 .vp-product-name {
-    color: #111827 !important;
+    color: #000000 !important;
     font-weight: 700 !important;
 }
 
 .vp-sku {
-    color: #64748B !important;
+    color: #000000 !important;
     font-size: 0.75rem !important;
+    font-weight: 600 !important;
 }
 
 .vp-category {
-    color: #475569 !important;
+    color: #000000 !important;
     font-size: 0.8125rem !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
 }
 
 .vp-price {
-    color: #111827 !important;
+    color: #000000 !important;
     font-weight: 700 !important;
     font-size: 0.9375rem !important;
 }
 
 .vp-stock-qty {
-    color: #374151 !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
     font-size: 0.875rem !important;
 }
 
@@ -890,8 +893,8 @@ body.vendor-portal-page .vp-table td a,
 
 .vp-calc-preview {
     background: #F1F5F9 !important;
-    border: 1px solid #E5E7EB !important;
-    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #000000 !important;
     border-radius: var(--vp-radius-lg);
     padding: 1.25rem;
     margin-top: 1rem;
@@ -902,7 +905,7 @@ body.vendor-portal-page .vp-table td a,
     font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #111827 !important;
+    color: #000000 !important;
     font-weight: 700;
     margin: 0 0 10px;
     display: flex;
@@ -916,13 +919,13 @@ body.vendor-portal-page .vp-table td a,
     align-items: baseline;
     margin-bottom: 6px;
     font-size: 0.9rem;
-    color: #374151 !important;
+    color: #000000 !important;
 }
 
 .vp-calc-selling {
     font-size: 1.625rem;
     font-weight: 800;
-    color: #111827 !important;
+    color: #000000 !important;
 }
 
 .vp-savings-badge {
@@ -1080,3 +1083,69 @@ body.vendor-portal-page .vp-table td a,
     align-items: center;
     justify-content: center;
 }
+
+/* ==========================================================================
+   SOLID BLACK TEXT ENFORCEMENT ACROSS VENDOR PORTAL
+   Guarantees 100% text readability across all vendor pages
+   ========================================================================== */
+.vp-shell .vp-main,
+.vp-shell .vp-main p,
+.vp-shell .vp-main span:not(.vp-stock-badge):not(.vp-status-pill):not(.vp-savings-badge):not(.vp-preview-cover-badge):not(.btn-primary *):not(.btn-danger *),
+.vp-shell .vp-main strong,
+.vp-shell .vp-main em,
+.vp-shell .vp-main b,
+.vp-shell .vp-main div:not(.vp-kpi-icon):not(.vp-thumb-box):not(.btn *):not(.vp-stock-badge *),
+.vp-shell .vp-main td,
+.vp-shell .vp-main th,
+.vp-shell .vp-main li,
+.vp-shell .vp-main label,
+.vp-shell .vp-main small,
+.vp-shell .vp-main code,
+.vp-shell .vp-main input:not([type="checkbox"]):not([type="radio"]),
+.vp-shell .vp-main select,
+.vp-shell .vp-main textarea,
+.vp-shell .vp-header-title,
+.vp-shell .vp-header-title span,
+.vp-shell .vp-breadcrumb,
+.vp-shell .vp-breadcrumb a,
+.vp-shell .vp-breadcrumb span,
+.vp-shell .vp-tab-pill:not(.active),
+.vp-shell .vp-tab-pill:not(.active) *,
+body.vendor-portal-page .vp-card p,
+body.vendor-portal-page .vp-card span:not(.vp-stock-badge):not(.vp-status-pill):not(.btn *),
+body.vendor-portal-page .vp-card td,
+body.vendor-portal-page .vp-card th,
+body.vendor-portal-page .vp-card label,
+body.vendor-portal-page .vp-card small {
+    color: #000000 !important;
+}
+
+/* Override any inline grey colors in vendor portal content */
+.vp-shell .vp-main [style*="color: #64748B"],
+.vp-shell .vp-main [style*="color: #475569"],
+.vp-shell .vp-main [style*="color: #94A3B8"],
+.vp-shell .vp-main [style*="color: #374151"],
+.vp-shell .vp-main [style*="color:#64748B"],
+.vp-shell .vp-main [style*="color:#475569"],
+.vp-shell .vp-main [style*="color:#94A3B8"],
+.vp-shell .vp-main [style*="color:#374151"] {
+    color: #000000 !important;
+}
+
+/* Keep input placeholders legible */
+.vp-shell .form-input::placeholder,
+.vp-shell input::placeholder,
+.vp-shell textarea::placeholder {
+    color: #64748B !important;
+}
+
+/* Ensure buttons and badges keep proper white / semantic text */
+.vp-shell .btn-primary,
+.vp-shell .btn-primary *,
+.vp-shell .btn-danger,
+.vp-shell .btn-danger *,
+.vp-shell .vp-preview-cover-badge,
+.vp-shell .vp-preview-remove-btn {
+    color: #FFFFFF !important;
+}
+
