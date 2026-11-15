@@ -168,7 +168,7 @@
                     <!-- Stock Level -->
                     <td>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-weight: 700; font-size: 0.9375rem;">
+                            <span style="font-weight: 700; font-size: 0.9375rem; color: #374151;">
                                 {{ product.inventory.quantity|default:"0" }}
                             </span>
                             {% if product.inventory.is_out_of_stock or product.status == 'OUT_OF_STOCK' %}

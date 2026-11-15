@@ -54,6 +54,55 @@
     --vp-shadow-lg: 0 10px 15px -3px rgba(17, 24, 39, 0.08), 0 4px 6px -4px rgba(17, 24, 39, 0.04);
 }
 
+/* ==========================================================================
+   FORCE LIGHT THEME DESIGN TOKENS FOR VENDOR PORTAL
+   Overrides base.css dark theme leakage even if [data-theme="dark"] is set
+   ========================================================================== */
+:root:has(body.vendor-portal-page),
+html:has(body.vendor-portal-page),
+html[data-theme="dark"]:has(body.vendor-portal-page),
+body.vendor-portal-page,
+[data-theme="dark"] body.vendor-portal-page,
+.vp-shell,
+[data-theme="dark"] .vp-shell {
+    --color-bg-primary: #FFFFFF !important;
+    --color-bg-secondary: #F5F7FA !important;
+    --color-bg-tertiary: #F1F5F9 !important;
+    --color-bg-hover: #F8FAFC !important;
+    --color-bg-active: #E2E8F0 !important;
+    --color-bg-inverse: #111827 !important;
+
+    --color-text-primary: #111827 !important;
+    --color-text-secondary: #64748B !important;
+    --color-text-tertiary: #94A3B8 !important;
+    --color-text-muted: #64748B !important;
+    --color-text-inverse: #FFFFFF !important;
+    --color-text-link: #2563EB !important;
+    --color-text-link-hover: #1D4ED8 !important;
+
+    --color-border-primary: #E5E7EB !important;
+    --color-border-secondary: #CBD5E1 !important;
+    --color-border-focus: #2563EB !important;
+    --color-border-error: #DC2626 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:has(body.vendor-portal-page),
+    html:has(body.vendor-portal-page),
+    body.vendor-portal-page,
+    .vp-shell {
+        --color-bg-primary: #FFFFFF !important;
+        --color-bg-secondary: #F5F7FA !important;
+        --color-bg-tertiary: #F1F5F9 !important;
+        --color-bg-hover: #F8FAFC !important;
+        --color-text-primary: #111827 !important;
+        --color-text-secondary: #64748B !important;
+        --color-text-tertiary: #94A3B8 !important;
+        --color-border-primary: #E5E7EB !important;
+        --color-border-secondary: #CBD5E1 !important;
+    }
+}
+
 /* ===== Force Body & Shell to Light Theme (#F5F7FA) ===== */
 body.vendor-portal-page {
     background-color: #F5F7FA !important;
@@ -473,10 +522,15 @@ body.sidebar-collapsed .vp-main {
 
 .vp-kpi-sub {
     font-size: 0.8125rem;
-    color: #64748B !important;
+    color: #475569 !important;
     display: flex;
     align-items: center;
     gap: 4px;
+}
+
+.vp-kpi-sub span,
+.vp-kpi-sub strong {
+    color: #475569 !important;
 }
 
 /* ===== Filter Card & Category Tabs ===== */
@@ -629,9 +683,32 @@ body.sidebar-collapsed .vp-main {
 }
 
 .vp-shell label,
-.vp-shell .form-label {
-    color: #111827 !important;
+.vp-shell .form-label,
+body.vendor-portal-page label,
+body.vendor-portal-page .form-label {
+    color: #374151 !important;
     font-weight: 600 !important;
+    font-size: 0.875rem !important;
+}
+
+.vp-shell h1, .vp-shell h2, .vp-shell h3, .vp-shell h4,
+body.vendor-portal-page h1, body.vendor-portal-page h2, body.vendor-portal-page h3, body.vendor-portal-page h4,
+.vp-shell .vp-card-title, body.vendor-portal-page .vp-card-title {
+    color: #111827 !important;
+    font-weight: 700 !important;
+}
+
+.vp-shell .form-help, .vp-shell .help-text, .vp-shell .form-text,
+body.vendor-portal-page .form-help, body.vendor-portal-page .help-text, body.vendor-portal-page .form-text,
+.vp-shell small, body.vendor-portal-page small {
+    color: #64748B !important;
+    font-size: 0.75rem !important;
+}
+
+.vp-shell select option,
+body.vendor-portal-page select option {
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
 }
 
 /* ===== Product & Order Data Tables ===== */
@@ -670,8 +747,34 @@ body.sidebar-collapsed .vp-main {
     background-color: #F8FAFC !important;
 }
 
-.vp-table td a {
+.vp-table td a,
+body.vendor-portal-page .vp-table td a,
+.vp-product-name {
     color: #111827 !important;
+    font-weight: 700 !important;
+}
+
+.vp-sku {
+    color: #64748B !important;
+    font-size: 0.75rem !important;
+}
+
+.vp-category {
+    color: #475569 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+}
+
+.vp-price {
+    color: #111827 !important;
+    font-weight: 700 !important;
+    font-size: 0.9375rem !important;
+}
+
+.vp-stock-qty {
+    color: #374151 !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
 }
 
 /* Thumbnails */

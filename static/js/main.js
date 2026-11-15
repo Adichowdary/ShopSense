@@ -412,6 +412,15 @@
 
     // ===== Theme Toggle =====
     function initThemeToggle() {
+        const isVendorPage = document.body.classList.contains('vendor-portal-page') ||
+                             document.body.classList.contains('vendor-mode') ||
+                             !!document.querySelector('.vp-shell') ||
+                             window.location.pathname.startsWith('/vendors/');
+        if (isVendorPage) {
+            document.documentElement.setAttribute('data-theme', 'light');
+            return;
+        }
+
         const toggle = document.getElementById('theme-toggle');
         if (!toggle) return;
 
