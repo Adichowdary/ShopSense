@@ -10,11 +10,11 @@
 </div>
 
 <!-- Order Header Banner -->
-<div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-5); margin-bottom: var(--space-6); box-shadow: var(--shadow-sm);">
+<div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-5); margin-bottom: var(--space-6); box-shadow: var(--shadow-sm);">
     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: gap; gap: var(--space-4);">
         <div>
             <div style="display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
-                <h1 style="font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--text-color, var(--color-sidebar));">
+                <h1 style="font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--text-color, #0f172a);">
                     {% trans "Order" %} {{ order.order_number }}
                 </h1>
                 {% if order.status == 'PENDING' %}
@@ -22,18 +22,18 @@
                 {% elif order.status == 'CONFIRMED' %}
                     <span class="badge badge-info" style="font-size: 0.85rem; padding: 4px 10px;">{% trans "Confirmed" %}</span>
                 {% elif order.status == 'PROCESSING' %}
-                    <span class="badge" style="background: var(--shadow-sm); color: var(--color-text-secondary); font-size: 0.85rem; padding: 4px 10px;">{% trans "Processing" %}</span>
+                    <span class="badge" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed; font-size: 0.85rem; padding: 4px 10px;">{% trans "Processing" %}</span>
                 {% elif order.status == 'SHIPPED' %}
-                    <span class="badge" style="background: var(--shadow-sm); color: var(--color-info); font-size: 0.85rem; padding: 4px 10px;">{% trans "Shipped" %}</span>
+                    <span class="badge" style="background: rgba(2, 132, 199, 0.15); color: #0284c7; font-size: 0.85rem; padding: 4px 10px;">{% trans "Shipped" %}</span>
                 {% elif order.status == 'DELIVERED' %}
                     <span class="badge badge-success" style="font-size: 0.85rem; padding: 4px 10px;">{% trans "Delivered" %}</span>
                 {% elif order.status == 'CANCELLED' %}
                     <span class="badge badge-danger" style="font-size: 0.85rem; padding: 4px 10px;">{% trans "Cancelled" %}</span>
                 {% elif order.status == 'REFUNDED' %}
-                    <span class="badge" style="background: var(--shadow-sm); color: var(--color-text-secondary); font-size: 0.85rem; padding: 4px 10px;">{% trans "Refunded" %}</span>
+                    <span class="badge" style="background: rgba(100, 116, 139, 0.15); color: #475569; font-size: 0.85rem; padding: 4px 10px;">{% trans "Refunded" %}</span>
                 {% endif %}
             </div>
-            <div style="font-size: 0.875rem; color: var(--text-muted, var(--color-text-secondary)); margin-top: 6px;">
+            <div style="font-size: 0.875rem; color: var(--text-muted, #64748b); margin-top: 6px;">
                 {% trans "Placed on" %} {{ order.created_at|date:"F d, Y \a\\t h:i A" }}
                 {% if order.confirmed_at %} &bull; {% trans "Confirmed" %}: {{ order.confirmed_at|date:"M d, h:i A" }}{% endif %}
                 {% if order.shipped_at %} &bull; {% trans "Shipped" %}: {{ order.shipped_at|date:"M d, h:i A" }}{% endif %}
@@ -42,7 +42,7 @@
         </div>
 
         <!-- Status Transition Controller -->
-        <div style="background: var(--surface-ground, var(--color-bg)); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md, 8px); border: 1px solid var(--border-color, var(--color-border)); min-width: 320px;">
+        <div style="background: var(--surface-ground, #f8fafc); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md, 8px); border: 1px solid var(--border-color, #e2e8f0); min-width: 320px;">
             <div style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px;">
                 {% trans "Admin Status Control" %}
             </div>
@@ -52,7 +52,7 @@
                     <select name="status" class="form-select" style="font-size: 0.875rem;" required>
                         <option value="">{% trans "-- Select New Status --" %}</option>
                         {% for code, label in status_choices %}
-                            <option value="{{ code }}" {% if order.status == code %}selected disabled{% elif code not in allowed_transitions %}style="color: var(--color-text-muted);"{% endif %}>
+                            <option value="{{ code }}" {% if order.status == code %}selected disabled{% elif code not in allowed_transitions %}style="color: #94a3b8;"{% endif %}>
                                 {{ label }} {% if order.status == code %}(Current){% elif code not in allowed_transitions %}(Restricted){% endif %}
                             </option>
                         {% endfor %}
@@ -74,7 +74,7 @@
     <!-- Left Column: Items and Audit Trail -->
     <div>
         <!-- Order Items Card -->
-        <div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-5); margin-bottom: var(--space-6); box-shadow: var(--shadow-sm);">
+        <div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-5); margin-bottom: var(--space-6); box-shadow: var(--shadow-sm);">
             <h2 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: space-between;">
                 <span>{% trans "Order Items" %} ({{ items|length }})</span>
             </h2>
@@ -99,7 +99,7 @@
                                     {% if item.product and item.product.images.first %}
                                     <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product_name }}" style="width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-color);">
                                     {% else %}
-                                    <div style="width: 44px; height: 44px; background: var(--color-bg-subtle); display: flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--color-text-muted);">
+                                    <div style="width: 44px; height: 44px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #94a3b8;">
                                         <i data-lucide="package" style="width: 20px; height: 20px;"></i>
                                     </div>
                                     {% endif %}
@@ -127,9 +127,9 @@
                                 {% elif item.status == 'CONFIRMED' %}
                                     <span class="badge badge-info">{% trans "Confirmed" %}</span>
                                 {% elif item.status == 'PROCESSING' %}
-                                    <span class="badge" style="background: var(--shadow-sm); color: var(--color-text-secondary);">{% trans "Processing" %}</span>
+                                    <span class="badge" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed;">{% trans "Processing" %}</span>
                                 {% elif item.status == 'SHIPPED' %}
-                                    <span class="badge" style="background: var(--shadow-sm); color: var(--color-info);">{% trans "Shipped" %}</span>
+                                    <span class="badge" style="background: rgba(2, 132, 199, 0.15); color: #0284c7;">{% trans "Shipped" %}</span>
                                 {% elif item.status == 'DELIVERED' %}
                                     <span class="badge badge-success">{% trans "Delivered" %}</span>
                                 {% elif item.status == 'CANCELLED' %}
@@ -143,7 +143,7 @@
             </div>
 
             <!-- Financial Summary Box -->
-            <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-color, var(--color-border)); display: flex; justify-content: flex-end;">
+            <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-color, #e2e8f0); display: flex; justify-content: flex-end;">
                 <div style="min-width: 260px;">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.9rem;">
                         <span style="color: var(--text-muted);">{% trans "Subtotal" %}</span>
@@ -151,7 +151,7 @@
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.9rem;">
                         <span style="color: var(--text-muted);">{% trans "Shipping Fee" %}</span>
-                        <span>{% if order.shipping_cost == 0 %}<span style="color: var(--color-text-secondary);">{% trans "FREE" %}</span>{% else %}₹{{ order.shipping_cost }}{% endif %}</span>
+                        <span>{% if order.shipping_cost == 0 %}<span style="color: #059669;">{% trans "FREE" %}</span>{% else %}₹{{ order.shipping_cost }}{% endif %}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
                         <span style="color: var(--text-muted);">{% trans "Estimated Tax (5%)" %}</span>
@@ -166,14 +166,14 @@
         </div>
 
         <!-- Audit Trail Card -->
-        <div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-5); box-shadow: var(--shadow-sm);">
+        <div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-5); box-shadow: var(--shadow-sm);">
             <h2 style="font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-4); display: flex; align-items: center; gap: 8px;">
                 <i data-lucide="shield-check" style="width: 20px; height: 20px; color: var(--primary-600);"></i>
                 {% trans "Order Security Audit Trail" %}
             </h2>
 
             {% if audit_logs %}
-            <div style="position: relative; padding-left: 20px; border-left: 2px solid var(--border-color, var(--color-border)); margin-left: 10px;">
+            <div style="position: relative; padding-left: 20px; border-left: 2px solid var(--border-color, #e2e8f0); margin-left: 10px;">
                 {% for log in audit_logs %}
                 <div style="margin-bottom: var(--space-4); position: relative;">
                     <div style="position: absolute; left: -26px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-600);"></div>
@@ -186,7 +186,7 @@
                         {% if log.ip_address %} &bull; IP: {{ log.ip_address }}{% endif %}
                     </div>
                     {% if log.details %}
-                    <div style="background: var(--surface-ground, var(--color-bg)); border-radius: 6px; padding: 6px 10px; margin-top: 4px; font-size: 0.8rem; color: var(--text-color);">
+                    <div style="background: var(--surface-ground, #f8fafc); border-radius: 6px; padding: 6px 10px; margin-top: 4px; font-size: 0.8rem; color: var(--text-color);">
                         {% if log.details.old_status and log.details.new_status %}
                             <span>Transition: <code>{{ log.details.old_status }}</code> &rarr; <code>{{ log.details.new_status }}</code></span>
                         {% endif %}
@@ -212,7 +212,7 @@
     <!-- Right Column: Customer, Shipping, Payment Details -->
     <div>
         <!-- Customer Details -->
-        <div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-4); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);">
+        <div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-4); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);">
             <h3 style="font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: var(--space-3);">
                 {% trans "Customer Information" %}
             </h3>
@@ -229,7 +229,7 @@
         </div>
 
         <!-- Shipping Destination -->
-        <div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-4); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);">
+        <div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-4); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);">
             <h3 style="font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: var(--space-3);">
                 {% trans "Shipping Address" %}
             </h3>
@@ -241,7 +241,7 @@
         </div>
 
         <!-- Payment Record -->
-        <div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-4); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);">
+        <div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-4); margin-bottom: var(--space-5); box-shadow: var(--shadow-sm);">
             <h3 style="font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: var(--space-3);">
                 {% trans "Payment Information" %}
             </h3>
@@ -271,7 +271,7 @@
 
         <!-- Notes Card -->
         {% if order.customer_notes or order.admin_notes %}
-        <div class="card" style="background: var(--surface-card, var(--color-surface)); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--color-border)); padding: var(--space-4); box-shadow: var(--shadow-sm);">
+        <div class="card" style="background: var(--surface-card, #ffffff); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); padding: var(--space-4); box-shadow: var(--shadow-sm);">
             <h3 style="font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: var(--space-3);">
                 {% trans "Notes & Remarks" %}
             </h3>

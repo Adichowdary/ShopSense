@@ -1,10 +1,8 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block theme_scope %}customer{% endblock %}
-
 {% block app_css %}
-<link rel="stylesheet" href="{% static 'css/storefront.css' %}?v=20261129_ll2">
+<link rel="stylesheet" href="{% static 'css/storefront.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -36,9 +34,6 @@
 
         <!-- Right Side Nav Actions -->
         <div class="store-nav-actions">
-            <button type="button" class="cmdk-trigger-btn" id="theme-toggle" aria-label="{% trans 'Toggle light/dark mode' %}" aria-pressed="false" title="{% trans 'Toggle Light/Dark Mode' %}">
-                <i data-lucide="moon" style="width: 14px; height: 14px;" aria-hidden="true"></i>
-            </button>
             <button type="button" class="cmdk-trigger-btn" data-cmdk-open aria-label="{% trans 'Quick Jump Command Palette' %}" title="{% trans 'Quick Jump (Ctrl+K)' %}">
                 <i data-lucide="command" style="width: 14px; height: 14px;" aria-hidden="true"></i>
                 <span>{% trans "Quick Jump" %}</span>

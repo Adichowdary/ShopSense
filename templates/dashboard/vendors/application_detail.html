@@ -83,7 +83,7 @@
         <div class="va-panel-card">
             <div class="va-panel-header">
                 <h3 class="va-panel-title">
-                    <i data-lucide="building-2" style="width: 18px; height: 18px; color: var(--color-primary-600, var(--color-primary));"></i>
+                    <i data-lucide="building-2" style="width: 18px; height: 18px; color: var(--color-primary-600, #2563eb);"></i>
                     {% trans "Business & Company Profile" %}
                 </h3>
             </div>
@@ -97,7 +97,7 @@
                     <div class="va-info-item">
                         <label>{% trans "Tax ID (GST / PAN)" %}</label>
                         <div class="va-tax-pill">
-                            <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--color-success);"></i>
+                            <i data-lucide="shield-check" style="width: 14px; height: 14px; color: #16a34a;"></i>
                             <span>{{ application.tax_id|default:"Not Provided" }}</span>
                         </div>
                     </div>
@@ -116,7 +116,7 @@
         <div class="va-panel-card">
             <div class="va-panel-header">
                 <h3 class="va-panel-title">
-                    <i data-lucide="map-pin" style="width: 18px; height: 18px; color: var(--color-info);"></i>
+                    <i data-lucide="map-pin" style="width: 18px; height: 18px; color: #0284c7;"></i>
                     {% trans "Contact Details & Operating Location" %}
                 </h3>
             </div>
@@ -161,7 +161,7 @@
         <div class="va-panel-card">
             <div class="va-panel-header">
                 <h3 class="va-panel-title">
-                    <i data-lucide="image" style="width: 18px; height: 18px; color: var(--color-text-secondary);"></i>
+                    <i data-lucide="image" style="width: 18px; height: 18px; color: #8b5cf6;"></i>
                     {% trans "Storefront Brand Assets" %}
                 </h3>
             </div>
@@ -208,16 +208,16 @@
     <!-- Right Column: Decision Workbench & Audit Trail -->
     <div>
         <!-- Review Action Panel -->
-        <div class="va-panel-card" style="border-top: 4px solid var(--color-primary-600, var(--color-primary));">
+        <div class="va-panel-card" style="border-top: 4px solid var(--color-primary-600, #2563eb);">
             <div class="va-panel-header">
                 <h3 class="va-panel-title">
-                    <i data-lucide="gavel" style="width: 18px; height: 18px; color: var(--color-primary-600, var(--color-primary));"></i>
+                    <i data-lucide="gavel" style="width: 18px; height: 18px; color: var(--color-primary-600, #2563eb);"></i>
                     {% trans "Review Decision" %}
                 </h3>
             </div>
             <div class="va-panel-body">
                 {% if application.admin_notes %}
-                <div style="margin-bottom: var(--space-5); padding: var(--space-4); background-color: var(--color-bg-secondary); border-left: 3px solid var(--color-primary-600, var(--color-primary)); border-radius: var(--radius-md);">
+                <div style="margin-bottom: var(--space-5); padding: var(--space-4); background-color: var(--color-bg-secondary); border-left: 3px solid var(--color-primary-600, #2563eb); border-radius: var(--radius-md);">
                     <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 4px;">
                         {% trans "Latest Decision Notes" %}
                     </div>
@@ -241,7 +241,7 @@
                         <label class="va-decision-option option-approve">
                             <input type="radio" name="action" value="approve" required style="margin-top: 3px;">
                             <div class="va-decision-body">
-                                <div class="va-decision-title" style="color: var(--color-success);">
+                                <div class="va-decision-title" style="color: #16a34a;">
                                     <i data-lucide="check-circle-2" style="width: 15px; height: 15px; display: inline-block; vertical-align: text-bottom;"></i>
                                     {% trans "Approve Application" %}
                                 </div>
@@ -255,7 +255,7 @@
                         <label class="va-decision-option option-more-info">
                             <input type="radio" name="action" value="more_info" style="margin-top: 3px;">
                             <div class="va-decision-body">
-                                <div class="va-decision-title" style="color: var(--color-warning);">
+                                <div class="va-decision-title" style="color: #d97706;">
                                     <i data-lucide="help-circle" style="width: 15px; height: 15px; display: inline-block; vertical-align: text-bottom;"></i>
                                     {% trans "Request More Info" %}
                                 </div>
@@ -269,7 +269,7 @@
                         <label class="va-decision-option option-reject">
                             <input type="radio" name="action" value="reject" style="margin-top: 3px;">
                             <div class="va-decision-body">
-                                <div class="va-decision-title" style="color: var(--color-error);">
+                                <div class="va-decision-title" style="color: #dc2626;">
                                     <i data-lucide="x-circle" style="width: 15px; height: 15px; display: inline-block; vertical-align: text-bottom;"></i>
                                     {% trans "Reject Application" %}
                                 </div>
@@ -294,7 +294,7 @@
                 </form>
                 {% else %}
                 <div style="background-color: var(--color-bg-secondary); border-radius: var(--radius-xl); padding: var(--space-5); text-align: center;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--shadow-sm); color: var(--color-primary-600, var(--color-primary)); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-3);">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background-color: rgba(37, 99, 235, 0.1); color: var(--color-primary-600, #2563eb); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-3);">
                         <i data-lucide="lock" style="width: 20px; height: 20px;"></i>
                     </div>
                     <h4 style="margin: 0 0 6px; font-size: var(--font-size-base); font-weight: 700;">
@@ -316,7 +316,7 @@
         <div class="va-panel-card">
             <div class="va-panel-header">
                 <h3 class="va-panel-title">
-                    <i data-lucide="history" style="width: 18px; height: 18px; color: var(--color-text-secondary);"></i>
+                    <i data-lucide="history" style="width: 18px; height: 18px; color: #64748b;"></i>
                     {% trans "Audit Timeline" %}
                 </h3>
             </div>
@@ -339,7 +339,7 @@
                     <!-- Event 2: Audit Logs -->
                     {% for log in application.audit_logs.all %}
                     <div class="va-timeline-item">
-                        <div class="va-timeline-node" style="background-color: var(--color-success);"></div>
+                        <div class="va-timeline-node" style="background-color: #10b981;"></div>
                         <div style="font-size: 13px; font-weight: 700; color: var(--color-text-primary);">
                             {{ log.get_action_display }}
                         </div>
@@ -368,7 +368,7 @@
     function copyToClipboard(text, el) {
         navigator.clipboard.writeText(text).then(() => {
             const originalHtml = el.innerHTML;
-            el.innerHTML = '<code>Copied!</code> <i data-lucide="check" style="width: 12px; height: 12px; color: var(--color-success);"></i>';
+            el.innerHTML = '<code>Copied!</code> <i data-lucide="check" style="width: 12px; height: 12px; color: #16a34a;"></i>';
             if (typeof lucide !== 'undefined') lucide.createIcons();
             setTimeout(() => {
                 el.innerHTML = originalHtml;

@@ -1,6 +1,6 @@
 {% load static i18n %}
 <!DOCTYPE html>
-<html lang="en" data-theme="{% block theme_scope %}customer{% endblock %}" data-mode="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,15 +19,12 @@
     <!-- Lucide Icons -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
 
-    <!-- Lilac Luxe Design Tokens (Single Source of Truth) -->
-    <link rel="stylesheet" href="{% static 'css/lilac-luxe-tokens.css' %}?v=20261129_ll2">
-
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261129_ll2">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261129_ll2">
-    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}?v=20261129_ll2">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}">
     {% block app_css %}
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261129_ll2">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
     {% endblock %}
 
     {% block extra_css %}{% endblock %}
@@ -43,8 +40,8 @@
     {% include 'partials/command_palette.html' %}
 
     <!-- Custom JS -->
-    <script src="{% static 'js/main.js' %}?v=20261129_ll2"></script>
-    <script src="{% static 'js/command-palette.js' %}?v=20261129_ll2"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/command-palette.js' %}"></script>
     {% block extra_js %}{% endblock %}
 
     <!-- Convert Django messages to toasts -->

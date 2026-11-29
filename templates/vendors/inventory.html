@@ -59,7 +59,7 @@
                 <i data-lucide="alert-triangle" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="vp-kpi-value" style="color: var(--color-warning);">{{ counts.low_stock }}</div>
+        <div class="vp-kpi-value" style="color: #D97706;">{{ counts.low_stock }}</div>
         <div class="vp-kpi-sub">
             <span>{% trans "approaching safety threshold" %}</span>
         </div>
@@ -72,7 +72,7 @@
                 <i data-lucide="x-circle" style="width: 18px; height: 18px;"></i>
             </div>
         </div>
-        <div class="vp-kpi-value" style="color: var(--color-error);">{{ counts.out_of_stock }}</div>
+        <div class="vp-kpi-value" style="color: #DC2626;">{{ counts.out_of_stock }}</div>
         <div class="vp-kpi-sub">
             <span>{% trans "requires immediate restocking" %}</span>
         </div>
@@ -108,7 +108,7 @@
         <div class="vp-filter-inputs">
             <div style="position: relative; min-width: 280px; flex: 1;">
                 <input type="text" name="search" value="{{ current_search }}" placeholder="{% trans 'Search inventory by product name or SKU...' %}" class="form-input" style="padding-left: 36px;">
-                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--color-text);"></i>
+                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #000000;"></i>
             </div>
             <button type="submit" class="btn btn-primary btn-sm">
                 <i data-lucide="search" style="width: 14px; height: 14px;"></i>
@@ -148,15 +148,15 @@
                                 {% if primary_img and primary_img.image %}
                                 <img src="{{ primary_img.image.url }}" alt="{{ inv.product.name }}" class="vp-thumb-img">
                                 {% else %}
-                                <i data-lucide="package" style="width: 22px; height: 22px; color: var(--color-text);"></i>
+                                <i data-lucide="package" style="width: 22px; height: 22px; color: #000000;"></i>
                                 {% endif %}
                                 {% endwith %}
                             </div>
                             <div style="min-width: 0;">
-                                <a href="{% url 'vendors:product_edit' pk=inv.product.pk %}" style="font-weight: 700; color: var(--color-text); text-decoration: none;" class="hover-underline">
+                                <a href="{% url 'vendors:product_edit' pk=inv.product.pk %}" style="font-weight: 700; color: #000000; text-decoration: none;" class="hover-underline">
                                     {{ inv.product.name }}
                                 </a>
-                                <div style="font-size: 0.75rem; color: var(--color-text); margin-top: 2px;">
+                                <div style="font-size: 0.75rem; color: #000000; margin-top: 2px;">
                                     SKU: <code>{{ inv.product.sku }}</code> &bull; ₹{{ inv.product.price|floatformat:2 }}
                                 </div>
                             </div>
@@ -165,24 +165,24 @@
 
                     <!-- Category -->
                     <td>
-                        <span style="font-size: 0.8125rem; color: var(--color-text);">
+                        <span style="font-size: 0.8125rem; color: #000000;">
                             {{ inv.product.category.name|default:"-" }}
                         </span>
                     </td>
 
                     <!-- Current Quantity -->
                     <td>
-                        <span style="font-weight: 800; font-size: 1.1rem; color: var(--color-text);">
+                        <span style="font-weight: 800; font-size: 1.1rem; color: #000000;">
                             {{ inv.quantity }}
                         </span>
-                        <span style="font-size: 0.75rem; color: var(--color-text); display: block;">
+                        <span style="font-size: 0.75rem; color: #000000; display: block;">
                             {% trans "units" %}
                         </span>
                     </td>
 
                     <!-- Threshold -->
                     <td>
-                        <span style="font-size: 0.875rem; color: var(--color-text);">
+                        <span style="font-size: 0.875rem; color: #000000;">
                             &le; {{ inv.low_stock_threshold }} {% trans "units" %}
                         </span>
                     </td>
@@ -228,10 +228,10 @@
                             <div class="vp-empty-icon">
                                 <i data-lucide="boxes" style="width: 32px; height: 32px;"></i>
                             </div>
-                            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--color-text); margin: 0 0 4px;">
+                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #000000; margin: 0 0 4px;">
                                 {% trans "No inventory records found" %}
                             </h3>
-                            <p style="color: var(--color-text); font-size: 0.875rem;">
+                            <p style="color: #000000; font-size: 0.875rem;">
                                 {% trans "Your inventory quantities will be populated as you add products." %}
                             </p>
                         </div>
@@ -244,8 +244,8 @@
 
     <!-- Pagination -->
     {% if is_paginated %}
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid var(--color-border); flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 0.8125rem; color: var(--color-text);">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid #E5E7EB; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.8125rem; color: #000000;">
             {% trans "Showing" %} {{ page_obj.start_index }} - {{ page_obj.end_index }} {% trans "of" %} {{ paginator.count }} {% trans "items" %}
         </span>
         <div style="display: flex; gap: 4px;">
@@ -255,7 +255,7 @@
             </a>
             {% endif %}
 
-            <span class="btn btn-outline btn-sm active" style="background: var(--color-primary); color: var(--color-surface); border-color: var(--color-primary);">
+            <span class="btn btn-outline btn-sm active" style="background: #2563EB; color: #fff; border-color: #2563EB;">
                 {{ page_obj.number }}
             </span>
 
