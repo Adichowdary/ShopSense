@@ -1,29 +1,72 @@
 {% extends 'storefront/base_storefront.html' %}
 {% load static i18n %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/hero-3d.css' %}?v=20261129_3d1">
+{% endblock %}
+
 {% block storefront_content %}
-<!-- Editorial Luxury Hero Banner -->
-<div class="storefront-hero">
-    <div style="position: relative; z-index: 2;">
-        <span class="hero-tag">
-            {% trans "Autumn / Winter Curated Edit" %}
-        </span>
-        <h1 class="hero-title">
-            {% trans "Refined Aesthetics for Fashion, Living & Home" %}
-        </h1>
-        <p class="hero-subtitle">
-            {% trans "Explore 300 verified marketplace pieces across 30 authentic makers. Minimalist craftsmanship, sustainable materials, and complimentary express delivery." %}
-        </p>
-        <div class="hero-actions">
-            <a href="{% url 'store:product_list' %}" class="btn-hero-primary">
-                {% trans "Explore Collection" %}
-            </a>
-            <a href="{% url 'store:product_list' %}?sort=featured" class="btn-hero-outline">
-                {% trans "Curated Deals" %}
-            </a>
+<!-- Autumn / Winter Curated Edit: Premium 3D Hero -->
+<section class="hero-3d-section" id="hero3dSection" aria-label="{% trans 'Autumn / Winter Curated Edit' %}">
+    <div class="hero-3d-backdrop-layer" aria-hidden="true"></div>
+    <div class="hero-3d-grid">
+        <!-- Left Column: Editorial Copy & CTAs -->
+        <div class="hero-3d-copy">
+            <span class="hero-3d-label">
+                <span class="hero-3d-label-dot" aria-hidden="true"></span>
+                {% trans "Autumn / Winter Curated Edit" %}
+            </span>
+            <h1 class="hero-3d-title">
+                {% trans "Refined Aesthetics for Fashion, Living & Home" %}
+            </h1>
+            <p class="hero-3d-desc">
+                {% trans "Explore 300 verified marketplace pieces across 30 authentic makers. Minimalist craftsmanship, sustainable materials, and complimentary express delivery." %}
+            </p>
+            <div class="hero-3d-actions">
+                <a href="{% url 'store:product_list' %}" class="hero-3d-btn-primary">
+                    {% trans "Explore Collection" %}
+                    <i data-lucide="arrow-right" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+                </a>
+                <a href="{% url 'store:product_list' %}?sort=featured" class="hero-3d-btn-secondary">
+                    {% trans "Curated Deals" %}
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Product Showcase -->
+        <div class="hero-3d-stage" id="hero3dStage">
+            <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+            <div class="hero-3d-pedestal-ring" aria-hidden="true"></div>
+
+            <div class="hero-3d-cards-layer" id="hero3dCardsLayer">
+                {% with showcase_items=featured_products|default:new_arrivals %}
+                    {% for item in showcase_items|slice:":3" %}
+                    <a href="{% url 'store:product_detail' item.pk %}"
+                       class="hero-3d-card {% if forloop.counter == 1 %}hero-3d-card--center{% elif forloop.counter == 2 %}hero-3d-card--left{% else %}hero-3d-card--right{% endif %}"
+                       aria-label="{{ item.name }}">
+                        <div class="hero-3d-card-thumb">
+                            {% if item.images.first %}
+                            <img src="{{ item.images.first.image.url }}" alt="{{ item.name }}" loading="eager">
+                            {% else %}
+                            <i data-lucide="package" style="width: 28px; height: 28px; color: #B69A65;" aria-hidden="true"></i>
+                            {% endif %}
+                        </div>
+                        <div class="hero-3d-card-meta">
+                            <span class="hero-3d-card-cat">{{ item.category.name|default:"Curated" }}</span>
+                            <span class="hero-3d-card-name">{{ item.name }}</span>
+                            <span class="hero-3d-card-price">₹{{ item.price }}</span>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <div class="hero-3d-abstract-badge">
+                        {% trans "Curated Marketplace Showcase" %}
+                    </div>
+                    {% endfor %}
+                {% endwith %}
+            </div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- Category Highlights Grid -->
 {% if categories %}
@@ -56,8 +99,7 @@
     <div class="section-header">
         <div>
             <h2 class="section-title">{% trans "Featured Products" %}</h2>
-            <p style="margin: 4px 0 0; color: var(--store-text-muted); font-size: 13px;">{% trans "Handpicked
-                marketplace selections with highest customer satisfaction" %}</p>
+            <p style="margin: 4px 0 0; color: var(--store-text-muted); font-size: 13px;">{% trans "Handpicked marketplace selections with highest customer satisfaction" %}</p>
         </div>
         <a href="{% url 'store:product_list' %}?sort=featured" class="section-action">
             {% trans "See More" %} <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
@@ -77,8 +119,7 @@
     <div class="section-header">
         <div>
             <h2 class="section-title">{% trans "New Arrivals" %}</h2>
-            <p style="margin: 4px 0 0; color: var(--store-text-muted); font-size: 13px;">{% trans "Fresh additions and
-                latest releases directly from independent makers" %}</p>
+            <p style="margin: 4px 0 0; color: var(--store-text-muted); font-size: 13px;">{% trans "Fresh additions and latest releases directly from independent makers" %}</p>
         </div>
         <a href="{% url 'store:product_list' %}?sort=newest" class="section-action">
             {% trans "View Catalog" %} <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
@@ -98,4 +139,8 @@
     %}
     {% endif %}
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/hero-3d.js' %}?v=20261129_3d1"></script>
 {% endblock %}

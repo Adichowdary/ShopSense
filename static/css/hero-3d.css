@@ -1,0 +1,428 @@
+/* ==========================================================================
+   ShopSense — Autumn / Winter Curated Edit: Premium 3D Hero Section
+   Scoped strictly to .hero-3d-section on the Customer Storefront Homepage
+   ========================================================================== */
+
+.hero-3d-section {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: radial-gradient(circle at 78% 28%, rgba(182, 154, 101, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 18% 85%, rgba(40, 120, 208, 0.18) 0%, transparent 50%),
+                linear-gradient(135deg, #101A35 0%, #202C48 62%, #131E3A 100%);
+    border: 1px solid rgba(182, 154, 101, 0.28);
+    padding: 48px 44px;
+    margin-bottom: 44px;
+    color: #FFFFFF;
+    box-shadow: 0 20px 44px -12px rgba(16, 26, 53, 0.35);
+}
+
+/* Layered subtle architectural grid backdrop */
+.hero-3d-backdrop-layer {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(245, 241, 232, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-3d-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 36px;
+}
+
+/* ===== Left Column: Editorial Copy & CTAs ===== */
+.hero-3d-copy {
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+}
+
+.hero-3d-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background-color: rgba(182, 154, 101, 0.16);
+    border: 1px solid rgba(182, 154, 101, 0.55);
+    color: #F5F1E8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero-3d-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #B69A65;
+    flex-shrink: 0;
+}
+
+.hero-3d-title {
+    font-family: var(--font-family-serif, 'Playfair Display', Georgia, serif);
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 18px 0;
+    text-wrap: balance;
+}
+
+.hero-3d-desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #F5F1E8;
+    opacity: 0.92;
+    margin: 0 0 30px 0;
+    max-width: 540px;
+    text-wrap: pretty;
+}
+
+.hero-3d-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-3d-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 8px;
+    background-color: #2878D0;
+    color: #FFFFFF !important;
+    border: 1px solid #2878D0;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    box-shadow: 0 6px 18px rgba(40, 120, 208, 0.32);
+}
+
+.hero-3d-btn-primary:hover {
+    background-color: #1F66B8;
+    border-color: #1F66B8;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(40, 120, 208, 0.42);
+}
+
+.hero-3d-btn-primary:active {
+    transform: scale(0.97);
+}
+
+.hero-3d-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    background-color: rgba(245, 241, 232, 0.06);
+    color: #F5F1E8 !important;
+    border: 1px solid rgba(182, 154, 101, 0.65);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: transform, background-color, border-color;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.hero-3d-btn-secondary:hover {
+    background-color: rgba(182, 154, 101, 0.18);
+    border-color: #B69A65;
+    transform: translateY(-2px);
+}
+
+.hero-3d-btn-secondary:active {
+    transform: scale(0.97);
+}
+
+/* ===== Right Column: Interactive 3D Product Showcase ===== */
+.hero-3d-stage {
+    position: relative;
+    height: 410px;
+    min-height: 410px;
+    border-radius: 14px;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 55%, rgba(40, 120, 208, 0.14), rgba(16, 26, 53, 0.25) 70%);
+    border: 1px solid rgba(245, 241, 232, 0.1);
+}
+
+.hero-3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-3d-stage.no-webgl .hero-3d-canvas {
+    display: none;
+}
+
+/* CSS 3D Decorative Pedestal Fallback Ring */
+.hero-3d-pedestal-ring {
+    position: absolute;
+    bottom: 34px;
+    width: 240px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(182, 154, 101, 0.45);
+    background: radial-gradient(ellipse at center, rgba(182, 154, 101, 0.22) 0%, transparent 70%);
+    transform: rotateX(70deg);
+    z-index: 1;
+    pointer-events: none;
+    animation: heroPedestalSpin 14s linear infinite;
+}
+
+@keyframes heroPedestalSpin {
+    0% { transform: rotateX(70deg) rotateZ(0deg); }
+    100% { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+/* Floating 3D Product Cards */
+.hero-3d-cards-layer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 220ms ease-out;
+}
+
+.hero-3d-card {
+    position: absolute;
+    width: 174px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #101A35;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid rgba(182, 154, 101, 0.45);
+    box-shadow: 0 18px 36px rgba(10, 16, 36, 0.45);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition-property: transform, box-shadow, border-color;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.hero-3d-card:hover {
+    border-color: #B69A65;
+    box-shadow: 0 24px 48px rgba(10, 16, 36, 0.58);
+    z-index: 10 !important;
+}
+
+.hero-3d-card--center {
+    top: 50%;
+    left: 50%;
+    width: 196px;
+    transform: translate(-50%, -54%) translateZ(45px);
+    z-index: 4;
+    animation: heroFloatCenter 5.6s ease-in-out infinite;
+}
+
+.hero-3d-card--center:hover {
+    transform: translate(-50%, -56%) translateZ(65px) scale(1.05);
+}
+
+.hero-3d-card--left {
+    top: 22px;
+    left: 18px;
+    transform: translateZ(15px) rotateY(8deg) rotateZ(-3deg);
+    z-index: 3;
+    animation: heroFloatSideA 6.4s ease-in-out infinite;
+}
+
+.hero-3d-card--left:hover {
+    transform: translateZ(40px) rotateY(0deg) rotateZ(0deg) scale(1.05);
+}
+
+.hero-3d-card--right {
+    bottom: 24px;
+    right: 18px;
+    transform: translateZ(20px) rotateY(-8deg) rotateZ(3deg);
+    z-index: 3;
+    animation: heroFloatSideB 6.8s ease-in-out infinite;
+}
+
+.hero-3d-card--right:hover {
+    transform: translateZ(45px) rotateY(0deg) rotateZ(0deg) scale(1.05);
+}
+
+@keyframes heroFloatCenter {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -10px; }
+}
+
+@keyframes heroFloatSideA {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: 9px; }
+}
+
+@keyframes heroFloatSideB {
+    0%, 100% { margin-bottom: 0px; }
+    50% { margin-bottom: 10px; }
+}
+
+.hero-3d-card-thumb {
+    width: 100%;
+    height: 112px;
+    border-radius: 8px;
+    background-color: #F5F1E8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-3d-card--center .hero-3d-card-thumb {
+    height: 132px;
+}
+
+.hero-3d-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+    box-sizing: border-box;
+    transition: transform 320ms ease;
+}
+
+.hero-3d-card:hover .hero-3d-card-thumb img {
+    transform: scale(1.06);
+}
+
+.hero-3d-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hero-3d-card-cat {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #B69A65;
+}
+
+.hero-3d-card-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #101A35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hero-3d-card-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2878D0;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Abstract Showcase Fallback when no products exist */
+.hero-3d-abstract-badge {
+    position: relative;
+    z-index: 2;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: rgba(16, 26, 53, 0.72);
+    border: 1px solid rgba(182, 154, 101, 0.45);
+    color: #F5F1E8;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(8px);
+}
+
+/* ===== Responsive Breakpoints ===== */
+@media (max-width: 1024px) {
+    .hero-3d-section {
+        padding: 36px 28px;
+    }
+    .hero-3d-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    .hero-3d-stage {
+        height: 360px;
+        min-height: 360px;
+    }
+    .hero-3d-card {
+        width: 148px;
+    }
+    .hero-3d-card--center {
+        width: 168px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-3d-section {
+        padding: 28px 20px;
+        border-radius: 12px;
+    }
+    .hero-3d-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .hero-3d-stage {
+        height: 270px;
+        min-height: 270px;
+    }
+    .hero-3d-card--right {
+        display: none; /* Reduce 3D cards on mobile */
+    }
+    .hero-3d-card--left {
+        top: 16px;
+        left: 12px;
+        width: 132px;
+    }
+    .hero-3d-card--center {
+        left: auto;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%) translateZ(20px);
+        width: 152px;
+    }
+    .hero-3d-card--center:hover {
+        transform: translateY(-52%) translateZ(30px) scale(1.03);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-3d-pedestal-ring,
+    .hero-3d-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}
