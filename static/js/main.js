@@ -410,39 +410,45 @@
         });
     }
 
-    // ===== Theme Toggle =====
+    // ===== Theme Toggle (Sun = Light Mode, Moon = Dark Mode) =====
     function initThemeToggle() {
-        const isVendorPage = document.body.classList.contains('vendor-portal-page') ||
-                             document.body.classList.contains('vendor-mode') ||
-                             !!document.querySelector('.vp-shell') ||
-                             window.location.pathname.startsWith('/vendors/');
-        if (isVendorPage) {
-            document.documentElement.setAttribute('data-theme', 'light');
-            return;
-        }
-
         const toggle = document.getElementById('theme-toggle');
-        if (!toggle) return;
-
-        // Check saved theme
         const savedTheme = localStorage.getItem('theme');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', initialTheme);
-        updateThemeIcon(initialTheme);
+
+        applyTheme(initialTheme);
+
+        if (!toggle) return;
 
         toggle.addEventListener('click', function() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
+            applyTheme(newTheme);
         });
 
-        function updateThemeIcon(theme) {
-            const icon = toggle.querySelector('i');
-            if (icon) {
-                icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            if (!toggle) return;
+            const isDark = theme === 'dark';
+            const iconName = isDark ? 'moon' : 'sun';
+            const label = isDark
+                ? 'Dark mode active. Switch to Light Mode'
+                : 'Light mode active. Switch to Dark Mode';
+
+            toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            toggle.setAttribute('aria-label', label);
+            toggle.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+
+            const existingIcon = toggle.querySelector('i, svg');
+            if (existingIcon) {
+                const freshIcon = document.createElement('i');
+                freshIcon.setAttribute('data-lucide', iconName);
+                freshIcon.style.width = existingIcon.style.width || '16px';
+                freshIcon.style.height = existingIcon.style.height || '16px';
+                freshIcon.setAttribute('aria-hidden', 'true');
+                existingIcon.replaceWith(freshIcon);
             }
             initLucide();
         }

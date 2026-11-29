@@ -35,6 +35,8 @@
     {% endblock %}
 
     {% block extra_css %}{% endblock %}
+    <!-- Strict Dark Mode Only Overrides -->
+    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=20261129_dm2">
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
@@ -48,7 +50,7 @@
     {% include 'partials/command_palette.html' %}
 
     <!-- Custom JS -->
-    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/main.js' %}?v=20261129_dm1"></script>
     <script src="{% static 'js/command-palette.js' %}"></script>
     {% block extra_js %}{% endblock %}
 
