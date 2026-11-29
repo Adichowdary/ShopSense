@@ -53,13 +53,13 @@
                 <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
             </div>
         </div>
-        <div class="va-kpi-value" style="color: #d97706;">
+        <div class="va-kpi-value" style="color: var(--heritage-warning);">
             {{ stats.pending|default:0 }}
         </div>
         <div class="va-kpi-subtext">
             {% if stats.pending > 0 %}
             <span class="va-pulse-dot"></span>
-            <strong style="color: #d97706;">{% trans "Requires immediate review" %}</strong>
+            <strong style="color: var(--heritage-warning);">{% trans "Requires immediate review" %}</strong>
             {% else %}
             <span>{% trans "All caught up" %}</span>
             {% endif %}
@@ -74,7 +74,7 @@
                 <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
             </div>
         </div>
-        <div class="va-kpi-value" style="color: #16a34a;">{{ stats.approved|default:0 }}</div>
+        <div class="va-kpi-value" style="color: var(--heritage-success);">{{ stats.approved|default:0 }}</div>
         <div class="va-kpi-subtext">
             <span>{% trans "Active seller accounts" %}</span>
         </div>
@@ -88,7 +88,7 @@
                 <i data-lucide="help-circle" style="width: 20px; height: 20px;"></i>
             </div>
         </div>
-        <div class="va-kpi-value" style="color: #0284c7;">{{ stats.more_info|default:0 }}</div>
+        <div class="va-kpi-value" style="color: var(--heritage-info);">{{ stats.more_info|default:0 }}</div>
         <div class="va-kpi-subtext">
             <span>{% trans "Awaiting seller reply" %}</span>
         </div>
@@ -102,7 +102,7 @@
                 <i data-lucide="x-circle" style="width: 20px; height: 20px;"></i>
             </div>
         </div>
-        <div class="va-kpi-value" style="color: #dc2626;">{{ stats.rejected|default:0 }}</div>
+        <div class="va-kpi-value" style="color: var(--heritage-danger);">{{ stats.rejected|default:0 }}</div>
         <div class="va-kpi-subtext">
             <span>{% trans "Declined applications" %}</span>
         </div>
@@ -119,11 +119,11 @@
         </a>
         <a href="{% url 'dashboard:vendor_applications' %}?status=PENDING{% if search_query %}&search={{ search_query }}{% endif %}" class="va-tab-pill {% if current_status == 'PENDING' %}active{% endif %}">
             <span>{% trans "Pending" %}</span>
-            <span class="va-tab-count" style="background-color: {% if current_status == 'PENDING' %}rgba(255,255,255,0.3){% else %}#fef3c7{% endif %}; color: {% if current_status == 'PENDING' %}#fff{% else %}#b45309{% endif %};">{{ stats.pending|default:0 }}</span>
+            <span class="va-tab-count" style="background-color: {% if current_status == 'PENDING' %}var(--shadow-sm){% else %}var(--heritage-warning-bg){% endif %}; color: {% if current_status == 'PENDING' %}var(--heritage-white){% else %}var(--heritage-warning){% endif %};">{{ stats.pending|default:0 }}</span>
         </a>
         <a href="{% url 'dashboard:vendor_applications' %}?status=APPROVED{% if search_query %}&search={{ search_query }}{% endif %}" class="va-tab-pill {% if current_status == 'APPROVED' %}active{% endif %}">
             <span>{% trans "Approved" %}</span>
-            <span class="va-tab-count" style="background-color: {% if current_status == 'APPROVED' %}rgba(255,255,255,0.3){% else %}#dcfce7{% endif %}; color: {% if current_status == 'APPROVED' %}#fff{% else %}#15803d{% endif %};">{{ stats.approved|default:0 }}</span>
+            <span class="va-tab-count" style="background-color: {% if current_status == 'APPROVED' %}var(--shadow-sm){% else %}var(--heritage-success-bg){% endif %}; color: {% if current_status == 'APPROVED' %}var(--heritage-white){% else %}var(--heritage-success){% endif %};">{{ stats.approved|default:0 }}</span>
         </a>
         <a href="{% url 'dashboard:vendor_applications' %}?status=MORE_INFO{% if search_query %}&search={{ search_query }}{% endif %}" class="va-tab-pill {% if current_status == 'MORE_INFO' %}active{% endif %}">
             <span>{% trans "More Info Needed" %}</span>
@@ -349,7 +349,7 @@
     function copyToClipboard(text, el) {
         navigator.clipboard.writeText(text).then(() => {
             const originalHtml = el.innerHTML;
-            el.innerHTML = '<code>Copied!</code> <i data-lucide="check" style="width: 11px; height: 11px; color: #16a34a;"></i>';
+            el.innerHTML = '<code>Copied!</code> <i data-lucide="check" style="width: 11px; height: 11px; color: var(--heritage-success);"></i>';
             if (typeof lucide !== 'undefined') lucide.createIcons();
             setTimeout(() => {
                 el.innerHTML = originalHtml;

@@ -16,7 +16,7 @@
     z-index: var(--z-fixed);
     width: var(--sidebar-width);
     height: 100vh;
-    background-color: var(--color-bg-primary);
+    background-color: var(--heritage-navy); color: var(--heritage-white);
     border-right: 1px solid var(--color-border-primary);
     display: flex;
     flex-direction: column;
@@ -37,7 +37,7 @@
     padding: 0 var(--space-5);
     border-bottom: 1px solid var(--color-border-primary);
     flex-shrink: 0;
-    background-color: var(--color-bg-primary);
+    background-color: var(--heritage-navy);
 }
 
 .sidebar-logo {
@@ -53,26 +53,26 @@
 .sidebar-logo-icon {
     width: 36px;
     height: 36px;
-    background: var(--color-brand-navy, #172554);
+    background: var(--color-brand-navy, var(--heritage-navy));
     border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--color-border-primary, #E5E7EB);
+    border: 1px solid var(--color-border-primary, var(--heritage-border));
 }
 
 .sidebar-logo-icon svg {
     width: 20px;
     height: 20px;
-    color: var(--color-primary-500, #3B82F6);
+    color: var(--color-primary-500, var(--heritage-info));
 }
 
 .sidebar-logo-text {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
-    color: var(--color-text-primary);
+    color: var(--heritage-white);
     white-space: nowrap;
     overflow: hidden;
     opacity: 1;
@@ -146,7 +146,7 @@
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-muted);
+    color: var(--heritage-gold);
     padding: 0 var(--space-3);
     margin-bottom: var(--space-2);
     white-space: nowrap;
@@ -175,7 +175,7 @@
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-2-5) var(--space-3);
-    color: var(--color-text-secondary);
+    color: var(--heritage-light-grey);
     border-radius: var(--radius-xl);
     text-decoration: none;
     transition: all var(--transition-fast);
@@ -212,14 +212,13 @@
 }
 
 .nav-link.active {
-    background-color: var(--color-primary-50);
-    color: var(--color-primary-700);
+    background-color: rgba(182, 154, 101, 0.18); color: var(--heritage-white);
     font-weight: var(--font-weight-semibold);
     box-shadow: var(--shadow-sm), inset 3px 0 0 var(--color-primary-600);
 }
 
 .nav-link.active .nav-icon {
-    color: var(--color-primary-600);
+    color: var(--heritage-light-grey);
 }
 
 .nav-link.active::before {
@@ -292,7 +291,7 @@
     padding: var(--space-4) var(--space-3);
     border-top: 1px solid var(--color-border-primary);
     flex-shrink: 0;
-    background-color: var(--color-bg-primary);
+    background-color: var(--heritage-navy); color: var(--heritage-white);
 }
 
 .user-menu {
@@ -322,7 +321,7 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     color: var(--color-neutral-0);
-    background: var(--color-brand-navy, #172554);
+    background: var(--color-brand-navy, var(--heritage-navy));
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-sm);
 }
@@ -387,7 +386,7 @@
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-fixed) - 1);
-    background-color: rgb(15 23 42 / 0.5);
+    background-color: var(--shadow-sm);
     opacity: 0;
     transition: opacity var(--transition-normal);
     backdrop-filter: blur(2px);
@@ -744,7 +743,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: var(--color-primary-600, #2563EB);
+    background: var(--color-primary-600, var(--heritage-navy));
     opacity: 0;
     transition: opacity var(--transition-normal);
 }
@@ -759,11 +758,11 @@
     opacity: 1;
 }
 
-.stat-card.primary::before { background: var(--color-primary-600, #2563EB); }
-.stat-card.success::before { background: var(--color-success-600, #16A34A); }
-.stat-card.warning::before { background: var(--color-sale, #EA580C); }
-.stat-card.error::before { background: var(--color-error-600, #DC2626); }
-.stat-card.info::before { background: var(--color-info-600, #0284C7); }
+.stat-card.primary::before { background: var(--color-primary-600, var(--heritage-navy)); }
+.stat-card.success::before { background: var(--color-success-600, var(--heritage-success)); }
+.stat-card.warning::before { background: var(--color-sale, var(--heritage-gold)); }
+.stat-card.error::before { background: var(--color-error-600, var(--heritage-danger)); }
+.stat-card.info::before { background: var(--color-info-600, var(--heritage-info)); }
 
 .stat-icon {
     display: flex;
@@ -779,24 +778,24 @@
 .stat-icon svg { width: 28px; height: 28px; }
 
 .stat-icon.primary {
-    background: var(--color-primary-50, #EFF6FF);
-    color: var(--color-primary-600, #2563EB);
+    background: var(--color-primary-50, var(--heritage-cream));
+    color: var(--color-primary-600, var(--heritage-navy));
 }
 .stat-icon.success {
-    background: var(--color-success-50, #F0FDF4);
-    color: var(--color-success-600, #16A34A);
+    background: var(--color-success-50, var(--heritage-success-bg));
+    color: var(--color-success-600, var(--heritage-success));
 }
 .stat-icon.warning {
-    background: var(--color-warning-50, #FFFBEB);
-    color: var(--color-sale, #EA580C);
+    background: var(--color-warning-50, var(--heritage-warning-bg));
+    color: var(--color-sale, var(--heritage-gold));
 }
 .stat-icon.error {
-    background: var(--color-error-50, #FEF2F2);
-    color: var(--color-error-600, #DC2626);
+    background: var(--color-error-50, var(--heritage-danger-bg));
+    color: var(--color-error-600, var(--heritage-danger));
 }
 .stat-icon.info {
-    background: var(--color-info-50, #F0F9FF);
-    color: var(--color-info-600, #0284C7);
+    background: var(--color-info-50, var(--heritage-info-bg));
+    color: var(--color-info-600, var(--heritage-info));
 }
 
 .stat-content { flex: 1; min-width: 0; }
@@ -1336,6 +1335,6 @@
     .pagination, .user-menu-panel { display: none !important; }
     .main-content { margin-left: 0; }
     .page-content { padding: 0; }
-    .data-table-card { border: 1px solid #000; box-shadow: none; }
-    .stat-card { border: 1px solid #000; box-shadow: none; }
+    .data-table-card { border: 1px solid var(--heritage-navy); box-shadow: none; }
+    .stat-card { border: 1px solid var(--heritage-navy); box-shadow: none; }
 }

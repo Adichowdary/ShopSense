@@ -1,6 +1,6 @@
 {% load static i18n %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-section="{% block section_scope %}customer{% endblock %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,20 +11,23 @@
     <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
     <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
 
-    <!-- Fonts -->
+    <!-- Fonts (Inter + Playfair Display for Classic Heritage) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
 
+    <!-- Official ShopSense Classic Heritage Design Tokens -->
+    <link rel="stylesheet" href="{% static 'css/shopsense-heritage-tokens.css' %}?v=20261129_ch2">
+
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}">
-    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261129_ch1">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261129_ch1">
+    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}?v=20261129_ch1">
     {% block app_css %}
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261129_ch1">
     {% endblock %}
 
     {% block extra_css %}{% endblock %}

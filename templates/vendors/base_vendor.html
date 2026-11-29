@@ -1,14 +1,16 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
+{% block section_scope %}vendor{% endblock %}
+
 {% block title %}{{ page_title|default:"Vendor Portal" }} - ShopSense{% endblock %}
 
 {% block body_class %}vendor-portal-page{% endblock %}
 
 {% block app_css %}
-<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
-<link rel="stylesheet" href="{% static 'css/vendor-admin.css' %}">
-<link rel="stylesheet" href="{% static 'css/vendor-portal.css' %}?v=20261115_v3">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261129_ch1">
+<link rel="stylesheet" href="{% static 'css/vendor-admin.css' %}?v=20261129_ch1">
+<link rel="stylesheet" href="{% static 'css/vendor-portal.css' %}?v=20261129_ch1">
 {% endblock %}
 
 {% block extra_css %}
@@ -41,7 +43,7 @@
                 </div>
                 <div style="display: flex; flex-direction: column;">
                     <span class="sidebar-logo-text" style="line-height: 1.2;">ShopSense</span>
-                    <span style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: #CBD5E1; font-weight: 700;">{% trans "Vendor Portal" %}</span>
+                    <span style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--heritage-border); font-weight: 700;">{% trans "Vendor Portal" %}</span>
                 </div>
             </a>
             <button class="sidebar-toggle" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-expanded="false">
@@ -128,8 +130,8 @@
                     <li class="nav-item" style="margin-top: var(--space-4);">
                         <form method="post" action="{% url 'accounts:logout' %}" id="vendorLogoutForm" style="display: inline;">
                             {% csrf_token %}
-                            <button type="submit" class="nav-link" style="width: 100%; background: none; border: none; text-align: left; cursor: pointer; color: #DC2626;">
-                                <i data-lucide="log-out" class="nav-icon" aria-hidden="true" style="color: #DC2626;"></i>
+                            <button type="submit" class="nav-link" style="width: 100%; background: none; border: none; text-align: left; cursor: pointer; color: var(--heritage-danger);">
+                                <i data-lucide="log-out" class="nav-icon" aria-hidden="true" style="color: var(--heritage-danger);"></i>
                                 <span class="nav-text">{% trans "Logout" %}</span>
                             </button>
                         </form>
@@ -177,8 +179,8 @@
                     <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
                     <span class="hidden sm:inline">{% trans "Add Product" %}</span>
                 </a>
-                <div style="display: flex; align-items: center; gap: 8px; margin-left: 8px; border-left: 1px solid #E5E7EB; padding-left: 12px;">
-                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #0F172A; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-left: 8px; border-left: 1px solid var(--heritage-border); padding-left: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--heritage-navy); color: var(--heritage-white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">
                         {{ user.first_name|default:user.email|slice:":1"|upper }}
                     </div>
                 </div>

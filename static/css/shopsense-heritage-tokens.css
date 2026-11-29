@@ -1,0 +1,208 @@
+/* ==========================================================================
+   ShopSense — Official Classic Premium / Modern Heritage Design Tokens
+   Single Source of Truth across Customer Storefront, Vendor Portal & Admin
+   ========================================================================== */
+
+:root,
+[data-section="customer"],
+[data-section="vendor"],
+[data-section="admin"] {
+    /* ===== Official Primary Colours ===== */
+    --heritage-navy: #202C38;
+    --heritage-ivory: #F5F1E8;
+    --heritage-white: #FFFFFF;
+    --heritage-sage: #788675;
+    --heritage-gold: #B69A65;
+    --heritage-slate: #58636A;
+
+    /* ===== Official Additional Neutrals ===== */
+    --heritage-cream: #FAF8F3;
+    --heritage-border: #E5E0D6;
+    --heritage-light-grey: #ECEAE4;
+    --heritage-text: #202C38;
+    --heritage-text-secondary: #58636A;
+
+    /* ===== Official Status Colours ===== */
+    --heritage-success: #387A57;
+    --heritage-success-bg: #E5EFE7;
+    --heritage-warning: #B77932;
+    --heritage-warning-bg: #F6EBDD;
+    --heritage-danger: #B94A48;
+    --heritage-danger-bg: #F6E7E5;
+    --heritage-info: #476D8A;
+    --heritage-info-bg: #E7EEF3;
+
+    /* ===== Typography ===== */
+    --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-family-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-family-display: 'Playfair Display', Georgia, serif;
+
+    /* ===== Global Semantic Mappings ===== */
+    --color-bg-primary: var(--heritage-white);
+    --color-bg-secondary: var(--heritage-ivory);
+    --color-bg-tertiary: var(--heritage-cream);
+    --color-bg-hover: var(--heritage-light-grey);
+    --color-bg-active: var(--heritage-border);
+    --color-bg-inverse: var(--heritage-navy);
+
+    --color-text-primary: var(--heritage-text);
+    --color-text-secondary: var(--heritage-text-secondary);
+    --color-text-tertiary: var(--heritage-text-secondary);
+    --color-text-muted: var(--heritage-text-secondary);
+    --color-text-inverse: var(--heritage-white);
+    --color-text-link: var(--heritage-navy);
+    --color-text-link-hover: var(--heritage-sage);
+
+    --color-border-primary: var(--heritage-border);
+    --color-border-secondary: var(--heritage-gold);
+    --color-border-focus: var(--heritage-navy);
+    --color-border-error: var(--heritage-danger);
+
+    --color-brand: var(--heritage-navy);
+    --color-brand-navy: var(--heritage-navy);
+    --color-brand-navy-dark: var(--heritage-navy);
+    --color-brand-navy-light: var(--heritage-info);
+    --color-interactive: var(--heritage-navy);
+    --color-interactive-hover: #2C3C4C;
+    --color-sage: var(--heritage-sage);
+    --color-gold: var(--heritage-gold);
+    --color-on-gold: var(--heritage-navy); /* 5.4:1 contrast on #B69A65 */
+    --color-sale: var(--heritage-gold);
+
+    /* Legacy Scale Aliases (prevents bright blue/neon leakage) */
+    --color-primary-25: var(--heritage-cream);
+    --color-primary-50: var(--heritage-light-grey);
+    --color-primary-100: var(--heritage-border);
+    --color-primary-200: var(--heritage-gold);
+    --color-primary-300: var(--heritage-sage);
+    --color-primary-400: var(--heritage-info);
+    --color-primary-500: var(--heritage-sage);
+    --color-primary-600: var(--heritage-navy);
+    --color-primary-700: #2C3C4C;
+    --color-primary-800: var(--heritage-navy);
+    --color-primary-900: var(--heritage-navy);
+    --color-primary-950: var(--heritage-navy);
+
+    --color-neutral-0: var(--heritage-white);
+    --color-neutral-25: var(--heritage-cream);
+    --color-neutral-50: var(--heritage-ivory);
+    --color-neutral-100: var(--heritage-light-grey);
+    --color-neutral-200: var(--heritage-border);
+    --color-neutral-300: var(--heritage-border);
+    --color-neutral-400: var(--heritage-slate);
+    --color-neutral-500: var(--heritage-slate);
+    --color-neutral-600: var(--heritage-slate);
+    --color-neutral-700: var(--heritage-navy);
+    --color-neutral-800: var(--heritage-navy);
+    --color-neutral-900: var(--heritage-navy);
+    --color-neutral-950: var(--heritage-navy);
+
+    /* Status Scale Aliases */
+    --color-success-50: var(--heritage-success-bg);
+    --color-success-100: var(--heritage-success-bg);
+    --color-success-500: var(--heritage-success);
+    --color-success-600: var(--heritage-success);
+    --color-success-700: var(--heritage-success);
+    --color-success-800: var(--heritage-navy);
+
+    --color-warning-50: var(--heritage-warning-bg);
+    --color-warning-100: var(--heritage-warning-bg);
+    --color-warning-500: var(--heritage-warning);
+    --color-warning-600: var(--heritage-warning);
+    --color-warning-700: var(--heritage-warning);
+    --color-warning-800: var(--heritage-navy);
+
+    --color-error-50: var(--heritage-danger-bg);
+    --color-error-100: var(--heritage-danger-bg);
+    --color-error-500: var(--heritage-danger);
+    --color-error-600: var(--heritage-danger);
+    --color-error-700: var(--heritage-danger);
+    --color-error-800: var(--heritage-navy);
+
+    --color-info-50: var(--heritage-info-bg);
+    --color-info-100: var(--heritage-info-bg);
+    --color-info-500: var(--heritage-info);
+    --color-info-600: var(--heritage-info);
+    --color-info-700: var(--heritage-info);
+    --color-info-800: var(--heritage-navy);
+
+    --color-sale-50: var(--heritage-warning-bg);
+    --color-sale-100: var(--heritage-warning-bg);
+    --color-sale-600: var(--heritage-gold);
+
+    /* Restrained Shadows */
+    --shadow-xs: 0 1px 2px rgba(32, 44, 56, 0.04);
+    --shadow-sm: 0 1px 3px rgba(32, 44, 56, 0.06);
+    --shadow-md: 0 4px 10px rgba(32, 44, 56, 0.07);
+    --shadow-lg: 0 10px 24px rgba(32, 44, 56, 0.09);
+    --shadow-xl: 0 16px 32px rgba(32, 44, 56, 0.11);
+    --shadow-focus: 0 0 0 3px rgba(182, 154, 101, 0.35);
+
+    /* Restrained Classic Radii */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+}
+
+/* Global Accessible Focus Ring */
+:focus-visible {
+    outline: 2px solid var(--heritage-gold);
+    outline-offset: 2px;
+}
+
+/* Classic Serif Display Headings */
+.storefront-hero h1,
+.section-header h2,
+.page-title,
+.vp-page-title,
+.role-title,
+.login-title-x {
+    font-family: var(--font-family-serif);
+    letter-spacing: -0.015em;
+}
+
+/* Global Overflow Guard & Explicit Warm Ivory Workspace */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body,
+.main-content,
+.vp-main {
+    background-color: var(--heritage-ivory) !important;
+}
+
+@media (max-width: 640px) {
+    .main-navbar {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
+    }
+    .store-search-container {
+        order: 3;
+        width: 100%;
+        min-width: 100%;
+    }
+    .store-nav-actions {
+        gap: 8px !important;
+        flex-wrap: wrap;
+    }
+    .cmdk-trigger-btn .cmdk-kbd {
+        display: none !important;
+    }
+    .header,
+    .vp-header {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        gap: 8px !important;
+    }
+    .header-search {
+        display: none !important;
+    }
+    .user-menu-name {
+        display: none !important;
+    }
+}

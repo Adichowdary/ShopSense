@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
+{% block section_scope %}customer{% endblock %}
+
 {% block app_css %}
-<link rel="stylesheet" href="{% static 'css/storefront.css' %}">
+<link rel="stylesheet" href="{% static 'css/storefront.css' %}?v=20261129_ch2">
 {% endblock %}
 
 {% block content %}

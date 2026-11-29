@@ -121,7 +121,7 @@
 }
 
 [data-theme="dark"] .progress-step.active .step-circle {
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 0 4px var(--shadow-sm);
 }
 
 .step-label {
@@ -259,7 +259,7 @@
 }
 
 [data-theme="dark"] .benefit-icon {
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: var(--heritage-cream);
 }
 
 .benefit-text h4 {
@@ -296,7 +296,7 @@
 }
 
 [data-theme="dark"] .trust-badge {
-    background-color: rgba(34, 197, 94, 0.15);
+    background-color: var(--heritage-cream);
     color: var(--color-success-400);
 }
 
@@ -505,7 +505,7 @@
 [data-theme="dark"] .form-input:focus,
 [data-theme="dark"] .form-textarea:focus,
 [data-theme="dark"] .form-select:focus {
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 0 3px var(--shadow-sm);
 }
 
 .form-input::placeholder,
@@ -598,7 +598,7 @@
 }
 
 [data-theme="dark"] .file-upload-placeholder:hover {
-    background-color: rgba(99, 102, 241, 0.1);
+    background-color: var(--heritage-cream);
 }
 
 .file-upload-placeholder svg {
@@ -652,7 +652,7 @@
     width: 28px;
     height: 28px;
     border-radius: var(--radius-full);
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--heritage-cream);
     color: var(--color-neutral-0);
     transition: all var(--transition-fast);
 }
@@ -940,7 +940,7 @@
     position: fixed;
     inset: 0;
     z-index: var(--z-modal-backdrop);
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: var(--heritage-cream);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -991,7 +991,7 @@
 }
 
 [data-theme="dark"] .modal-icon.warning {
-    background-color: rgba(245, 158, 11, 0.15);
+    background-color: var(--heritage-cream);
 }
 
 .success-icon {
@@ -1001,8 +1001,8 @@
 }
 
 @keyframes successPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.3); }
-    50% { box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 var(--shadow-sm); }
+    50% { box-shadow: 0 0 0 20px var(--shadow-sm); }
 }
 
 .modal-content h2 {

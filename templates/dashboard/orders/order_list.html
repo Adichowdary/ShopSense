@@ -4,27 +4,27 @@
 {% block page_content %}
 <!-- Stats Overview -->
 <div class="metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6);">
-    <div class="metric-card" style="background: var(--surface-card, #ffffff); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); box-shadow: var(--shadow-sm);">
-        <div style="font-size: 0.875rem; color: var(--text-muted, #64748b); font-weight: 500;">{% trans "Total Orders" %}</div>
-        <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-color, #0f172a); margin-top: 4px;">{{ metrics.total_count|default:"0" }}</div>
+    <div class="metric-card" style="background: var(--surface-card, var(--heritage-white)); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--heritage-border)); box-shadow: var(--shadow-sm);">
+        <div style="font-size: 0.875rem; color: var(--text-muted, var(--heritage-slate)); font-weight: 500;">{% trans "Total Orders" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-color, var(--heritage-navy)); margin-top: 4px;">{{ metrics.total_count|default:"0" }}</div>
     </div>
-    <div class="metric-card" style="background: var(--surface-card, #ffffff); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); box-shadow: var(--shadow-sm);">
-        <div style="font-size: 0.875rem; color: var(--text-muted, #64748b); font-weight: 500;">{% trans "Active / Processing" %}</div>
-        <div style="font-size: 1.75rem; font-weight: 700; color: #2563eb; margin-top: 4px;">
+    <div class="metric-card" style="background: var(--surface-card, var(--heritage-white)); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--heritage-border)); box-shadow: var(--shadow-sm);">
+        <div style="font-size: 0.875rem; color: var(--text-muted, var(--heritage-slate)); font-weight: 500;">{% trans "Active / Processing" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: var(--heritage-navy); margin-top: 4px;">
             {{ metrics.confirmed_count|add:metrics.processing_count }}
         </div>
     </div>
-    <div class="metric-card" style="background: var(--surface-card, #ffffff); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); box-shadow: var(--shadow-sm);">
-        <div style="font-size: 0.875rem; color: var(--text-muted, #64748b); font-weight: 500;">{% trans "Shipped / In Transit" %}</div>
-        <div style="font-size: 1.75rem; font-weight: 700; color: #7c3aed; margin-top: 4px;">{{ metrics.shipped_count|default:"0" }}</div>
+    <div class="metric-card" style="background: var(--surface-card, var(--heritage-white)); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--heritage-border)); box-shadow: var(--shadow-sm);">
+        <div style="font-size: 0.875rem; color: var(--text-muted, var(--heritage-slate)); font-weight: 500;">{% trans "Shipped / In Transit" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: var(--heritage-navy); margin-top: 4px;">{{ metrics.shipped_count|default:"0" }}</div>
     </div>
-    <div class="metric-card" style="background: var(--surface-card, #ffffff); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); box-shadow: var(--shadow-sm);">
-        <div style="font-size: 0.875rem; color: var(--text-muted, #64748b); font-weight: 500;">{% trans "Delivered" %}</div>
-        <div style="font-size: 1.75rem; font-weight: 700; color: #059669; margin-top: 4px;">{{ metrics.delivered_count|default:"0" }}</div>
+    <div class="metric-card" style="background: var(--surface-card, var(--heritage-white)); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--heritage-border)); box-shadow: var(--shadow-sm);">
+        <div style="font-size: 0.875rem; color: var(--text-muted, var(--heritage-slate)); font-weight: 500;">{% trans "Delivered" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: var(--heritage-navy); margin-top: 4px;">{{ metrics.delivered_count|default:"0" }}</div>
     </div>
-    <div class="metric-card" style="background: var(--surface-card, #ffffff); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, #e2e8f0); box-shadow: var(--shadow-sm);">
-        <div style="font-size: 0.875rem; color: var(--text-muted, #64748b); font-weight: 500;">{% trans "Marketplace Net Sales" %}</div>
-        <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-color, #0f172a); margin-top: 4px;">₹{{ metrics.total_revenue|default:"0.00"|floatformat:2 }}</div>
+    <div class="metric-card" style="background: var(--surface-card, var(--heritage-white)); padding: var(--space-4); border-radius: var(--radius-lg, 12px); border: 1px solid var(--border-color, var(--heritage-border)); box-shadow: var(--shadow-sm);">
+        <div style="font-size: 0.875rem; color: var(--text-muted, var(--heritage-slate)); font-weight: 500;">{% trans "Marketplace Net Sales" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-color, var(--heritage-navy)); margin-top: 4px;">₹{{ metrics.total_revenue|default:"0.00"|floatformat:2 }}</div>
     </div>
 </div>
 
@@ -33,7 +33,7 @@
         <div class="flex items-center justify-between flex-wrap gap-3">
             <div>
                 <h2 class="card-title">{% trans "Orders Management" %}</h2>
-                <p style="font-size: 0.875rem; color: var(--text-muted, #64748b); margin-top: 2px;">
+                <p style="font-size: 0.875rem; color: var(--text-muted, var(--heritage-slate)); margin-top: 2px;">
                     {% trans "Monitor, filter, and control customer orders and vendor fulfillment status." %}
                 </p>
             </div>
@@ -108,7 +108,7 @@
                 {% for order in orders %}
                 <tr>
                     <td>
-                        <a href="{% url 'dashboard:order_detail' order_number=order.order_number %}" style="font-weight: 600; color: var(--primary-600, #2563eb); text-decoration: none;">
+                        <a href="{% url 'dashboard:order_detail' order_number=order.order_number %}" style="font-weight: 600; color: var(--primary-600, var(--heritage-navy)); text-decoration: none;">
                             {{ order.order_number }}
                         </a>
                     </td>
@@ -143,15 +143,15 @@
                         {% elif order.status == 'CONFIRMED' %}
                             <span class="badge badge-info">{% trans "Confirmed" %}</span>
                         {% elif order.status == 'PROCESSING' %}
-                            <span class="badge" style="background: rgba(124, 58, 237, 0.15); color: #7c3aed;">{% trans "Processing" %}</span>
+                            <span class="badge" style="background: var(--shadow-sm); color: var(--heritage-navy);">{% trans "Processing" %}</span>
                         {% elif order.status == 'SHIPPED' %}
-                            <span class="badge" style="background: rgba(2, 132, 199, 0.15); color: #0284c7;">{% trans "Shipped" %}</span>
+                            <span class="badge" style="background: var(--shadow-sm); color: var(--heritage-info);">{% trans "Shipped" %}</span>
                         {% elif order.status == 'DELIVERED' %}
                             <span class="badge badge-success">{% trans "Delivered" %}</span>
                         {% elif order.status == 'CANCELLED' %}
                             <span class="badge badge-danger">{% trans "Cancelled" %}</span>
                         {% elif order.status == 'REFUNDED' %}
-                            <span class="badge" style="background: rgba(100, 116, 139, 0.15); color: #475569;">{% trans "Refunded" %}</span>
+                            <span class="badge" style="background: var(--shadow-sm); color: var(--heritage-slate);">{% trans "Refunded" %}</span>
                         {% endif %}
                     </td>
                     <td style="text-align: right;">
@@ -166,7 +166,7 @@
         </table>
         {% else %}
         <div class="empty-state" style="text-align: center; padding: var(--space-8) var(--space-4);">
-            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--surface-ground, #f1f5f9); display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-3); color: var(--text-muted);">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--surface-ground, var(--heritage-cream)); display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-3); color: var(--text-muted);">
                 <i data-lucide="shopping-bag" style="width: 28px; height: 28px;"></i>
             </div>
             <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: var(--space-1);">{% trans "No orders found" %}</h3>
@@ -188,7 +188,7 @@
 
     <!-- Pagination -->
     {% if is_paginated %}
-    <div class="pagination-wrapper" style="padding: var(--space-4); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color, #e2e8f0);">
+    <div class="pagination-wrapper" style="padding: var(--space-4); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color, var(--heritage-border));">
         <span style="font-size: 0.85rem; color: var(--text-muted);">
             {% trans "Page" %} {{ page_obj.number }} {% trans "of" %} {{ paginator.num_pages }}
         </span>
