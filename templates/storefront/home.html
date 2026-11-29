@@ -3,9 +3,11 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/hero-3d.css' %}?v=20261129_3d1">
+<link rel="stylesheet" href="{% static 'css/snowstorm.css' %}?v=20261129_snow1">
 {% endblock %}
 
 {% block storefront_content %}
+<canvas id="shopsenseSnowCanvas" class="shopsense-snow-canvas" aria-hidden="true"></canvas>
 <!-- Autumn / Winter Curated Edit: Premium 3D Hero -->
 <section class="hero-3d-section" id="hero3dSection" aria-label="{% trans 'Autumn / Winter Curated Edit' %}">
     <div class="hero-3d-backdrop-layer" aria-hidden="true"></div>
@@ -142,5 +144,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/hero-3d.js' %}?v=20261129_3d1"></script>
+<script src="{% static 'js/hero-3d.js' %}?v=20261129_snow1"></script>
+<script src="{% static 'js/snowstorm.js' %}?v=20261129_snow1"></script>
 {% endblock %}

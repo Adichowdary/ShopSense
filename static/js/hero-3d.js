@@ -124,6 +124,10 @@
             blueRimLight.position.set(-3.4, -1.5, 2.5);
             scene.add(blueRimLight);
 
+            var icyWinterLight = new THREE.PointLight(0x93c5fd, 1.35, 14);
+            icyWinterLight.position.set(2.4, 3.4, -1.8);
+            scene.add(icyWinterLight);
+
             // Central Rotating Pedestal Group
             var pedestalGroup = new THREE.Group();
             scene.add(pedestalGroup);
@@ -166,24 +170,50 @@
             orbitRing.rotation.y = 0.4;
             pedestalGroup.add(orbitRing);
 
-            // Floating Decorative Particles
-            var particleCount = isMobile ? 28 : 65;
-            var positions = new Float32Array(particleCount * 3);
-            for (var i = 0; i < particleCount; i++) {
-                positions[i * 3] = (Math.random() - 0.5) * 8;
-                positions[i * 3 + 1] = (Math.random() - 0.5) * 5;
-                positions[i * 3 + 2] = (Math.random() - 0.5) * 4;
+            // 3D Winter Snowfall Particles (two depth layers around pedestal)
+            var farCount = isMobile ? 45 : 130;
+            var farPositions = new Float32Array(farCount * 3);
+            var farSpeeds = new Float32Array(farCount);
+            var farPhases = new Float32Array(farCount);
+            for (var i = 0; i < farCount; i++) {
+                farPositions[i * 3] = (Math.random() - 0.5) * 9.5;
+                farPositions[i * 3 + 1] = (Math.random() - 0.5) * 6.0;
+                farPositions[i * 3 + 2] = (Math.random() - 0.5) * 5.0 - 0.8;
+                farSpeeds[i] = 0.32 + Math.random() * 0.45;
+                farPhases[i] = Math.random() * Math.PI * 2;
             }
-            var particleGeo = new THREE.BufferGeometry();
-            particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            var particleMat = new THREE.PointsMaterial({
-                color: 0xf5f1e8,
+            var farGeo = new THREE.BufferGeometry();
+            farGeo.setAttribute('position', new THREE.BufferAttribute(farPositions, 3));
+            var farMat = new THREE.PointsMaterial({
+                color: 0xe0f2fe,
                 size: 0.045,
                 transparent: true,
                 opacity: 0.65,
             });
-            var particles = new THREE.Points(particleGeo, particleMat);
-            scene.add(particles);
+            var farSnow = new THREE.Points(farGeo, farMat);
+            scene.add(farSnow);
+
+            var nearCount = isMobile ? 20 : 55;
+            var nearPositions = new Float32Array(nearCount * 3);
+            var nearSpeeds = new Float32Array(nearCount);
+            var nearPhases = new Float32Array(nearCount);
+            for (var j = 0; j < nearCount; j++) {
+                nearPositions[j * 3] = (Math.random() - 0.5) * 8.0;
+                nearPositions[j * 3 + 1] = (Math.random() - 0.5) * 5.5;
+                nearPositions[j * 3 + 2] = 0.6 + Math.random() * 2.8;
+                nearSpeeds[j] = 0.55 + Math.random() * 0.65;
+                nearPhases[j] = Math.random() * Math.PI * 2;
+            }
+            var nearGeo = new THREE.BufferGeometry();
+            nearGeo.setAttribute('position', new THREE.BufferAttribute(nearPositions, 3));
+            var nearMat = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.075,
+                transparent: true,
+                opacity: 0.82,
+            });
+            var nearSnow = new THREE.Points(nearGeo, nearMat);
+            scene.add(nearSnow);
 
             // Subtle scroll-based elevation
             var scrollOffset = 0;
@@ -219,18 +249,43 @@
             }
 
             var clock = new THREE.Clock();
+            var prevTime = 0;
+            function updateSnowLayer(posAttr, speeds, phases, count, dt, t, windX, xBound, yBound) {
+                var arr = posAttr.array;
+                for (var idx = 0; idx < count; idx++) {
+                    var i3 = idx * 3;
+                    arr[i3 + 1] -= speeds[idx] * dt;
+                    arr[i3] += (windX + Math.sin(t * 1.1 + phases[idx]) * 0.22) * dt;
+                    if (arr[i3 + 1] < -yBound) {
+                        arr[i3 + 1] = yBound;
+                        arr[i3] = (Math.random() - 0.5) * xBound * 2;
+                    }
+                    if (arr[i3] > xBound) {
+                        arr[i3] = -xBound;
+                    }
+                }
+                posAttr.needsUpdate = true;
+            }
+
             function animate() {
                 requestAnimationFrame(animate);
                 if (!isVisible || document.hidden) return;
 
                 var t = clock.getElapsedTime();
+                var dt = Math.min(t - prevTime, 0.05);
+                prevTime = t;
+
                 if (!reduceMotion) {
                     pedestalGroup.rotation.y = t * 0.25 + targetX * 0.35;
                     pedestalGroup.position.y = Math.sin(t * 1.2) * 0.08 - scrollOffset * 0.22;
                     gemMesh.rotation.y = t * 0.5;
                     gemMesh.rotation.x = Math.sin(t * 0.7) * 0.18;
                     orbitRing.rotation.z = t * 0.3;
-                    particles.rotation.y = t * 0.04;
+
+                    var gust = 0.28 + Math.sin(t * 0.4) * 0.12;
+                    updateSnowLayer(farGeo.attributes.position, farSpeeds, farPhases, farCount, dt, t, gust * 0.75, 4.8, 3.0);
+                    updateSnowLayer(nearGeo.attributes.position, nearSpeeds, nearPhases, nearCount, dt, t, gust * 1.2, 4.2, 2.8);
+
                     camera.position.x += (targetX * 0.35 - camera.position.x) * 0.05;
                     camera.position.y += (0.6 - targetY * 0.25 - camera.position.y) * 0.05;
                     camera.lookAt(0, 0, 0);
