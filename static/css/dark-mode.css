@@ -264,35 +264,37 @@
     color: #F9FAFB !important;
 }
 
-[data-theme="dark"] body.vendor-portal-page .vp-header-title,
-[data-theme="dark"] body.vendor-portal-page .vp-header-title > span,
-[data-theme="dark"] body.vendor-portal-page .vp-kpi-card div,
-[data-theme="dark"] body.vendor-portal-page .vp-kpi-card span,
-[data-theme="dark"] body.vendor-portal-page .vp-card-header span,
-[data-theme="dark"] body.vendor-portal-page .vp-card-body div,
-[data-theme="dark"] body.vendor-portal-page .vp-card-footer span,
-[data-theme="dark"] body.vendor-portal-page .vp-kpi-value,
-[data-theme="dark"] body.vendor-portal-page .vp-card-title,
-[data-theme="dark"] body.vendor-portal-page .vp-section-title,
-[data-theme="dark"] body.vendor-portal-page .vp-bar-value,
-[data-theme="dark"] body.vendor-portal-page .vp-product-name,
-[data-theme="dark"] body.vendor-portal-page .vp-price,
-[data-theme="dark"] body.vendor-portal-page .vp-content h1,
-[data-theme="dark"] body.vendor-portal-page .vp-content h2,
-[data-theme="dark"] body.vendor-portal-page .vp-content h3,
-[data-theme="dark"] body.vendor-portal-page .vp-content strong {
+html[data-theme="dark"] body.vendor-portal-page .vp-header-title,
+html[data-theme="dark"] body.vendor-portal-page .vp-header-title > span,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-card .vp-kpi-value,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-card div,
+html[data-theme="dark"] body.vendor-portal-page .vp-card-header span,
+html[data-theme="dark"] body.vendor-portal-page .vp-card-body div,
+html[data-theme="dark"] body.vendor-portal-page .vp-card-footer span,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-value,
+html[data-theme="dark"] body.vendor-portal-page .vp-card-title,
+html[data-theme="dark"] body.vendor-portal-page .vp-section-title,
+html[data-theme="dark"] body.vendor-portal-page .vp-bar-value,
+html[data-theme="dark"] body.vendor-portal-page .vp-product-name,
+html[data-theme="dark"] body.vendor-portal-page .vp-price,
+html[data-theme="dark"] body.vendor-portal-page .vp-content h1,
+html[data-theme="dark"] body.vendor-portal-page .vp-content h2,
+html[data-theme="dark"] body.vendor-portal-page .vp-content h3,
+html[data-theme="dark"] body.vendor-portal-page .vp-content strong {
     color: #F9FAFB !important;
 }
 
-[data-theme="dark"] body.vendor-portal-page .vp-welcome-sub,
-[data-theme="dark"] body.vendor-portal-page .vp-kpi-title,
-[data-theme="dark"] body.vendor-portal-page .vp-kpi-sub,
-[data-theme="dark"] body.vendor-portal-page .vp-bar-label,
-[data-theme="dark"] body.vendor-portal-page .vp-text-muted,
-[data-theme="dark"] body.vendor-portal-page .vp-helper-text,
-[data-theme="dark"] body.vendor-portal-page .vp-sku,
-[data-theme="dark"] body.vendor-portal-page .vp-category,
-[data-theme="dark"] body.vendor-portal-page .vp-content p {
+html[data-theme="dark"] body.vendor-portal-page .vp-welcome-sub,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-label,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-title,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-sub,
+html[data-theme="dark"] body.vendor-portal-page .vp-kpi-sub span,
+html[data-theme="dark"] body.vendor-portal-page .vp-bar-label,
+html[data-theme="dark"] body.vendor-portal-page .vp-text-muted,
+html[data-theme="dark"] body.vendor-portal-page .vp-helper-text,
+html[data-theme="dark"] body.vendor-portal-page .vp-sku,
+html[data-theme="dark"] body.vendor-portal-page .vp-category,
+html[data-theme="dark"] body.vendor-portal-page .vp-content p {
     color: #CBD5E1 !important;
 }
 
