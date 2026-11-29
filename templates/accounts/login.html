@@ -6,11 +6,15 @@
 {% block body_class %}login-page{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/auth.css' %}?v=20261115_v3">
-<link rel="stylesheet" href="{% static 'css/login-premium.css' %}?v=20261129_v4">
+<link rel="stylesheet" href="{% static 'css/auth.css' %}?v=20261129_fix1">
+<link rel="stylesheet" href="{% static 'css/login-premium.css' %}?v=20261129_fix1">
 {% endblock %}
 
 {% block content %}
+<button type="button" class="login-theme-toggle" id="theme-toggle" aria-label="{% trans 'Toggle light or dark mode' %}" aria-pressed="false" title="{% trans 'Toggle Light / Dark Mode' %}">
+    <i data-lucide="moon" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+    <span class="login-theme-toggle-text">{% trans "Theme" %}</span>
+</button>
 <div class="login-bg" aria-hidden="true">
     <canvas id="particleCanvas" class="particle-canvas"></canvas>
     <div class="gradient-orbs">
@@ -292,5 +296,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/login-premium.js' %}?v=20261129_v5"></script>
+<script src="{% static 'js/login-premium.js' %}?v=20261129_fix1"></script>
 {% endblock %}

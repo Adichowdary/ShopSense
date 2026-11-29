@@ -1,10 +1,12 @@
 {% load static i18n %}
 <!DOCTYPE html>
 <html lang="en" data-section="{% block section_scope %}customer{% endblock %}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% block meta_description %}ShopSense - Modern E-Commerce Marketplace Administration{% endblock %}">
+    <meta name="description"
+        content="{% block meta_description %}ShopSense - Modern E-Commerce Marketplace Administration{% endblock %}">
     <title>{% block title %}ShopSense Admin{% endblock %}</title>
 
     <!-- Favicon -->
@@ -14,24 +16,27 @@
     <!-- Fonts (Inter + Playfair Display for Classic Heritage) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
 
     <!-- Official ShopSense Classic Heritage Design Tokens -->
-    <link rel="stylesheet" href="{% static 'css/shopsense-heritage-tokens.css' %}?v=20261129_ch2">
+    <link rel="stylesheet" href="{% static 'css/shopsense-heritage-tokens.css' %}?v=20261129_fix1">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261129_ch1">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261129_ch1">
-    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}?v=20261129_ch1">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261129_fix1">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261129_fix1">
+    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}?v=20261129_fix1">
     {% block app_css %}
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261129_ch1">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=20261129_fix1">
     {% endblock %}
 
     {% block extra_css %}{% endblock %}
 </head>
+
 <body class="{% block body_class %}{% endblock %}">
     {% block content %}
     {% endblock %}
@@ -49,23 +54,24 @@
 
     <!-- Convert Django messages to toasts -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             {% if messages %}
-                {% for message in messages %}
-                window.ShopSense.showToast("{{ message|escapejs }}", {
-                    type: "{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
-                    duration: 5000
-                });
-                {% endfor %}
+            {% for message in messages %}
+            window.ShopSense.showToast("{{ message|escapejs }}", {
+                type: "{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+                duration: 5000
+            });
+            {% endfor %}
             {% endif %}
         });
     </script>
 
     <!-- Initialize Lucide Icons -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             lucide.createIcons();
         });
     </script>
 </body>
+
 </html>
