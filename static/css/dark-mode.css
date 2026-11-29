@@ -264,30 +264,30 @@
     color: #F9FAFB !important;
 }
 
-[data-theme="dark"] .vp-header-title,
-[data-theme="dark"] .vp-header-title span,
-[data-theme="dark"] .vp-kpi-value,
-[data-theme="dark"] .vp-card-title,
-[data-theme="dark"] .vp-section-title,
-[data-theme="dark"] .vp-bar-value,
-[data-theme="dark"] .vp-product-name,
-[data-theme="dark"] .vp-price,
-[data-theme="dark"] .vp-content h1,
-[data-theme="dark"] .vp-content h2,
-[data-theme="dark"] .vp-content h3,
-[data-theme="dark"] .vp-content strong {
+[data-theme="dark"] body.vendor-portal-page .vp-header-title,
+[data-theme="dark"] body.vendor-portal-page .vp-header-title span,
+[data-theme="dark"] body.vendor-portal-page .vp-kpi-value,
+[data-theme="dark"] body.vendor-portal-page .vp-card-title,
+[data-theme="dark"] body.vendor-portal-page .vp-section-title,
+[data-theme="dark"] body.vendor-portal-page .vp-bar-value,
+[data-theme="dark"] body.vendor-portal-page .vp-product-name,
+[data-theme="dark"] body.vendor-portal-page .vp-price,
+[data-theme="dark"] body.vendor-portal-page .vp-content h1,
+[data-theme="dark"] body.vendor-portal-page .vp-content h2,
+[data-theme="dark"] body.vendor-portal-page .vp-content h3,
+[data-theme="dark"] body.vendor-portal-page .vp-content strong {
     color: #F9FAFB !important;
 }
 
-[data-theme="dark"] .vp-welcome-sub,
-[data-theme="dark"] .vp-kpi-title,
-[data-theme="dark"] .vp-kpi-sub,
-[data-theme="dark"] .vp-bar-label,
-[data-theme="dark"] .vp-text-muted,
-[data-theme="dark"] .vp-helper-text,
-[data-theme="dark"] .vp-sku,
-[data-theme="dark"] .vp-category,
-[data-theme="dark"] .vp-content p {
+[data-theme="dark"] body.vendor-portal-page .vp-welcome-sub,
+[data-theme="dark"] body.vendor-portal-page .vp-kpi-title,
+[data-theme="dark"] body.vendor-portal-page .vp-kpi-sub,
+[data-theme="dark"] body.vendor-portal-page .vp-bar-label,
+[data-theme="dark"] body.vendor-portal-page .vp-text-muted,
+[data-theme="dark"] body.vendor-portal-page .vp-helper-text,
+[data-theme="dark"] body.vendor-portal-page .vp-sku,
+[data-theme="dark"] body.vendor-portal-page .vp-category,
+[data-theme="dark"] body.vendor-portal-page .vp-content p {
     color: #CBD5E1 !important;
 }
 
