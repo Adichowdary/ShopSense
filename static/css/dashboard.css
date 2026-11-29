@@ -16,8 +16,9 @@
     z-index: var(--z-fixed);
     width: var(--sidebar-width);
     height: 100vh;
-    background-color: var(--color-bg-primary);
-    border-right: 1px solid var(--color-border-primary);
+    background-color: var(--color-sidebar);
+    color: var(--color-sidebar-text);
+    border-right: 1px solid color-mix(in srgb, var(--color-sidebar-text) 12%, transparent);
     display: flex;
     flex-direction: column;
     transition: width var(--transition-normal) var(--ease-out), transform var(--transition-normal) var(--ease-out), box-shadow var(--transition-normal);
@@ -35,9 +36,9 @@
     justify-content: space-between;
     height: var(--header-height);
     padding: 0 var(--space-5);
-    border-bottom: 1px solid var(--color-border-primary);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-sidebar-text) 12%, transparent);
     flex-shrink: 0;
-    background-color: var(--color-bg-primary);
+    background-color: var(--color-sidebar);
 }
 
 .sidebar-logo {
@@ -72,7 +73,7 @@
 .sidebar-logo-text {
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
-    color: var(--color-text-primary);
+    color: var(--color-sidebar-text);
     white-space: nowrap;
     overflow: hidden;
     opacity: 1;
@@ -91,15 +92,15 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    color: var(--color-text-tertiary);
+    color: var(--color-sidebar-muted);
     border-radius: var(--radius-lg);
     transition: all var(--transition-fast);
     margin-left: auto;
 }
 
 .sidebar-toggle:hover {
-    background-color: var(--color-bg-hover);
-    color: var(--color-text-primary);
+    background-color: color-mix(in srgb, var(--color-sidebar-text) 12%, transparent);
+    color: var(--color-sidebar-text);
 }
 
 .sidebar-toggle:focus-visible {
@@ -146,7 +147,7 @@
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-text-muted);
+    color: var(--color-sidebar-muted);
     padding: 0 var(--space-3);
     margin-bottom: var(--space-2);
     white-space: nowrap;
@@ -175,7 +176,7 @@
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-2-5) var(--space-3);
-    color: var(--color-text-secondary);
+    color: var(--color-sidebar-muted);
     border-radius: var(--radius-xl);
     text-decoration: none;
     transition: all var(--transition-fast);
@@ -201,8 +202,8 @@
 }
 
 .nav-link:hover {
-    background-color: var(--color-primary-50);
-    color: var(--color-primary-700);
+    background-color: color-mix(in srgb, var(--color-sidebar-text) 10%, transparent);
+    color: var(--color-sidebar-text);
     padding-left: var(--space-4);
 }
 
@@ -212,14 +213,14 @@
 }
 
 .nav-link.active {
-    background-color: var(--color-primary-50);
-    color: var(--color-primary-700);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
     font-weight: var(--font-weight-semibold);
-    box-shadow: var(--shadow-sm), inset 3px 0 0 var(--color-primary-600);
+    box-shadow: var(--shadow-sm);
 }
 
 .nav-link.active .nav-icon {
-    color: var(--color-primary-600);
+    color: var(--color-on-primary);
 }
 
 .nav-link.active::before {
@@ -230,14 +231,16 @@
 .nav-icon {
     width: 20px;
     height: 20px;
-    color: var(--color-text-tertiary);
+    color: var(--color-sidebar-muted);
     flex-shrink: 0;
     transition: all var(--transition-fast);
 }
 
-.nav-link:hover .nav-icon,
+.nav-link:hover .nav-icon {
+    color: var(--color-sidebar-text);
+}
 .nav-link.active .nav-icon {
-    color: var(--color-primary-600);
+    color: var(--color-on-primary);
 }
 
 .nav-text {
@@ -290,9 +293,22 @@
 /* ===== Sidebar Footer ===== */
 .sidebar-footer {
     padding: var(--space-4) var(--space-3);
-    border-top: 1px solid var(--color-border-primary);
+    border-top: 1px solid color-mix(in srgb, var(--color-sidebar-text) 12%, transparent);
     flex-shrink: 0;
-    background-color: var(--color-bg-primary);
+    background-color: var(--color-sidebar);
+    color: var(--color-sidebar-text);
+}
+
+.sidebar .user-name {
+    color: var(--color-sidebar-text);
+}
+
+.sidebar .user-role {
+    color: var(--color-sidebar-muted);
+}
+
+.sidebar .user-menu:hover {
+    background-color: color-mix(in srgb, var(--color-sidebar-text) 10%, transparent);
 }
 
 .user-menu {
