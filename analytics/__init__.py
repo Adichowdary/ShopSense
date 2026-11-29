@@ -1,0 +1,1 @@
+"""ShopSense Analytics Validation Package."""

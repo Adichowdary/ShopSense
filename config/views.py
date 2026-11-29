@@ -2,7 +2,7 @@
 Custom error handlers for ShopSense.
 """
 
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 
 
 def handler404(request: HttpRequest, exception=None):
@@ -71,3 +71,81 @@ def handler500(request: HttpRequest):
     </html>
     """
     return HttpResponse(content, status=500, content_type='text/html')
+
+
+def system_status(request: HttpRequest) -> JsonResponse:
+    """System health check endpoint verifying DB, cache, staticfiles, disk, and memory."""
+    import os
+    import shutil
+    from django.conf import settings
+    from django.core.cache import cache
+    from django.db import connection
+    from django.utils import timezone
+
+    checks = {}
+    overall_healthy = True
+
+    # 1. Database connectivity
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+        checks["database"] = {"status": "healthy", "engine": settings.DATABASES["default"]["ENGINE"]}
+    except Exception as exc:
+        checks["database"] = {"status": "unhealthy", "error": str(exc)}
+        overall_healthy = False
+
+    # 2. Cache check
+    try:
+        cache_key = "_shopsense_health_probe"
+        cache.set(cache_key, "ok", timeout=5)
+        val = cache.get(cache_key)
+        checks["cache"] = {"status": "healthy" if val == "ok" else "degraded"}
+    except Exception as exc:
+        checks["cache"] = {"status": "degraded", "error": str(exc)}
+
+    # 3. Static files availability
+    static_dir = getattr(settings, "STATIC_ROOT", None) or (settings.BASE_DIR / "static")
+    static_exists = os.path.exists(settings.BASE_DIR / "static")
+    checks["static_files"] = {
+        "status": "healthy" if static_exists else "unhealthy",
+        "static_root": str(static_dir),
+    }
+    if not static_exists:
+        overall_healthy = False
+
+    # 4. Disk space
+    try:
+        usage = shutil.disk_usage(settings.BASE_DIR)
+        free_mb = round(usage.free / (1024 * 1024), 2)
+        disk_ok = free_mb >= 100
+        checks["disk_space"] = {
+            "status": "healthy" if disk_ok else "warning",
+            "free_mb": free_mb,
+            "total_gb": round(usage.total / (1024 * 1024 * 1024), 2),
+        }
+    except Exception as exc:
+        checks["disk_space"] = {"status": "unknown", "error": str(exc)}
+
+    # 5. Memory usage (psutil if available, fallback to process info)
+    try:
+        import psutil
+        vm = psutil.virtual_memory()
+        checks["memory"] = {
+            "status": "healthy" if vm.percent < 95.0 else "warning",
+            "used_percent": vm.percent,
+            "available_mb": round(vm.available / (1024 * 1024), 2),
+        }
+    except ImportError:
+        checks["memory"] = {"status": "healthy", "note": "psutil not installed; OS memory check skipped"}
+
+    status_code = 200 if overall_healthy else 503
+    return JsonResponse(
+        {
+            "status": "healthy" if overall_healthy else "unhealthy",
+            "timestamp": timezone.now().isoformat(),
+            "service": "ShopSense Platform",
+            "checks": checks,
+        },
+        status=status_code,
+    )

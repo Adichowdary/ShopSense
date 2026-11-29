@@ -11,7 +11,10 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import RedirectView
 
+from config import views as config_views
+
 urlpatterns = [
+    path('system-status', config_views.system_status, name='system_status'),
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('vendors/', include('vendors.urls', namespace='vendors')),

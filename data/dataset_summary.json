@@ -1,0 +1,35 @@
+{
+  "database_path": "C:\\Users\\adich\\OneDrive\\Desktop\\infosys project\\data\\synthetic_test.sqlite3",
+  "isolated": true,
+  "seed": 42,
+  "currency": "INR",
+  "counts": {
+    "categories": 10,
+    "vendors": 50,
+    "products": 500,
+    "customers": 2000,
+    "orders": 100000,
+    "order_items": 100000,
+    "payments": 100000
+  },
+  "total_non_cancelled_revenue_inr": 4968516830.0,
+  "status_distribution": {
+    "DELIVERED": 60124,
+    "SHIPPED": 15021,
+    "PROCESSING": 9993,
+    "CONFIRMED": 9891,
+    "CANCELLED": 4971
+  },
+  "payment_method_distribution": {
+    "UPI": 25136,
+    "CARD": 24885,
+    "NET_BANKING": 25267,
+    "COD": 24712
+  },
+  "benchmarks": {
+    "setup_seconds": 0.42,
+    "orders_generation_seconds": 37.0,
+    "total_seconds": 39.13,
+    "orders_per_second": 2702.86
+  }
+}

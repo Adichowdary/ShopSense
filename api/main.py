@@ -30,6 +30,7 @@ from api.routers import (
     recommendations,
     revenue,
     benchmarking,
+    executive,
 )
 
 app = FastAPI(
@@ -68,6 +69,7 @@ for prefix in ("/api/v1/analytics", "/api/analytics"):
     app.include_router(recommendations.router, prefix=prefix)
     app.include_router(revenue.router, prefix=prefix)
     app.include_router(benchmarking.router, prefix=prefix)
+    app.include_router(executive.router, prefix=prefix)
 
 
 @app.get("/api/health", tags=["Health"])
