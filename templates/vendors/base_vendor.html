@@ -164,6 +164,11 @@
             </div>
 
             <div class="vp-header-right">
+                <button type="button" class="cmdk-trigger-btn" data-cmdk-open aria-label="{% trans 'Quick Jump Command Palette' %}" title="{% trans 'Quick Jump (Ctrl+K)' %}">
+                    <i data-lucide="command" style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">{% trans "Quick Jump" %}</span>
+                    <span class="cmdk-kbd">Ctrl+K</span>
+                </button>
                 <a href="{% url 'store:home' %}" class="btn btn-outline btn-sm" target="_blank" title="{% trans 'View public storefront' %}">
                     <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
                     <span class="hidden sm:inline">{% trans "Storefront" %}</span>

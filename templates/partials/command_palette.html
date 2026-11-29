@@ -1,0 +1,286 @@
+{% load i18n %}
+{# Role-Aware 2027 Command Palette (Ctrl+K / Cmd+K) #}
+<div class="cmdk-backdrop" id="cmdk-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmdk-input" aria-hidden="true">
+    <div class="cmdk-dialog">
+        <div class="cmdk-header">
+            <i data-lucide="sparkles" class="cmdk-search-icon" aria-hidden="true"></i>
+            <input
+                type="search"
+                id="cmdk-input"
+                class="cmdk-input"
+                placeholder="{% trans 'Jump to any action, page, or report...' %}"
+                autocomplete="off"
+                aria-label="{% trans 'Quick navigation search' %}"
+            >
+            <span class="cmdk-role-pill" id="cmdk-role-badge">
+                {% if user.is_authenticated %}
+                    {% if user.can_access_admin_dashboard %}
+                        {% trans "Admin" %}
+                    {% elif user.can_access_vendor_dashboard %}
+                        {% trans "Vendor" %}
+                    {% else %}
+                        {% trans "Customer" %}
+                    {% endif %}
+                {% else %}
+                    {% trans "Guest" %}
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="cmdk-list" id="cmdk-list" role="listbox">
+            {% if user.is_authenticated and user.can_access_admin_dashboard %}
+                <div class="cmdk-group">
+                    <div class="cmdk-group-label">{% trans "Admin Command Center" %}</div>
+                    <a href="{% url 'dashboard:admin_dashboard' %}" class="cmdk-item" data-keywords="admin dashboard home overview kpi">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="layout-dashboard" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Admin Dashboard" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Platform overview, pending vendor approvals & KPIs" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Admin</span>
+                    </a>
+                    <a href="{% url 'dashboard:bi_overview' %}" class="cmdk-item" data-keywords="bi business intelligence analytics revenue charts plotly">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="line-chart" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "BI Executive Overview" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Revenue trends, category share & marketplace performance" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">BI</span>
+                    </a>
+                    <a href="{% url 'dashboard:vendor_applications' %}" class="cmdk-item" data-keywords="vendor applications onboarding approve reject">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="user-check" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Vendor Applications" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Review & approve merchant onboarding requests" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Vendors</span>
+                    </a>
+                    <a href="{% url 'dashboard:product_list' %}" class="cmdk-item" data-keywords="products catalog sku pricing">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="package" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "All Marketplace Products" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Inspect & manage catalog across all vendors" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Catalog</span>
+                    </a>
+                    <a href="{% url 'dashboard:order_list' %}" class="cmdk-item" data-keywords="orders fulfillment status tracking">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="shopping-cart" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Marketplace Orders" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Monitor customer orders, payments & refunds" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Orders</span>
+                    </a>
+                    <a href="{% url 'inventory:admin_overview' %}" class="cmdk-item" data-keywords="inventory warehouse stock alerts forecast rfm">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="boxes" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Inventory & ML Intelligence" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Warehouses, demand forecasts & replenishment" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">ML</span>
+                    </a>
+                    <a href="{% url 'system_status' %}" class="cmdk-item" data-keywords="system status health database disk memory monitoring">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="activity" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "System Health Status" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Live DB, cache, staticfiles & disk telemetry" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Health</span>
+                    </a>
+                </div>
+            {% endif %}
+
+            {% if user.is_authenticated and user.can_access_vendor_dashboard %}
+                <div class="cmdk-group">
+                    <div class="cmdk-group-label">{% trans "Vendor Workspace" %}</div>
+                    <a href="{% url 'vendors:dashboard' %}" class="cmdk-item" data-keywords="vendor dashboard home sales kpi inr">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="layout-dashboard" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Vendor Dashboard" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Store revenue, recent orders & performance" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Home</span>
+                    </a>
+                    <a href="{% url 'vendors:product_create' %}" class="cmdk-item" data-keywords="add new product create sku price">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="plus-circle" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Add New Product" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Publish a new item with INR pricing & stock" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Create</span>
+                    </a>
+                    <a href="{% url 'vendors:product_list' %}" class="cmdk-item" data-keywords="manage products catalog edit delete">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="package" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Manage Products" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Search, edit & update product statuses" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Catalog</span>
+                    </a>
+                    <a href="{% url 'vendors:inventory_list' %}" class="cmdk-item" data-keywords="inventory stock low out threshold">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="boxes" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Inventory & Stock" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Check available quantities & low-stock alerts" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Stock</span>
+                    </a>
+                    <a href="{% url 'vendors:order_list' %}" class="cmdk-item" data-keywords="vendor orders ship fulfill deliver">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="shopping-cart" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Store Orders" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Process & ship incoming customer orders" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Orders</span>
+                    </a>
+                    <a href="{% url 'vendors:analytics' %}" class="cmdk-item" data-keywords="sales analytics revenue charts trends">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="bar-chart-3" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Sales Analytics" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Revenue breakdown & top-performing SKUs" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Stats</span>
+                    </a>
+                    <a href="{% url 'vendors:profile' %}" class="cmdk-item" data-keywords="store profile settings gst logo banner">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="store" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Store Profile & Settings" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Update branding, contact & tax details" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Store</span>
+                    </a>
+                </div>
+            {% endif %}
+
+            <div class="cmdk-group">
+                <div class="cmdk-group-label">{% trans "Marketplace & Account" %}</div>
+                <a href="{% url 'store:home' %}" class="cmdk-item" data-keywords="storefront home marketplace shop">
+                    <span class="cmdk-item-left">
+                        <span class="cmdk-item-icon"><i data-lucide="shopping-bag" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                        <span>
+                            <div class="cmdk-item-title">{% trans "Storefront Home" %}</div>
+                            <div class="cmdk-item-desc">{% trans "Explore featured deals & curated categories" %}</div>
+                        </span>
+                    </span>
+                    <span class="cmdk-kbd">Shop</span>
+                </a>
+                <a href="{% url 'store:product_list' %}" class="cmdk-item" data-keywords="browse all products search filter">
+                    <span class="cmdk-item-left">
+                        <span class="cmdk-item-icon"><i data-lucide="grid" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                        <span>
+                            <div class="cmdk-item-title">{% trans "Browse All Products" %}</div>
+                            <div class="cmdk-item-desc">{% trans "Filter catalog by category, price & sort" %}</div>
+                        </span>
+                    </span>
+                    <span class="cmdk-kbd">Browse</span>
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'orders:cart' %}" class="cmdk-item" data-keywords="cart checkout bag">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="shopping-cart" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Shopping Cart" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Review items & proceed to checkout" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Cart</span>
+                    </a>
+                    <a href="{% url 'orders:order_list' %}" class="cmdk-item" data-keywords="my orders history tracking returns">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="package-check" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "My Orders" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Track shipments & view order receipts" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Orders</span>
+                    </a>
+                    <a href="{% url 'accounts:profile' %}" class="cmdk-item" data-keywords="account profile password settings">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="user" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "My Account" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Manage personal details & security" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Profile</span>
+                    </a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="cmdk-item" data-keywords="login sign in account">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="log-in" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Sign In" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Access your Customer, Vendor, or Admin account" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Auth</span>
+                    </a>
+                    <a href="{% url 'accounts:register' %}" class="cmdk-item" data-keywords="register sign up create account">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="user-plus" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Create Account" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Join ShopSense as a shopper" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Join</span>
+                    </a>
+                {% endif %}
+                {% if not user.is_authenticated or not user.can_access_vendor_dashboard %}
+                    <a href="{% url 'vendors:onboarding' %}" class="cmdk-item" data-keywords="sell on shopsense vendor onboarding apply">
+                        <span class="cmdk-item-left">
+                            <span class="cmdk-item-icon"><i data-lucide="store" style="width:16px;height:16px;" aria-hidden="true"></i></span>
+                            <span>
+                                <div class="cmdk-item-title">{% trans "Sell on ShopSense" %}</div>
+                                <div class="cmdk-item-desc">{% trans "Apply to become a verified marketplace vendor" %}</div>
+                            </span>
+                        </span>
+                        <span class="cmdk-kbd">Partner</span>
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="cmdk-empty" id="cmdk-empty" style="display: none;">
+                {% trans "No matching actions for your role." %}
+            </div>
+        </div>
+
+        <div class="cmdk-footer">
+            <div class="cmdk-footer-hints">
+                <span><span class="cmdk-kbd">&uarr;&darr;</span> {% trans "Navigate" %}</span>
+                <span><span class="cmdk-kbd">Enter</span> {% trans "Open" %}</span>
+                <span><span class="cmdk-kbd">Esc</span> {% trans "Close" %}</span>
+            </div>
+            <span>ShopSense 2027</span>
+        </div>
+    </div>
+</div>

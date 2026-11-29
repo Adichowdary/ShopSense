@@ -22,6 +22,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/command-palette.css' %}">
     {% block app_css %}
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
     {% endblock %}
@@ -35,8 +36,12 @@
     <!-- Toast Container -->
     <div id="toast-container" class="toast-container" aria-label="Notifications" aria-live="polite"></div>
 
+    <!-- Role-Aware Command Palette (Ctrl+K / Cmd+K) -->
+    {% include 'partials/command_palette.html' %}
+
     <!-- Custom JS -->
     <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/command-palette.js' %}"></script>
     {% block extra_js %}{% endblock %}
 
     <!-- Convert Django messages to toasts -->

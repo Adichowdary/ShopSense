@@ -221,3 +221,48 @@ class TestAnalyticsValidation:
         summary = run_all_validations()
         assert summary["checks_count"] == 6
         assert summary["overall_status"] in ("PASS", "WARNING")
+
+
+@pytest.mark.django_db
+class TestRoleAwareCommandPalette:
+    """Verify the 2027 role-aware Command Palette exposes only permitted actions per role."""
+
+    def test_guest_sees_only_public_actions(self, client: Client):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "cmdk-backdrop" in html
+        assert "Admin Command Center" not in html
+        assert "Vendor Workspace" not in html
+
+    def test_customer_does_not_see_admin_or_vendor_actions(self, customer_client: Client):
+        resp = customer_client.get("/")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "My Orders" in html
+        assert "Admin Command Center" not in html
+        assert "Vendor Workspace" not in html
+
+    def test_vendor_sees_vendor_workspace_not_admin(self, vendor_client: Client, vendor_user):
+        VendorProfile.objects.create(
+            user=vendor_user,
+            vendor_id="VND90000009",
+            business_name="Palette Vendor",
+            contact_email=vendor_user.email,
+            is_active=True,
+        )
+        resp = vendor_client.get("/vendors/dashboard/")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "Vendor Workspace" in html
+        assert "Add New Product" in html
+        assert "Admin Command Center" not in html
+
+    def test_admin_sees_admin_command_center(self, authenticated_client: Client):
+        resp = authenticated_client.get("/dashboard/")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "Admin Command Center" in html
+        assert "BI Executive Overview" in html
+        assert "System Health Status" in html
+
