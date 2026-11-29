@@ -226,6 +226,12 @@
                         type="button"
                         class="guest-autofill-btn"
                         id="guestAutofillBtn"
+                        data-admin-email="admin@shopsense.com"
+                        data-admin-pass="AdminPass123!"
+                        data-vendor-email="demo.vendor.spices@shopsense.demo"
+                        data-vendor-pass="VendorPass123!"
+                        data-customer-email="guest.demo@shopsense.demo"
+                        data-customer-pass="GuestPass123!"
                         data-guest-email="guest.demo@shopsense.demo"
                         data-guest-pass="GuestPass123!"
                     >
@@ -233,7 +239,7 @@
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg>
-                        <span>{% trans "Autofill Guest Login" %}</span>
+                        <span id="guestAutofillLabel">{% trans "Autofill Guest Login" %}</span>
                     </button>
                     <a href="{% url 'store:home' %}" class="guest-skip-inline" id="skipLoginInlineBtn">
                         {% trans "Skip as Guest" %} &rarr;
@@ -286,5 +292,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/login-premium.js' %}?v=20261129_v4"></script>
+<script src="{% static 'js/login-premium.js' %}?v=20261129_v5"></script>
 {% endblock %}

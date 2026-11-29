@@ -135,6 +135,17 @@
 
         els.loginPanel.hidden = false;
 
+        var autofillLabel = document.getElementById('guestAutofillLabel');
+        if (autofillLabel) {
+            if (role === 'admin') {
+                autofillLabel.textContent = 'Autofill Demo Admin';
+            } else if (role === 'vendor') {
+                autofillLabel.textContent = 'Autofill Demo Vendor';
+            } else {
+                autofillLabel.textContent = 'Autofill Guest Login';
+            }
+        }
+
         if (animate && !reduceMotion) {
             els.loginPanel.classList.remove('is-entering');
             void els.loginPanel.offsetWidth; /* restart animation */
@@ -224,14 +235,16 @@
         var btn = document.getElementById('guestAutofillBtn');
         if (!btn || !els.fields.username || !els.fields.password) return;
         btn.addEventListener('click', function () {
-            var email = btn.getAttribute('data-guest-email') || '';
-            var pass = btn.getAttribute('data-guest-pass') || '';
+            var role = currentRole || (els.loginCard && els.loginCard.getAttribute('data-role')) || 'customer';
+            var email = btn.getAttribute('data-' + role + '-email') || btn.getAttribute('data-guest-email') || '';
+            var pass = btn.getAttribute('data-' + role + '-pass') || btn.getAttribute('data-guest-pass') || '';
             els.fields.username.value = email;
             els.fields.password.value = pass;
             ['input', 'change'].forEach(function (evtName) {
                 els.fields.username.dispatchEvent(new Event(evtName, { bubbles: true }));
                 els.fields.password.dispatchEvent(new Event(evtName, { bubbles: true }));
             });
+            clearAllErrors();
             els.fields.username.focus({ preventScroll: true });
         });
     }

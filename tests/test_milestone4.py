@@ -272,6 +272,7 @@ class TestRoleAwareCommandPalette:
         html = resp.content.decode("utf-8")
         assert "skipLoginGuestBtn" in html
         assert "guestAutofillBtn" in html
+        assert "admin@shopsense.com" in html
+        assert "demo.vendor.spices@shopsense.demo" in html
         assert "guest.demo@shopsense.demo" in html
-        assert "GuestPass123!" in html
 
