@@ -236,12 +236,12 @@
     --color-primary-soft: #E0E7FF;
     --color-on-primary: #FFFFFF;
 
-    --color-accent: #06B6D4;
-    --color-accent-hover: #0891B2;
-    --color-on-accent: #111827;
+    --color-accent: #475569; /* Neutral slate for low-eye-strain Admin UI */
+    --color-accent-hover: #334155;
+    --color-on-accent: #FFFFFF;
 
-    --color-accent-2: #EC4899;
-    --color-accent-2-soft: #FCE7F3;
+    --color-accent-2: #64748B;
+    --color-accent-2-soft: #F1F5F9;
     --color-on-accent-2: #FFFFFF;
 
     /* Chart Palette in Exact Order */
@@ -294,13 +294,13 @@
     --color-primary-soft: #1E2448;
     --color-on-primary: #0B0F17;
 
-    --color-accent: #22D3EE;
-    --color-accent-hover: #67E8F9;
+    --color-accent: #94A3B8;
+    --color-accent-hover: #CBD5E1;
     --color-on-accent: #0B0F17;
 
-    --color-accent-2: #F472B6;
-    --color-accent-2-soft: #3B1B2E;
-    --color-on-accent-2: #0B0F17;
+    --color-accent-2: #64748B;
+    --color-accent-2-soft: #1E293B;
+    --color-on-accent-2: #F1F5F9;
 
     --color-chart-1: #818CF8;
     --color-chart-2: #22D3EE;
