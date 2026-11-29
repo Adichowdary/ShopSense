@@ -15,10 +15,16 @@
     line-height: 1;
     border-radius: var(--radius-lg);
     border: 1px solid transparent;
-    transition: all var(--transition-fast);
+    transition-property: transform, background-color, border-color, box-shadow, color;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .btn:focus-visible {

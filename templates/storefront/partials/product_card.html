@@ -31,6 +31,11 @@
             <span class="product-compare-price">₹{{ product.compare_at_price }}</span>
             {% endif %}
         </div>
+        {% if product.inventory and product.inventory.quantity > 0 and product.inventory.quantity <= product.inventory.low_stock_threshold %}
+        <div class="product-stock-hint product-stock-low">
+            {% blocktrans with qty=product.inventory.quantity %}Only {{ qty }} left in stock{% endblocktrans %}
+        </div>
+        {% endif %}
         {% if show_add_to_cart %}
             {% if product.inventory and product.inventory.quantity > 0 %}
             <form action="{% url 'orders:cart_add' %}" method="post" style="margin-top: 12px;">

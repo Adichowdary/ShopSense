@@ -28,13 +28,13 @@
                     <span><code>{{ product.sku }}</code></span>
 
                     <span class="text-muted">{% trans "Price:" %}</span>
-                    <span style="font-weight: var(--font-weight-medium);">₹{{ product.price }}</span>
+                    <span style="font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums;">₹{{ product.price }}</span>
 
                     <span class="text-muted">{% trans "Vendor:" %}</span>
                     <span>{{ product.vendor.business_name }}</span>
 
                     <span class="text-muted">{% trans "Current Stock:" %}</span>
-                    <span>{{ product.inventory.quantity|default:0 }} units</span>
+                    <span style="font-variant-numeric: tabular-nums;">{{ product.inventory.quantity|default:0 }} units</span>
                 </div>
             </div>
 
@@ -44,8 +44,8 @@
                     <a href="{% url 'dashboard:product_detail' product.pk %}" class="btn btn-outline">
                         {% trans "Cancel, Keep Product" %}
                     </a>
-                    <button type="submit" class="btn btn-danger" style="background-color: var(--color-error-600); color: white; border: none;" id="btn-confirm-delete">
-                        <i data-lucide="trash-2" class="btn-icon"></i>
+                    <button type="submit" class="btn btn-error" id="btn-confirm-delete">
+                        <i data-lucide="trash-2" class="btn-icon" aria-hidden="true"></i>
                         {% trans "Yes, Delete Product" %}
                     </button>
                 </div>

@@ -1,5 +1,5 @@
 {% load i18n %}
-{# Reusable pagination component #}
+{# Reusable pagination component with first/last ellipsis and accessible disabled states #}
 {# Usage: {% include 'partials/pagination.html' with page_obj=page_obj search_query=search_query active_category=active_category current_sort=current_sort %} #}
 {% if is_paginated %}
 <nav class="pagination" aria-label="{% trans "Pagination" %}">
@@ -7,6 +7,17 @@
     <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if active_category %}&category={{ active_category.slug }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link" aria-label="{% trans "Previous page" %}" rel="prev">
         <i data-lucide="chevron-left" style="width: 16px; height: 16px;" aria-hidden="true"></i>
     </a>
+    {% else %}
+    <span class="pagination-link is-disabled" aria-disabled="true" aria-label="{% trans "Previous page" %}">
+        <i data-lucide="chevron-left" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+    </span>
+    {% endif %}
+
+    {% if page_obj.number > 3 %}
+        <a href="?page=1{% if search_query %}&q={{ search_query }}{% endif %}{% if active_category %}&category={{ active_category.slug }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link">1</a>
+        {% if page_obj.number > 4 %}
+            <span class="pagination-ellipsis" aria-hidden="true">&hellip;</span>
+        {% endif %}
     {% endif %}
 
     {% for num in paginator.page_range %}
@@ -17,10 +28,21 @@
         {% endif %}
     {% endfor %}
 
+    {% if page_obj.number < paginator.num_pages|add:'-2' %}
+        {% if page_obj.number < paginator.num_pages|add:'-3' %}
+            <span class="pagination-ellipsis" aria-hidden="true">&hellip;</span>
+        {% endif %}
+        <a href="?page={{ paginator.num_pages }}{% if search_query %}&q={{ search_query }}{% endif %}{% if active_category %}&category={{ active_category.slug }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link">{{ paginator.num_pages }}</a>
+    {% endif %}
+
     {% if page_obj.has_next %}
     <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if active_category %}&category={{ active_category.slug }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}" class="pagination-link" aria-label="{% trans "Next page" %}" rel="next">
         <i data-lucide="chevron-right" style="width: 16px; height: 16px;" aria-hidden="true"></i>
     </a>
+    {% else %}
+    <span class="pagination-link is-disabled" aria-disabled="true" aria-label="{% trans "Next page" %}">
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+    </span>
     {% endif %}
 </nav>
 {% endif %}
