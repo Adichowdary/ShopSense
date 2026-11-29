@@ -265,7 +265,12 @@
 }
 
 [data-theme="dark"] body.vendor-portal-page .vp-header-title,
-[data-theme="dark"] body.vendor-portal-page .vp-header-title span,
+[data-theme="dark"] body.vendor-portal-page .vp-header-title > span,
+[data-theme="dark"] body.vendor-portal-page .vp-kpi-card div,
+[data-theme="dark"] body.vendor-portal-page .vp-kpi-card span,
+[data-theme="dark"] body.vendor-portal-page .vp-card-header span,
+[data-theme="dark"] body.vendor-portal-page .vp-card-body div,
+[data-theme="dark"] body.vendor-portal-page .vp-card-footer span,
 [data-theme="dark"] body.vendor-portal-page .vp-kpi-value,
 [data-theme="dark"] body.vendor-portal-page .vp-card-title,
 [data-theme="dark"] body.vendor-portal-page .vp-section-title,
