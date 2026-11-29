@@ -1168,3 +1168,81 @@ body:has(#loginPanel:not([hidden]) .login-card-x[data-role="vendor"]) .gradient-
     color: #16A34A !important;
 }
 
+/* Guest Skip & Autofill Controls */
+.guest-skip-wrap {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.guest-skip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px dashed #94A3B8;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.guest-skip-btn:hover {
+    background-color: #EFF6FF;
+    border-color: #2563EB;
+    color: #1D4ED8;
+}
+
+.guest-skip-btn:active {
+    transform: scale(0.98);
+}
+
+.guest-autofill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.guest-autofill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.guest-autofill-btn:hover {
+    background-color: #EFF6FF;
+    border-color: #2563EB;
+    color: #1D4ED8;
+}
+
+.guest-autofill-btn:active {
+    transform: scale(0.97);
+}
+
+.guest-skip-inline {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563EB;
+    text-decoration: none;
+}
+
+.guest-skip-inline:hover {
+    text-decoration: underline;
+}
+

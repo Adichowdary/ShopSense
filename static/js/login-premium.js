@@ -38,6 +38,7 @@
         initParticles();
         initFloatingLabels();
         initPasswordToggle();
+        initGuestAutofill();
         initRoleSelector();
         initFormSubmit();
         restoreState();
@@ -214,6 +215,24 @@
             input.addEventListener('change', sync);
             input.addEventListener('blur', sync);
             sync();
+        });
+    }
+
+    /* --------------------------- Guest Autofill ---------------------------- */
+
+    function initGuestAutofill() {
+        var btn = document.getElementById('guestAutofillBtn');
+        if (!btn || !els.fields.username || !els.fields.password) return;
+        btn.addEventListener('click', function () {
+            var email = btn.getAttribute('data-guest-email') || '';
+            var pass = btn.getAttribute('data-guest-pass') || '';
+            els.fields.username.value = email;
+            els.fields.password.value = pass;
+            ['input', 'change'].forEach(function (evtName) {
+                els.fields.username.dispatchEvent(new Event(evtName, { bubbles: true }));
+                els.fields.password.dispatchEvent(new Event(evtName, { bubbles: true }));
+            });
+            els.fields.username.focus({ preventScroll: true });
         });
     }
 

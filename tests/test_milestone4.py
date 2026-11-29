@@ -266,3 +266,12 @@ class TestRoleAwareCommandPalette:
         assert "BI Executive Overview" in html
         assert "System Health Status" in html
 
+    def test_login_page_has_guest_skip_and_autofill_button(self, client: Client):
+        resp = client.get("/accounts/login/")
+        assert resp.status_code == 200
+        html = resp.content.decode("utf-8")
+        assert "skipLoginGuestBtn" in html
+        assert "guestAutofillBtn" in html
+        assert "guest.demo@shopsense.demo" in html
+        assert "GuestPass123!" in html
+
