@@ -1,0 +1,391 @@
+/* ==========================================================================
+   ShopSense "Lilac Luxe" Design Token System — Single Source of Truth
+   Scopes: [data-theme="customer"], [data-theme="vendor"], [data-theme="admin"]
+   Modes:  [data-mode="light"] (default), [data-mode="dark"]
+   ========================================================================== */
+
+:root,
+[data-theme="customer"] {
+    /* Customer Light (Expressive, Shopping-Focused) */
+    --color-bg: #FAF8F5;
+    --color-bg-subtle: #F3EFEA;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #FFFFFF;
+    --color-sidebar: #1B1B1F;
+    --color-sidebar-text: #FAF8F5;
+    --color-sidebar-muted: #C4BFE0;
+
+    --color-text: #1B1B1F;
+    --color-text-secondary: #52505E;
+    --color-text-muted: #6E6B7B;
+
+    --color-primary: #6C4DF6;
+    --color-primary-hover: #5A3BE0;
+    --color-primary-active: #4B2EC9;
+    --color-primary-soft: #E9E3FF;
+    --color-on-primary: #FFFFFF;
+
+    --color-accent: #FFD84D;
+    --color-accent-hover: #F5C829;
+    --color-on-accent: #1B1B1F; /* Never white text on yellow accent */
+
+    --color-accent-2: #FF5C8A;
+    --color-accent-2-soft: #FFE4EC;
+    --color-on-accent-2: #1B1B1F; /* 5.85:1 contrast on #FF5C8A */
+
+    --color-hero-gradient: linear-gradient(135deg, #6C4DF6 0%, #FF5C8A 100%);
+    --color-border: #E5E1EC;
+    --color-border-strong: #CFC9DC;
+    --color-focus-ring: #6C4DF6;
+
+    /* Shared Status Colors (Light) */
+    --color-success: #1FA971;
+    --color-success-soft: #E6F8F0;
+    --color-success-text: #0F6A45;
+    --color-warning: #F59E0B;
+    --color-warning-soft: #FEF3C7;
+    --color-warning-text: #78350F;
+    --color-error: #E5484D;
+    --color-error-soft: #FEE2E2;
+    --color-error-text: #991B1B;
+    --color-info: #3B82F6;
+    --color-info-soft: #EFF6FF;
+    --color-info-text: #1E40AF;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(27, 27, 31, 0.06);
+    --shadow-md: 0 4px 12px rgba(27, 27, 31, 0.08);
+    --shadow-lg: 0 12px 28px rgba(27, 27, 31, 0.12);
+}
+
+[data-theme="customer"][data-mode="dark"] {
+    --color-bg: #0F0E14;
+    --color-bg-subtle: #15131C;
+    --color-surface: #1A1822;
+    --color-surface-elevated: #23202E;
+    --color-sidebar: #0B0A10;
+    --color-sidebar-text: #F4F2FA;
+    --color-sidebar-muted: #A9A3BE;
+
+    --color-text: #F4F2FA;
+    --color-text-secondary: #C5C0D6;
+    --color-text-muted: #9E98B3;
+
+    --color-primary: #8F78FF;
+    --color-primary-hover: #A28FFF;
+    --color-primary-active: #7A60F5;
+    --color-primary-soft: #2A2347;
+    --color-on-primary: #0F0E14; /* 5.6:1 contrast on #8F78FF */
+
+    --color-accent: #FFD84D;
+    --color-accent-hover: #FFE175;
+    --color-on-accent: #1B1B1F;
+
+    --color-accent-2: #FF5C8A;
+    --color-accent-2-soft: #3B1826;
+    --color-on-accent-2: #1B1B1F;
+
+    --color-hero-gradient: linear-gradient(135deg, #6C4DF6 0%, #FF5C8A 100%);
+    --color-border: #2D293B;
+    --color-border-strong: #413C54;
+    --color-focus-ring: #A28FFF;
+
+    /* Shared Status Colors (Dark) */
+    --color-success: #34D399;
+    --color-success-soft: #0F2E24;
+    --color-success-text: #6EE7B7;
+    --color-warning: #FBBF24;
+    --color-warning-soft: #33250B;
+    --color-warning-text: #FDE68A;
+    --color-error: #F87171;
+    --color-error-soft: #381518;
+    --color-error-text: #FCA5A5;
+    --color-info: #60A5FA;
+    --color-info-soft: #13253E;
+    --color-info-text: #93C5FD;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   VENDOR THEME (Calm, Productive)
+   ========================================================================== */
+[data-theme="vendor"] {
+    --color-bg: #F6F8F8;
+    --color-bg-subtle: #ECF1F1;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #FFFFFF;
+    --color-sidebar: #10242B;
+    --color-sidebar-text: #F4F8F9;
+    --color-sidebar-muted: #B6CBD1;
+
+    --color-text: #1F2A30;
+    --color-text-secondary: #415159;
+    --color-text-muted: #5A6B73;
+
+    --color-primary: #0E7C86;
+    --color-primary-hover: #0B656E;
+    --color-primary-active: #085057;
+    --color-primary-soft: #E0F2F4;
+    --color-on-primary: #FFFFFF;
+
+    --color-accent: #FF7A59;
+    --color-accent-hover: #F26542;
+    --color-on-accent: #10242B; /* High contrast dark text on #FF7A59 */
+
+    --color-accent-2: #0E7C86;
+    --color-accent-2-soft: #E0F2F4;
+    --color-on-accent-2: #FFFFFF;
+
+    --color-hero-gradient: none;
+    --color-border: #DCE4E6;
+    --color-border-strong: #C2CFD3;
+    --color-focus-ring: #0E7C86;
+
+    /* Shared Status Colors (Light) */
+    --color-success: #1FA971;
+    --color-success-soft: #E6F8F0;
+    --color-success-text: #0F6A45;
+    --color-warning: #F59E0B;
+    --color-warning-soft: #FEF3C7;
+    --color-warning-text: #78350F;
+    --color-error: #E5484D;
+    --color-error-soft: #FEE2E2;
+    --color-error-text: #991B1B;
+    --color-info: #3B82F6;
+    --color-info-soft: #EFF6FF;
+    --color-info-text: #1E40AF;
+
+    --shadow-sm: 0 1px 2px rgba(16, 36, 43, 0.05);
+    --shadow-md: 0 4px 12px rgba(16, 36, 43, 0.08);
+    --shadow-lg: 0 12px 24px rgba(16, 36, 43, 0.12);
+}
+
+[data-theme="vendor"][data-mode="dark"] {
+    --color-bg: #0B1417;
+    --color-bg-subtle: #101D22;
+    --color-surface: #142329;
+    --color-surface-elevated: #1A2D34;
+    --color-sidebar: #070E11;
+    --color-sidebar-text: #EDF4F5;
+    --color-sidebar-muted: #9CB6BE;
+
+    --color-text: #ECF3F4;
+    --color-text-secondary: #B9CBD0;
+    --color-text-muted: #8FA7AE;
+
+    --color-primary: #22B8C5;
+    --color-primary-hover: #3AC9D6;
+    --color-primary-active: #1AA1AD;
+    --color-primary-soft: #14353A;
+    --color-on-primary: #070E11;
+
+    --color-accent: #FF8E72;
+    --color-accent-hover: #FFA48D;
+    --color-on-accent: #070E11;
+
+    --color-accent-2: #22B8C5;
+    --color-accent-2-soft: #14353A;
+    --color-on-accent-2: #070E11;
+
+    --color-hero-gradient: none;
+    --color-border: #233840;
+    --color-border-strong: #344F59;
+    --color-focus-ring: #22B8C5;
+
+    /* Shared Status Colors (Dark) */
+    --color-success: #34D399;
+    --color-success-soft: #0F2E24;
+    --color-success-text: #6EE7B7;
+    --color-warning: #FBBF24;
+    --color-warning-soft: #33250B;
+    --color-warning-text: #FDE68A;
+    --color-error: #F87171;
+    --color-error-soft: #381518;
+    --color-error-text: #FCA5A5;
+    --color-info: #60A5FA;
+    --color-info-soft: #13253E;
+    --color-info-text: #93C5FD;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   ADMIN THEME (Data-Heavy, Low Eye Strain, No Neon)
+   ========================================================================== */
+[data-theme="admin"] {
+    --color-bg: #F4F5F7;
+    --color-bg-subtle: #EAECEF;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #FFFFFF;
+    --color-sidebar: #111827;
+    --color-sidebar-text: #F9FAFB;
+    --color-sidebar-muted: #9CA3AF;
+
+    --color-text: #111827;
+    --color-text-secondary: #374151;
+    --color-text-muted: #555E6B;
+
+    --color-primary: #4F46E5;
+    --color-primary-hover: #4338CA;
+    --color-primary-active: #3730A3;
+    --color-primary-soft: #E0E7FF;
+    --color-on-primary: #FFFFFF;
+
+    --color-accent: #06B6D4;
+    --color-accent-hover: #0891B2;
+    --color-on-accent: #111827;
+
+    --color-accent-2: #EC4899;
+    --color-accent-2-soft: #FCE7F3;
+    --color-on-accent-2: #FFFFFF;
+
+    /* Chart Palette in Exact Order */
+    --color-chart-1: #4F46E5;
+    --color-chart-2: #06B6D4;
+    --color-chart-3: #F59E0B;
+    --color-chart-4: #EC4899;
+    --color-chart-5: #10B981;
+
+    --color-hero-gradient: none;
+    --color-border: #E2E5EA;
+    --color-border-strong: #CBD0D8;
+    --color-focus-ring: #4F46E5;
+
+    /* Shared Status Colors (Light) */
+    --color-success: #1FA971;
+    --color-success-soft: #E6F8F0;
+    --color-success-text: #0F6A45;
+    --color-warning: #F59E0B;
+    --color-warning-soft: #FEF3C7;
+    --color-warning-text: #78350F;
+    --color-error: #E5484D;
+    --color-error-soft: #FEE2E2;
+    --color-error-text: #991B1B;
+    --color-info: #3B82F6;
+    --color-info-soft: #EFF6FF;
+    --color-info-text: #1E40AF;
+
+    --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+    --shadow-md: 0 4px 10px rgba(17, 24, 39, 0.08);
+    --shadow-lg: 0 10px 24px rgba(17, 24, 39, 0.12);
+}
+
+[data-theme="admin"][data-mode="dark"] {
+    --color-bg: #0B0F17;
+    --color-bg-subtle: #111824;
+    --color-surface: #141B29;
+    --color-surface-elevated: #1B2436;
+    --color-sidebar: #070A10;
+    --color-sidebar-text: #F1F5F9;
+    --color-sidebar-muted: #94A3B8;
+
+    --color-text: #F1F5F9;
+    --color-text-secondary: #CBD5E1;
+    --color-text-muted: #94A3B8;
+
+    --color-primary: #818CF8;
+    --color-primary-hover: #A5B4FC;
+    --color-primary-active: #6366F1;
+    --color-primary-soft: #1E2448;
+    --color-on-primary: #0B0F17;
+
+    --color-accent: #22D3EE;
+    --color-accent-hover: #67E8F9;
+    --color-on-accent: #0B0F17;
+
+    --color-accent-2: #F472B6;
+    --color-accent-2-soft: #3B1B2E;
+    --color-on-accent-2: #0B0F17;
+
+    --color-chart-1: #818CF8;
+    --color-chart-2: #22D3EE;
+    --color-chart-3: #FBBF24;
+    --color-chart-4: #F472B6;
+    --color-chart-5: #34D399;
+
+    --color-hero-gradient: none;
+    --color-border: #253045;
+    --color-border-strong: #374663;
+    --color-focus-ring: #818CF8;
+
+    /* Shared Status Colors (Dark) */
+    --color-success: #34D399;
+    --color-success-soft: #0F2E24;
+    --color-success-text: #6EE7B7;
+    --color-warning: #FBBF24;
+    --color-warning-soft: #33250B;
+    --color-warning-text: #FDE68A;
+    --color-error: #F87171;
+    --color-error-soft: #381518;
+    --color-error-text: #FCA5A5;
+    --color-info: #60A5FA;
+    --color-info-soft: #13253E;
+    --color-info-text: #93C5FD;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Compatibility Aliases (Maps legacy ShopSense CSS vars to Lilac Luxe)
+   ========================================================================== */
+:root,
+[data-theme] {
+    --color-bg-primary: var(--color-surface);
+    --color-bg-secondary: var(--color-bg);
+    --color-bg-tertiary: var(--color-bg-subtle);
+    --color-bg-hover: var(--color-bg-subtle);
+    --color-bg-active: var(--color-primary-soft);
+    --color-text-primary: var(--color-text);
+    --color-text-inverse: var(--color-on-primary);
+    --color-text-link: var(--color-primary);
+    --color-text-link-hover: var(--color-primary-hover);
+    --color-border-primary: var(--color-border);
+    --color-border-secondary: var(--color-border-strong);
+    --color-border-focus: var(--color-focus-ring);
+
+    --color-brand-navy: var(--color-sidebar);
+    --color-brand-navy-dark: var(--color-sidebar);
+    --color-primary-50: var(--color-primary-soft);
+    --color-primary-100: var(--color-primary-soft);
+    --color-primary-600: var(--color-primary);
+    --color-primary-700: var(--color-primary-hover);
+    --color-primary-800: var(--color-primary-active);
+    --color-neutral-0: var(--color-surface);
+    --color-neutral-50: var(--color-bg);
+    --color-neutral-100: var(--color-bg-subtle);
+    --color-neutral-200: var(--color-border);
+    --color-neutral-500: var(--color-text-muted);
+    --color-neutral-600: var(--color-text-secondary);
+    --color-neutral-900: var(--color-text);
+
+    --color-success-50: var(--color-success-soft);
+    --color-success-100: var(--color-success-soft);
+    --color-success-600: var(--color-success);
+    --color-success-800: var(--color-success-text);
+    --color-warning-50: var(--color-warning-soft);
+    --color-warning-100: var(--color-warning-soft);
+    --color-warning-600: var(--color-warning);
+    --color-warning-800: var(--color-warning-text);
+    --color-error-50: var(--color-error-soft);
+    --color-error-100: var(--color-error-soft);
+    --color-error-600: var(--color-error);
+    --color-error-700: var(--color-error);
+    --color-error-800: var(--color-error-text);
+    --color-info-50: var(--color-info-soft);
+    --color-info-100: var(--color-info-soft);
+    --color-info-600: var(--color-info);
+    --color-info-800: var(--color-info-text);
+}
+
+/* Global Focus Ring Accessibility */
+:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}

@@ -410,39 +410,46 @@
         });
     }
 
-    // ===== Theme Toggle =====
+    // ===== Light / Dark Mode Toggle (Lilac Luxe) =====
     function initThemeToggle() {
-        const isVendorPage = document.body.classList.contains('vendor-portal-page') ||
-                             document.body.classList.contains('vendor-mode') ||
-                             !!document.querySelector('.vp-shell') ||
-                             window.location.pathname.startsWith('/vendors/');
-        if (isVendorPage) {
-            document.documentElement.setAttribute('data-theme', 'light');
-            return;
-        }
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const savedMode = localStorage.getItem('shopsense-mode');
+        const initialMode = savedMode || (mediaQuery.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-mode', initialMode);
 
         const toggle = document.getElementById('theme-toggle');
-        if (!toggle) return;
+        if (toggle) {
+            updateThemeIcon(initialMode);
+            toggle.setAttribute('aria-pressed', initialMode === 'dark' ? 'true' : 'false');
 
-        // Check saved theme
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', initialTheme);
-        updateThemeIcon(initialTheme);
+            toggle.addEventListener('click', function() {
+                const currentMode = document.documentElement.getAttribute('data-mode') || 'light';
+                const newMode = currentMode === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-mode', newMode);
+                localStorage.setItem('shopsense-mode', newMode);
+                toggle.setAttribute('aria-pressed', newMode === 'dark' ? 'true' : 'false');
+                updateThemeIcon(newMode);
+            });
+        }
 
-        toggle.addEventListener('click', function() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        });
+        if (!savedMode && mediaQuery.addEventListener) {
+            mediaQuery.addEventListener('change', function(e) {
+                if (!localStorage.getItem('shopsense-mode')) {
+                    const nextMode = e.matches ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-mode', nextMode);
+                    if (toggle) {
+                        toggle.setAttribute('aria-pressed', nextMode === 'dark' ? 'true' : 'false');
+                        updateThemeIcon(nextMode);
+                    }
+                }
+            });
+        }
 
-        function updateThemeIcon(theme) {
+        function updateThemeIcon(mode) {
+            if (!toggle) return;
             const icon = toggle.querySelector('i');
             if (icon) {
-                icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+                icon.setAttribute('data-lucide', mode === 'dark' ? 'sun' : 'moon');
             }
             initLucide();
         }

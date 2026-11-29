@@ -51,7 +51,7 @@
             <!-- Search -->
             <div style="position: relative; min-width: 240px; flex: 1;">
                 <input type="text" name="search" value="{{ current_search }}" placeholder="{% trans 'Search by product name, SKU...' %}" class="form-input" style="padding-left: 36px;">
-                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #000000;"></i>
+                <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--color-text);"></i>
             </div>
 
             <!-- Category Filter -->
@@ -128,18 +128,18 @@
                                 {% if primary_img and primary_img.image %}
                                 <img src="{{ primary_img.image.url }}" alt="{{ product.name }}" class="vp-thumb-img">
                                 {% else %}
-                                <i data-lucide="package" style="width: 22px; height: 22px; color: #000000;"></i>
+                                <i data-lucide="package" style="width: 22px; height: 22px; color: var(--color-text);"></i>
                                 {% endif %}
                                 {% endwith %}
                             </div>
                             <div style="min-width: 0;">
-                                <a href="{% url 'vendors:product_edit' pk=product.pk %}" style="font-weight: 700; color: #000000; text-decoration: none; font-size: 0.9375rem; display: block;" class="hover-underline">
+                                <a href="{% url 'vendors:product_edit' pk=product.pk %}" style="font-weight: 700; color: var(--color-text); text-decoration: none; font-size: 0.9375rem; display: block;" class="hover-underline">
                                     {{ product.name }}
                                 </a>
-                                <div style="font-size: 0.75rem; color: #000000; margin-top: 2px;">
+                                <div style="font-size: 0.75rem; color: var(--color-text); margin-top: 2px;">
                                     SKU: <code>{{ product.sku }}</code>
                                     {% if product.is_featured %}
-                                    <span style="color: #16A34A; font-weight: 600; margin-left: 4px;">&bull; {% trans "Featured" %}</span>
+                                    <span style="color: var(--color-success); font-weight: 600; margin-left: 4px;">&bull; {% trans "Featured" %}</span>
                                     {% endif %}
                                 </div>
                             </div>
@@ -148,18 +148,18 @@
 
                     <!-- Category -->
                     <td>
-                        <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; background: #F1F5F9; color: #000000; font-size: 0.8125rem; font-weight: 500;">
+                        <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--color-bg-subtle); color: var(--color-text); font-size: 0.8125rem; font-weight: 500;">
                             {{ product.category.name|default:"Uncategorized" }}
                         </span>
                     </td>
 
                     <!-- Pricing & Discount -->
                     <td>
-                        <div class="vp-price" style="font-weight: 700; font-size: 0.9375rem; color: #000000;">
+                        <div class="vp-price" style="font-weight: 700; font-size: 0.9375rem; color: var(--color-text);">
                             ₹{{ product.price|floatformat:2 }}
                         </div>
                         {% if product.compare_at_price and product.compare_at_price > product.price %}
-                        <div style="font-size: 0.75rem; color: #000000; text-decoration: line-through;">
+                        <div style="font-size: 0.75rem; color: var(--color-text); text-decoration: line-through;">
                             ₹{{ product.compare_at_price|floatformat:2 }}
                         </div>
                         {% endif %}
@@ -168,7 +168,7 @@
                     <!-- Stock Level -->
                     <td>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-weight: 700; font-size: 0.9375rem; color: #000000;">
+                            <span style="font-weight: 700; font-size: 0.9375rem; color: var(--color-text);">
                                 {{ product.inventory.quantity|default:"0" }}
                             </span>
                             {% if product.inventory.is_out_of_stock or product.status == 'OUT_OF_STOCK' %}
@@ -214,12 +214,12 @@
                             <form method="post" action="{% url 'vendors:product_toggle_status' pk=product.pk %}" style="display: inline;">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-ghost btn-sm" title="{% if product.status == 'ACTIVE' %}{% trans 'Deactivate' %}{% else %}{% trans 'Activate' %}{% endif %}" style="padding: 4px 8px;">
-                                    <i data-lucide="{% if product.status == 'ACTIVE' %}power{% else %}check-circle-2{% endif %}" style="width: 14px; height: 14px; color: {% if product.status == 'ACTIVE' %}#64748B{% else %}#16A34A{% endif %};"></i>
+                                    <i data-lucide="{% if product.status == 'ACTIVE' %}power{% else %}check-circle-2{% endif %}" style="width: 14px; height: 14px; color: {% if product.status == 'ACTIVE' %}var(--color-text-secondary){% else %}var(--color-success){% endif %};"></i>
                                 </button>
                             </form>
 
                             <!-- Delete Trigger -->
-                            <button type="button" class="btn btn-ghost btn-sm text-danger" title="{% trans 'Delete Product' %}" style="padding: 4px 8px; color: #DC2626;" onclick="openDeleteModal('{{ product.pk }}', '{{ product.name|escapejs }}', '{{ product.sku|escapejs }}')">
+                            <button type="button" class="btn btn-ghost btn-sm text-danger" title="{% trans 'Delete Product' %}" style="padding: 4px 8px; color: var(--color-error);" onclick="openDeleteModal('{{ product.pk }}', '{{ product.name|escapejs }}', '{{ product.sku|escapejs }}')">
                                 <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
                             </button>
                         </div>
@@ -232,10 +232,10 @@
                             <div class="vp-empty-icon">
                                 <i data-lucide="package-x" style="width: 32px; height: 32px;"></i>
                             </div>
-                            <h3 style="font-size: 1.15rem; font-weight: 700; color: #000000; margin: 0 0 4px;">
+                            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--color-text); margin: 0 0 4px;">
                                 {% trans "No products found" %}
                             </h3>
-                            <p style="color: #000000; font-size: 0.875rem; max-width: 400px; margin: 0 auto 16px;">
+                            <p style="color: var(--color-text); font-size: 0.875rem; max-width: 400px; margin: 0 auto 16px;">
                                 {% if current_search or current_category or current_status %}
                                 {% trans "Try adjusting your search criteria or clear the filters to see all products." %}
                                 {% else %}
@@ -262,8 +262,8 @@
 
     <!-- Pagination -->
     {% if is_paginated %}
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid #E5E7EB; flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 0.8125rem; color: #000000;">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-4, 1rem) var(--space-5, 1.25rem); border-top: 1px solid var(--color-border); flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.8125rem; color: var(--color-text);">
             {% trans "Showing" %} {{ page_obj.start_index }} - {{ page_obj.end_index }} {% trans "of" %} {{ paginator.count }} {% trans "products" %}
         </span>
         <div style="display: flex; gap: 4px;">
@@ -273,7 +273,7 @@
             </a>
             {% endif %}
 
-            <span class="btn btn-outline btn-sm active" style="background: #2563EB; color: #fff; border-color: #2563EB;">
+            <span class="btn btn-outline btn-sm active" style="background: var(--color-primary); color: var(--color-surface); border-color: var(--color-primary);">
                 {{ page_obj.number }}
             </span>
 
@@ -288,16 +288,16 @@
 </div>
 
 <!-- Delete Confirmation Modal -->
-<div id="deleteModal" class="modal-overlay" hidden style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 1rem;">
-    <div style="background: #FFFFFF; border-radius: 12px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
-        <div style="width: 44px; height: 44px; border-radius: 50%; background: #FEE2E2; color: #DC2626; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+<div id="deleteModal" class="modal-overlay" hidden style="position: fixed; inset: 0; background: var(--shadow-sm); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 1rem;">
+    <div style="background: var(--color-surface); border-radius: 12px; max-width: 440px; width: 100%; padding: 24px; box-shadow: 0 20px 25px -5px var(--shadow-sm);">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-error-soft); color: var(--color-error); display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
             <i data-lucide="alert-octagon" style="width: 24px; height: 24px;"></i>
         </div>
-        <h3 style="font-size: 1.25rem; font-weight: 700; color: #000000; margin: 0 0 8px;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--color-text); margin: 0 0 8px;">
             {% trans "Delete Product?" %}
         </h3>
-        <p style="color: #000000; font-size: 0.875rem; margin: 0 0 20px; line-height: 1.5;">
-            {% trans "Are you sure you want to permanently delete" %} <strong id="deleteProductName" style="color: #000000;"></strong> (<span id="deleteProductSku"></span>)? {% trans "This action cannot be undone." %}
+        <p style="color: var(--color-text); font-size: 0.875rem; margin: 0 0 20px; line-height: 1.5;">
+            {% trans "Are you sure you want to permanently delete" %} <strong id="deleteProductName" style="color: var(--color-text);"></strong> (<span id="deleteProductSku"></span>)? {% trans "This action cannot be undone." %}
         </p>
         <form method="post" id="deleteProductForm" action="">
             {% csrf_token %}
@@ -305,7 +305,7 @@
                 <button type="button" class="btn btn-outline" onclick="closeDeleteModal()">
                     {% trans "Cancel" %}
                 </button>
-                <button type="submit" class="btn" style="background: #DC2626; color: #FFFFFF; border: 1px solid #DC2626;">
+                <button type="submit" class="btn" style="background: var(--color-error); color: var(--color-surface); border: 1px solid var(--color-error);">
                     {% trans "Yes, Delete Product" %}
                 </button>
             </div>

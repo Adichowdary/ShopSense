@@ -53,20 +53,20 @@
 .sidebar-logo-icon {
     width: 36px;
     height: 36px;
-    background: var(--color-brand-navy, #172554);
+    background: var(--color-brand-navy, var(--color-sidebar));
     border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--color-border-primary, #E5E7EB);
+    border: 1px solid var(--color-border-primary, var(--color-border));
 }
 
 .sidebar-logo-icon svg {
     width: 20px;
     height: 20px;
-    color: var(--color-primary-500, #3B82F6);
+    color: var(--color-primary-500, var(--color-info));
 }
 
 .sidebar-logo-text {
@@ -322,7 +322,7 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     color: var(--color-neutral-0);
-    background: var(--color-brand-navy, #172554);
+    background: var(--color-brand-navy, var(--color-sidebar));
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-sm);
 }
@@ -387,7 +387,7 @@
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-fixed) - 1);
-    background-color: rgb(15 23 42 / 0.5);
+    background-color: var(--color-bg-subtle);
     opacity: 0;
     transition: opacity var(--transition-normal);
     backdrop-filter: blur(2px);
@@ -744,7 +744,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: var(--color-primary-600, #2563EB);
+    background: var(--color-primary-600, var(--color-primary));
     opacity: 0;
     transition: opacity var(--transition-normal);
 }
@@ -759,11 +759,11 @@
     opacity: 1;
 }
 
-.stat-card.primary::before { background: var(--color-primary-600, #2563EB); }
-.stat-card.success::before { background: var(--color-success-600, #16A34A); }
-.stat-card.warning::before { background: var(--color-sale, #EA580C); }
-.stat-card.error::before { background: var(--color-error-600, #DC2626); }
-.stat-card.info::before { background: var(--color-info-600, #0284C7); }
+.stat-card.primary::before { background: var(--color-primary-600, var(--color-primary)); }
+.stat-card.success::before { background: var(--color-success-600, var(--color-success)); }
+.stat-card.warning::before { background: var(--color-sale, var(--color-accent)); }
+.stat-card.error::before { background: var(--color-error-600, var(--color-error)); }
+.stat-card.info::before { background: var(--color-info-600, var(--color-info)); }
 
 .stat-icon {
     display: flex;
@@ -779,24 +779,24 @@
 .stat-icon svg { width: 28px; height: 28px; }
 
 .stat-icon.primary {
-    background: var(--color-primary-50, #EFF6FF);
-    color: var(--color-primary-600, #2563EB);
+    background: var(--color-primary-50, var(--color-primary-soft));
+    color: var(--color-primary-600, var(--color-primary));
 }
 .stat-icon.success {
-    background: var(--color-success-50, #F0FDF4);
-    color: var(--color-success-600, #16A34A);
+    background: var(--color-success-50, var(--color-success-soft));
+    color: var(--color-success-600, var(--color-success));
 }
 .stat-icon.warning {
-    background: var(--color-warning-50, #FFFBEB);
-    color: var(--color-sale, #EA580C);
+    background: var(--color-warning-50, var(--color-warning-soft));
+    color: var(--color-sale, var(--color-accent));
 }
 .stat-icon.error {
-    background: var(--color-error-50, #FEF2F2);
-    color: var(--color-error-600, #DC2626);
+    background: var(--color-error-50, var(--color-error-soft));
+    color: var(--color-error-600, var(--color-error));
 }
 .stat-icon.info {
-    background: var(--color-info-50, #F0F9FF);
-    color: var(--color-info-600, #0284C7);
+    background: var(--color-info-50, var(--color-info-soft));
+    color: var(--color-info-600, var(--color-info));
 }
 
 .stat-content { flex: 1; min-width: 0; }
@@ -1336,6 +1336,6 @@
     .pagination, .user-menu-panel { display: none !important; }
     .main-content { margin-left: 0; }
     .page-content { padding: 0; }
-    .data-table-card { border: 1px solid #000; box-shadow: none; }
-    .stat-card { border: 1px solid #000; box-shadow: none; }
+    .data-table-card { border: 1px solid var(--color-text); box-shadow: none; }
+    .stat-card { border: 1px solid var(--color-text); box-shadow: none; }
 }

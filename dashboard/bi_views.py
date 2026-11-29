@@ -112,7 +112,7 @@ class AdminBusinessIntelligenceView(LoginRequiredMixin, AdminRequiredMixin, Temp
                 'values': cat_values or [1],
                 'type': 'pie',
                 'hole': 0.5,
-                'marker': {'colors': ['#4f46e5', '#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6']},
+                'marker': {'colors': ['#4F46E5', '#06B6D4', '#F59E0B', '#EC4899', '#10B981']},
                 'textinfo': 'label+percent',
             }],
             'layout': {
@@ -270,7 +270,7 @@ class RecommendationIntelligenceDashboardView(LoginRequiredMixin, AdminRequiredM
                 'values': strat_values or [1],
                 'type': 'pie',
                 'hole': 0.45,
-                'marker': {'colors': ['#4f46e5', '#10b981', '#f59e0b', '#ec4899']},
+                'marker': {'colors': ['#4F46E5', '#06B6D4', '#F59E0B', '#EC4899', '#10B981']},
                 'textinfo': 'label+percent',
             }],
             'layout': {
