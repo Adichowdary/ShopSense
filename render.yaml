@@ -1,0 +1,76 @@
+# Render Blueprint for ShopSense (100% Free Tier)
+# Docs: https://docs.render.com/blueprint-spec
+services:
+  - type: web
+    name: shopsense-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /system-status
+    preDeployCommand: python manage.py migrate --noinput
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSLMODE_REQUIRE
+        value: "True"
+      - key: REDIS_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: FASTAPI_PUBLIC_URL
+        sync: false
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+      - key: CSRF_COOKIE_SECURE
+        value: "True"
+      - key: SECURE_HSTS_SECONDS
+        value: "31536000"
+      - key: SECURE_HSTS_INCLUDE_SUBDOMAINS
+        value: "True"
+      - key: SECURE_HSTS_PRELOAD
+        value: "True"
+      - key: AXES_FAILURE_LIMIT
+        value: "5"
+      - key: AXES_COOLOFF_TIME
+        value: "1"
+      - key: AXES_LOCKOUT_TEMPLATE
+        value: accounts/lockout.html
+
+  - type: web
+    name: shopsense-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    dockerCommand: sh -c "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8001} --workers 1"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSLMODE_REQUIRE
+        value: "True"
+      - key: REDIS_URL
+        sync: false

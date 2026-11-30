@@ -43,6 +43,14 @@ env = environ.Env(
     SECURE_HSTS_PRELOAD=(bool, False),
     AXES_FAILURE_LIMIT=(int, 5),
     AXES_COOLOFF_TIME=(int, 1),
+    DATABASE_URL=(str, ''),
+    DB_SSLMODE_REQUIRE=(bool, False),
+    REDIS_URL=(str, ''),
+    CLOUDINARY_CLOUD_NAME=(str, ''),
+    CLOUDINARY_API_KEY=(str, ''),
+    CLOUDINARY_API_SECRET=(str, ''),
+    CSRF_TRUSTED_ORIGINS=(list, ['http://localhost:8000', 'http://127.0.0.1:8000']),
+    FASTAPI_PUBLIC_URL=(str, ''),
 )
 
 # Read .env file if it exists
@@ -70,6 +78,8 @@ INSTALLED_APPS = [
     # Third-party apps
     'axes',
     'csp',
+    'cloudinary_storage',
+    'cloudinary',
     
     # Local apps
     'accounts',
@@ -88,6 +98,7 @@ AUTHENTICATION_BACKENDS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -134,8 +145,21 @@ def resolve_db_host(hostname):
 
 
 # Database
+# Prefer DATABASE_URL (e.g. Neon PostgreSQL) when provided; otherwise preserve DB_* / Supabase config.
+DATABASE_URL = env('DATABASE_URL')
 DB_ENGINE = env('DB_ENGINE', default='django.db.backends.postgresql')
-if DB_ENGINE in ('django.db.backends.sqlite3', 'sqlite3'):
+if DATABASE_URL:
+    import dj_database_url
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=60,
+            ssl_require=env('DB_SSLMODE_REQUIRE', default=True),
+        )
+    }
+    DATABASES['default'].setdefault('OPTIONS', {})
+    DATABASES['default']['OPTIONS'].setdefault('connect_timeout', 10)
+elif DB_ENGINE in ('django.db.backends.sqlite3', 'sqlite3'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
@@ -199,9 +223,63 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
-# Media files (User uploads)
+# Media files (User uploads) & Cloud Storage (Cloudinary in production)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+CLOUDINARY_CLOUD_NAME = env('CLOUDINARY_CLOUD_NAME')
+CLOUDINARY_API_KEY = env('CLOUDINARY_API_KEY')
+CLOUDINARY_API_SECRET = env('CLOUDINARY_API_SECRET')
+CLOUDINARY_URL = os.environ.get('CLOUDINARY_URL', '')
+
+USE_CLOUDINARY = bool(
+    CLOUDINARY_URL or (CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET)
+)
+
+if USE_CLOUDINARY:
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': CLOUDINARY_CLOUD_NAME,
+        'API_KEY': CLOUDINARY_API_KEY,
+        'API_SECRET': CLOUDINARY_API_SECRET,
+        'SECURE': True,
+    }
+    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'cloudinary_storage.storage.MediaCloudinaryStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
+
+# Redis / Cache Configuration (Upstash TLS via rediss://)
+REDIS_URL = env('REDIS_URL')
+if REDIS_URL.startswith(('redis://', 'rediss://')):
+    _redis_options = {
+        'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+        'IGNORE_EXCEPTIONS': True,
+    }
+    if REDIS_URL.startswith('rediss://'):
+        _redis_options['CONNECTION_POOL_KWARGS'] = {'ssl_cert_reqs': None}
+    CACHES = {
+        'default': {
+            'BACKEND': 'django_redis.cache.RedisCache',
+            'LOCATION': REDIS_URL,
+            'OPTIONS': _redis_options,
+        }
+    }
+else:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        }
+    }
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
@@ -221,6 +299,7 @@ EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 
 # Security Settings
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = env('SECURE_SSL_REDIRECT')
 SESSION_COOKIE_SECURE = env('SESSION_COOKIE_SECURE')
 CSRF_COOKIE_SECURE = env('CSRF_COOKIE_SECURE')
@@ -242,13 +321,18 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 # CSRF Settings
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
-CSRF_TRUSTED_ORIGINS = ['http://localhost:8000', 'http://127.0.0.1:8000']
+CSRF_TRUSTED_ORIGINS = env('CSRF_TRUSTED_ORIGINS')
 
 # Content Security Policy (django-csp 4.0+ format)
+FASTAPI_PUBLIC_URL = env('FASTAPI_PUBLIC_URL')
+_csp_connect_src = ["'self'", 'https://cdn.plot.ly']
+if FASTAPI_PUBLIC_URL:
+    _csp_connect_src.append(FASTAPI_PUBLIC_URL)
+
 CONTENT_SECURITY_POLICY = {
     'DIRECTIVES': {
         'base-uri': ("'self'",),
-        'connect-src': ("'self'", 'https://cdn.plot.ly'),
+        'connect-src': tuple(_csp_connect_src),
         'default-src': ("'self'",),
         'font-src': ("'self'", 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net'),
         'form-action': ("'self'",),

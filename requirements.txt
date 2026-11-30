@@ -2,8 +2,23 @@
 Django>=5.2,<5.3
 django-environ>=0.14.0
 
+# Production WSGI/ASGI & FastAPI
+gunicorn>=23.0.0
+uvicorn[standard]>=0.30.0
+fastapi>=0.115.0
+
 # Database
 psycopg2-binary>=2.9.9
+dj-database-url>=2.2.0
+
+# Cache (Upstash Redis TLS)
+django-redis>=5.4.0
+redis>=5.0.0
+
+# Static & Media Storage
+whitenoise>=6.7.0
+cloudinary>=1.41.0
+django-cloudinary-storage>=0.3.0
 
 # Security
 django-axes>=8.3.1
