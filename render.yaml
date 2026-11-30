@@ -7,7 +7,6 @@ services:
     dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /system-status
-    preDeployCommand: python manage.py migrate --noinput
     envVars:
       - key: ENVIRONMENT
         value: production
