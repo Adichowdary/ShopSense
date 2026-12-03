@@ -5,13 +5,14 @@ Service layer for order status transitions, multi-vendor fulfillment, and audit 
 import logging
 
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Product
 from vendors.models import AuditLog
 
-from .models import Order, OrderItem
+from .models import Order, OrderItem, Payment
 
 logger = logging.getLogger(__name__)
 
@@ -110,6 +111,12 @@ def update_order_status(order, new_status, performed_by=None, notes='', ip_addre
                     itm.product.save(update_fields=['status', 'updated_at'])
             itm.status = OrderItem.Status.CANCELLED
             itm.save(update_fields=['status'])
+    elif new_status == Order.Status.CONFIRMED:
+        order.items.filter(status=OrderItem.Status.PENDING).update(status=OrderItem.Status.CONFIRMED)
+    elif new_status == Order.Status.PROCESSING:
+        order.items.filter(status__in=[OrderItem.Status.PENDING, OrderItem.Status.CONFIRMED]).update(
+            status=OrderItem.Status.PROCESSING
+        )
     elif new_status == Order.Status.SHIPPED:
         order.items.filter(status__in=[OrderItem.Status.PENDING, OrderItem.Status.CONFIRMED, OrderItem.Status.PROCESSING]).update(
             status=OrderItem.Status.SHIPPED,
@@ -120,6 +127,12 @@ def update_order_status(order, new_status, performed_by=None, notes='', ip_addre
             status=OrderItem.Status.DELIVERED,
             delivered_at=now
         )
+
+    # Sync Payment status on cancellation/refund
+    if new_status == Order.Status.CANCELLED:
+        order.payments.filter(status=Payment.Status.PENDING).update(status=Payment.Status.FAILED)
+    elif new_status == Order.Status.REFUNDED:
+        order.payments.filter(status=Payment.Status.COMPLETED).update(status=Payment.Status.REFUNDED)
 
     # Record in AuditLog
     if new_status == Order.Status.CANCELLED:
@@ -143,6 +156,9 @@ def update_order_status(order, new_status, performed_by=None, notes='', ip_addre
         ip_address=ip_address,
         user_agent=user_agent or '',
     )
+
+    from inventory.services.bi_services import RevenueAnalyticsService
+    transaction.on_commit(RevenueAnalyticsService.invalidate_kpis_cache)
 
     logger.info(
         f"Order {order.order_number} status changed from {old_status} to {new_status} by {performed_by}"
@@ -207,6 +223,9 @@ def update_vendor_order_item_status(item, new_status, vendor_profile, performed_
         user_agent=user_agent or '',
     )
 
+    from inventory.services.bi_services import RevenueAnalyticsService
+    transaction.on_commit(RevenueAnalyticsService.invalidate_kpis_cache)
+
     # Sync parent order milestone if applicable
     order = item.order
     all_items = list(order.items.all())
@@ -227,6 +246,10 @@ def update_vendor_order_item_status(item, new_status, vendor_profile, performed_
             if order.status == Order.Status.CONFIRMED:
                 order.status = Order.Status.PROCESSING
                 order.save(update_fields=['status', 'updated_at'])
+    elif all_items and all(i.status == OrderItem.Status.CANCELLED for i in all_items):
+        if order.status != Order.Status.CANCELLED:
+            order.status = Order.Status.CANCELLED
+            order.save(update_fields=['status', 'updated_at'])
 
     logger.info(
         f"OrderItem #{item.pk} for Order {order.order_number} changed from {old_status} to {new_status} by vendor {vendor_profile.business_name}"

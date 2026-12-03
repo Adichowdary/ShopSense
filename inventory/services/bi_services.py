@@ -9,7 +9,9 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.db.models import Avg, Count, F, Max, Min, Q, Sum
 from django.db.models.functions import TruncDate, TruncMonth, TruncWeek
 from django.utils import timezone
@@ -55,6 +57,13 @@ class RevenueAnalyticsService:
         end_date: Optional[date] = None,
     ) -> Dict[str, Any]:
         """Aggregate high-level marketplace business KPIs from actual database records."""
+        cache_enabled = not getattr(settings, 'DISABLE_ANALYTICS_CACHE', False)
+        cache_key = f"bi:kpis:{start_date or 'all'}:{end_date or 'all'}"
+        if cache_enabled:
+            cached = cache.get(cache_key)
+            if cached is not None:
+                return cached
+
         order_qs = Order.objects.filter(status__in=cls.QUALIFIED_STATUSES)
         if start_date:
             order_qs = order_qs.filter(created_at__date__gte=start_date)
@@ -84,13 +93,16 @@ class RevenueAnalyticsService:
         )
         inventory_value = Decimal(str(valuation_agg['val'] or '0.00')).quantize(Decimal('0.01'))
 
-        # Forecast accuracy from latest active model or default baseline
+        # Forecast accuracy from genuine latest active model evaluation metrics
         latest_model = ForecastModel.objects.filter(is_active=True).order_by('-created_at').first()
-        forecast_accuracy = 85.0
+        forecast_accuracy = None
         if latest_model and isinstance(latest_model.metrics, dict):
-            forecast_accuracy = float(latest_model.metrics.get('accuracy', 85.0))
+            if latest_model.metrics.get('accuracy') is not None:
+                forecast_accuracy = round(float(latest_model.metrics['accuracy']), 1)
+            elif latest_model.metrics.get('mape') is not None:
+                forecast_accuracy = round(max(0.0, 100.0 - float(latest_model.metrics['mape'])), 1)
 
-        return {
+        result = {
             'total_revenue': total_revenue,
             'total_orders': total_orders,
             'total_products': total_products,
@@ -98,8 +110,20 @@ class RevenueAnalyticsService:
             'active_vendors': active_vendors,
             'average_order_value': aov,
             'inventory_value': inventory_value,
-            'forecast_accuracy': round(forecast_accuracy, 1),
+            'forecast_accuracy': forecast_accuracy,
         }
+        if cache_enabled:
+            cache_ttl = int(getattr(settings, 'ANALYTICS_CACHE_TTL', 60))
+            cache.set(cache_key, result, timeout=min(cache_ttl, 300))
+        return result
+
+    @classmethod
+    def invalidate_kpis_cache(cls) -> None:
+        """Invalidate default executive KPI cache after order or inventory mutations."""
+        try:
+            cache.delete("bi:kpis:all:all")
+        except Exception:
+            pass
 
     @classmethod
     def get_revenue_timeseries(

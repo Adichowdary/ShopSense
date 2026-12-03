@@ -88,7 +88,7 @@
                 <label for="id_sort" style="font-size: 12px; color: var(--store-text-muted); font-weight: 500; white-space: nowrap; margin: 0;">
                     {% trans "Sort by:" %}
                 </label>
-                <select name="sort" id="id_sort" class="form-filter-input" style="width: auto; padding: 6px 12px;" onchange="this.form.submit()">
+                <select name="sort" id="id_sort" class="form-filter-input" style="width: auto; padding: 6px 12px;" data-auto-submit="true">
                     <option value="featured" {% if current_sort == 'featured' %}selected{% endif %}>{% trans "Featured" %}</option>
                     <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>{% trans "Price: Low to High" %}</option>
                     <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>{% trans "Price: High to Low" %}</option>

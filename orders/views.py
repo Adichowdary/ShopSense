@@ -3,6 +3,8 @@ Views for ShopSense Orders app: Cart, Concurrency-Safe Checkout, and Order Histo
 """
 
 import logging
+import re
+import uuid
 from decimal import Decimal
 
 from django.contrib import messages
@@ -37,6 +39,38 @@ def calculate_order_financials(subtotal):
     tax = (subtotal * TAX_RATE).quantize(Decimal('0.01'))
     total = subtotal + shipping + tax
     return shipping, tax, total
+
+
+def validate_shipping_address_data(
+    first_name: str,
+    last_name: str,
+    phone: str,
+    street_address: str,
+    city: str,
+    state: str,
+    postal_code: str,
+    country: str,
+):
+    """Validate required delivery address fields against Address/Order constraints."""
+    errors = []
+    if not first_name:
+        errors.append(_('Recipient first name is required.'))
+    if not last_name:
+        errors.append(_('Recipient last name is required.'))
+    digits = re.sub(r'\D', '', phone or '')
+    if not phone or len(digits) < 7 or len(digits) > 15:
+        errors.append(_('A valid contact phone number (7–15 digits) is required.'))
+    if not street_address or len(street_address) < 5:
+        errors.append(_('Complete street address is required (at least 5 characters).'))
+    if not city:
+        errors.append(_('City is required.'))
+    if not state:
+        errors.append(_('State is required.'))
+    if not postal_code or not re.match(r'^[A-Za-z0-9\-\s]{4,12}$', postal_code):
+        errors.append(_('A valid postal / PIN code is required.'))
+    if not country:
+        errors.append(_('Country is required.'))
+    return errors
 
 
 class CartView(LoginRequiredMixin, TemplateView):
@@ -236,6 +270,8 @@ class CheckoutView(LoginRequiredMixin, TemplateView):
         subtotal = sum(item.product.price * item.quantity for item in items)
         shipping, tax, total = calculate_order_financials(subtotal)
         addresses = Address.objects.filter(user=self.request.user)
+        checkout_token = uuid.uuid4().hex
+        self.request.session['checkout_token'] = checkout_token
 
         context.update({
             'page_title': _('Checkout | ShopSense'),
@@ -247,6 +283,7 @@ class CheckoutView(LoginRequiredMixin, TemplateView):
             'total': total,
             'addresses': addresses,
             'default_address': addresses.filter(is_default=True).first() or addresses.first(),
+            'checkout_token': checkout_token,
         })
         return context
 
@@ -260,14 +297,19 @@ class PlaceOrderView(LoginRequiredMixin, View):
 
     def post(self, request, *args, **kwargs):
         cart = get_object_or_404(Cart, user=request.user)
-        cart_items = list(cart.items.select_related('product').all())
-
-        if not cart_items:
+        if not cart.items.exists():
             messages.error(request, _('Your cart is empty.'))
             return redirect('orders:cart')
 
-        # Address handling
-        address_id = request.POST.get('address_id')
+        # Optional idempotency token check (prevents duplicate double-click submissions)
+        submitted_token = request.POST.get('checkout_token', '').strip()
+        session_token = request.session.get('checkout_token', '')
+        if submitted_token and submitted_token != session_token:
+            messages.warning(request, _('This checkout request has already been processed. Please check your orders.'))
+            return redirect('orders:order_list')
+
+        # Address handling & strict backend validation
+        address_id = request.POST.get('address_id', '').strip()
         shipping_first_name = request.POST.get('shipping_first_name', '').strip()
         shipping_last_name = request.POST.get('shipping_last_name', '').strip()
         shipping_phone = request.POST.get('shipping_phone', '').strip()
@@ -278,23 +320,50 @@ class PlaceOrderView(LoginRequiredMixin, View):
         shipping_country = request.POST.get('shipping_country', 'India').strip()
         save_address = request.POST.get('save_address')
 
+        has_saved_addresses = Address.objects.filter(user=request.user).exists()
+
         if address_id:
             try:
-                addr = Address.objects.get(pk=address_id, user=request.user)
-                shipping_first_name = addr.first_name
-                shipping_last_name = addr.last_name
-                shipping_phone = addr.phone
-                shipping_address = addr.street_address
-                shipping_city = addr.city
-                shipping_state = addr.state
-                shipping_postal_code = addr.postal_code
-                shipping_country = addr.country
-            except Address.DoesNotExist:
-                messages.error(request, _('Selected address was not found.'))
+                addr_pk = int(address_id)
+                addr = Address.objects.get(pk=addr_pk, user=request.user)
+            except (ValueError, TypeError, Address.DoesNotExist):
+                messages.error(request, _('Selected delivery address is invalid or was not found for your account.'))
+                return redirect('orders:checkout')
+
+            shipping_first_name = (addr.first_name or '').strip()
+            shipping_last_name = (addr.last_name or '').strip()
+            shipping_phone = (addr.phone or '').strip()
+            shipping_address = (addr.street_address or '').strip()
+            shipping_city = (addr.city or '').strip()
+            shipping_state = (addr.state or '').strip()
+            shipping_postal_code = (addr.postal_code or '').strip()
+            shipping_country = (addr.country or '').strip()
+
+            addr_errors = validate_shipping_address_data(
+                shipping_first_name, shipping_last_name, shipping_phone,
+                shipping_address, shipping_city, shipping_state,
+                shipping_postal_code, shipping_country,
+            )
+            if addr_errors:
+                messages.error(request, _('Selected delivery address is incomplete. Please select or add a complete address.'))
                 return redirect('orders:checkout')
         else:
-            if not all([shipping_first_name, shipping_last_name, shipping_phone, shipping_address, shipping_city, shipping_state, shipping_postal_code]):
-                messages.error(request, _('Please fill in all required shipping address fields.'))
+            any_manual_input = any([
+                shipping_first_name, shipping_last_name, shipping_phone,
+                shipping_address, shipping_city, shipping_state, shipping_postal_code,
+            ])
+            if not has_saved_addresses and not any_manual_input:
+                messages.error(request, _('Please add a delivery address before placing your order.'))
+                return redirect('orders:checkout')
+
+            addr_errors = validate_shipping_address_data(
+                shipping_first_name, shipping_last_name, shipping_phone,
+                shipping_address, shipping_city, shipping_state,
+                shipping_postal_code, shipping_country,
+            )
+            if addr_errors:
+                for err in addr_errors:
+                    messages.error(request, err)
                 return redirect('orders:checkout')
 
             # Optionally save new address for customer
@@ -309,7 +378,7 @@ class PlaceOrderView(LoginRequiredMixin, View):
                     state=shipping_state,
                     postal_code=shipping_postal_code,
                     country=shipping_country,
-                    is_default=(not Address.objects.filter(user=request.user).exists()),
+                    is_default=(not has_saved_addresses),
                 )
 
         # Payment method
@@ -319,9 +388,15 @@ class PlaceOrderView(LoginRequiredMixin, View):
 
         customer_notes = request.POST.get('customer_notes', '').strip()
 
-        # Atomic transaction with concurrency row-locking
+        # Atomic transaction with Cart & Inventory row-locking
         try:
             with transaction.atomic():
+                locked_cart = Cart.objects.select_for_update().get(pk=cart.pk)
+                cart_items = list(locked_cart.items.select_related('product', 'product__vendor').all())
+                if not cart_items:
+                    messages.warning(request, _('Your cart is already empty or this order was already placed.'))
+                    return redirect('orders:order_list')
+
                 product_ids = [item.product_id for item in cart_items]
                 # Lock inventory records to prevent concurrent checkouts from overselling
                 locked_inventories = {
@@ -424,8 +499,12 @@ class PlaceOrderView(LoginRequiredMixin, View):
                     currency='INR',
                 )
 
-                # Clear shopping cart
-                cart.items.all().delete()
+                # Clear shopping cart & consume checkout token
+                locked_cart.items.all().delete()
+                request.session.pop('checkout_token', None)
+
+                from inventory.services.bi_services import RevenueAnalyticsService
+                transaction.on_commit(RevenueAnalyticsService.invalidate_kpis_cache)
 
             logger.info(f'Order {order.order_number} successfully placed by user {request.user.email}')
             messages.success(

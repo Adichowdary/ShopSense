@@ -74,14 +74,14 @@ class DemandForecastResponse(BaseModel):
     sku: str
     product_name: str
     horizon_days: int
-    accuracy_percentage: float
+    accuracy_percentage: Optional[float] = None
     predictions: List[DailyDemandPrediction]
 
 
 class ForecastAccuracyResponse(BaseModel):
     model_version: str
-    overall_accuracy: float
-    wape: float
+    overall_accuracy: Optional[float] = None
+    wape: Optional[float] = None
     evaluated_products_count: int
     cutoff_date: Optional[datetime] = None
 

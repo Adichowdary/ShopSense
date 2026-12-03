@@ -33,19 +33,23 @@ class RecommendationService:
             Order.Status.SHIPPED,
             Order.Status.DELIVERED,
         ]
-        top_items = (
+        top_items = list(
             OrderItem.objects.filter(
                 order__status__in=qualifying,
                 product__status=Product.Status.ACTIVE,
+                product__inventory__quantity__gt=0,
             )
             .values('product_id')
             .annotate(units=Sum('quantity'))
             .order_by('-units')[:limit]
         )
+        product_map = Product.objects.select_related('category', 'inventory').in_bulk(
+            [item['product_id'] for item in top_items]
+        )
         results = []
         rank = 1
         for item in top_items:
-            prod = Product.objects.filter(pk=item['product_id']).first()
+            prod = product_map.get(item['product_id'])
             if prod:
                 results.append({
                     'product': prod,
@@ -65,20 +69,24 @@ class RecommendationService:
             order__status__in=[Order.Status.CONFIRMED, Order.Status.SHIPPED, Order.Status.DELIVERED],
         ).values_list('order_id', flat=True)
 
-        co_items = (
+        co_items = list(
             OrderItem.objects.filter(
                 order_id__in=order_ids,
                 product__status=Product.Status.ACTIVE,
+                product__inventory__quantity__gt=0,
             )
             .exclude(product=product)
             .values('product_id')
             .annotate(co_count=Count('id'))
             .order_by('-co_count')[:limit]
         )
+        product_map = Product.objects.select_related('category', 'inventory').in_bulk(
+            [item['product_id'] for item in co_items]
+        )
         results = []
         rank = 1
         for item in co_items:
-            prod = Product.objects.filter(pk=item['product_id']).first()
+            prod = product_map.get(item['product_id'])
             if prod:
                 results.append({
                     'product': prod,
@@ -113,7 +121,9 @@ class RecommendationService:
                 Product.objects.filter(
                     category_id__in=top_cat_ids,
                     status=Product.Status.ACTIVE,
+                    inventory__quantity__gt=0,
                 )
+                .select_related('category', 'inventory')
                 .exclude(id__in=purchased_product_ids)[:limit]
             )
             for prod in cat_products:

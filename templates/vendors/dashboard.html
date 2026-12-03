@@ -171,8 +171,8 @@
                             ₹{{ order.vendor_subtotal|floatformat:2 }}
                         </td>
                         <td>
-                            <span class="vp-stock-badge {% if order.status == 'DELIVERED' %}vp-stock-in{% elif order.status == 'CANCELLED' %}vp-stock-out{% else %}vp-stock-low{% endif %}">
-                                {{ order.get_status_display }}
+                            <span class="vp-stock-badge {% if order.vendor_item_status == 'DELIVERED' %}vp-stock-in{% elif order.vendor_item_status == 'CANCELLED' %}vp-stock-out{% else %}vp-stock-low{% endif %}">
+                                {{ order.vendor_item_status_display }}
                             </span>
                         </td>
                         <td>

@@ -311,9 +311,9 @@ body {
 }
 
 .hero-tag {
-    background-color: var(--heritage-gold, #B69A65);
-    color: var(--heritage-navy, #202C38);
-    border: 1px solid var(--heritage-gold, #B69A65);
+    background-color: var(--heritage-cream);
+    color: var(--heritage-white);
+    border: 1px solid var(--shadow-sm);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -349,40 +349,40 @@ body {
 }
 
 .btn-hero-primary {
-    background-color: var(--heritage-gold, #B69A65);
-    color: var(--heritage-navy, #202C38) !important;
+    background-color: var(--store-interactive);
+    color: var(--heritage-white) !important;
     padding: 12px 28px;
     border-radius: var(--store-radius-sm);
     font-weight: 600;
     font-size: 14px;
-    border: 1px solid var(--heritage-gold, #B69A65);
+    border: 1px solid var(--store-interactive);
     text-decoration: none;
-    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
-    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast, 100ms ease);
+    box-shadow: 0 1px 2px var(--shadow-sm);
 }
 
 .btn-hero-primary:hover {
-    background-color: var(--heritage-cream, #FAF8F3);
-    border-color: var(--heritage-cream, #FAF8F3);
+    background-color: var(--store-interactive-hover);
+    border-color: var(--store-interactive-hover);
     transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 4px 6px -1px var(--shadow-sm);
 }
 
 .btn-hero-outline {
     background-color: transparent;
-    color: var(--heritage-white, #FFFFFF) !important;
+    color: var(--heritage-white) !important;
     padding: 12px 28px;
     border-radius: var(--store-radius-sm);
     font-weight: 600;
     font-size: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--shadow-sm);
     text-decoration: none;
-    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    transition: all var(--transition-fast, 100ms ease);
 }
 
 .btn-hero-outline:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: var(--heritage-white, #FFFFFF);
+    background-color: var(--heritage-cream);
+    border-color: var(--heritage-white);
     transform: translateY(-1px);
 }
 
@@ -1125,6 +1125,7 @@ body {
         grid-template-columns: 320px 1fr;
         gap: 24px;
     }
+
     .buy-box {
         grid-column: 1 / -1;
     }
@@ -1134,10 +1135,13 @@ body {
     .store-catalog-layout {
         grid-template-columns: 1fr;
     }
+
     .store-filter-sidebar {
         position: static;
         top: auto;
         margin-bottom: 24px;
+        max-height: 240px;
+        overflow-y: auto;
     }
 }
 
@@ -1221,6 +1225,23 @@ body {
         font-size: 18px;
     }
 
+    .store-nav-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .store-nav-actions .cmdk-kbd {
+        display: none;
+    }
+
+    .store-nav-actions .nav-action-link,
+    .store-nav-actions .btn-cart {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
     .category-highlights-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
@@ -1301,6 +1322,7 @@ body {
 }
 
 @media (max-width: 992px) {
+
     .store-cart-layout,
     .store-checkout-layout {
         grid-template-columns: 1fr;
@@ -1397,6 +1419,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .product-card,
     .product-card-img,
     .btn-card-action,

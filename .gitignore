@@ -71,3 +71,5 @@ mlartifacts/
 scratch/
 *.tmp
 *.temp
+.neon
+node_modules/

@@ -12,9 +12,10 @@ Provides authoritative, low-latency analytical endpoints across 6 domains:
 import os
 import time
 import django
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 
 # Ensure Django is initialized when running standalone via Uvicorn
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
@@ -22,6 +23,12 @@ try:
     django.setup()
 except RuntimeError:
     pass
+
+from django.conf import settings
+from django.contrib.auth import authenticate
+from django.db import connection
+
+from api.auth import create_api_token
 
 from api.routers import (
     vendor,
@@ -41,13 +48,16 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# CORS middleware
+# CORS middleware: never combine wildcard origins with credentials
+_raw_origins = getattr(settings, "FASTAPI_CORS_ORIGINS", ["http://localhost:8000", "http://127.0.0.1:8000"])
+_allowed_origins = [o.strip() for o in _raw_origins if o and o.strip() != "*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-API-Key"],
 )
 
 
@@ -72,11 +82,51 @@ for prefix in ("/api/v1/analytics", "/api/analytics"):
     app.include_router(executive.router, prefix=prefix)
 
 
+class TokenRequest(BaseModel):
+    email: str
+    password: str
+
+
+for _auth_prefix in ("/api/v1/auth", "/api/auth"):
+    @app.post(f"{_auth_prefix}/token", tags=["Authentication"])
+    def issue_token(credentials: TokenRequest):
+        """Authenticate using Django credentials and issue a signed Bearer token."""
+        user = authenticate(username=credentials.email, password=credentials.password)
+        if not user or not user.is_active:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        ttl = int(getattr(settings, "API_TOKEN_TTL_SECONDS", 3600))
+        return {
+            "access_token": create_api_token(user, expires_in=ttl),
+            "token_type": "bearer",
+            "expires_in": ttl,
+        }
+
+
 @app.get("/api/health", tags=["Health"])
 def health_check():
-    """Service health check endpoint."""
+    """Service health check endpoint verifying live database connectivity."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+    except Exception:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "status": "unhealthy",
+                "service": "ShopSense FastAPI Analytics Engine",
+                "version": "3.0.0",
+                "checks": {"database": "unavailable"},
+            },
+        )
+
     return {
         "status": "healthy",
         "service": "ShopSense FastAPI Analytics Engine",
         "version": "3.0.0",
+        "checks": {"database": "connected"},
     }

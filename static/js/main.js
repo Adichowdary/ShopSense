@@ -547,6 +547,37 @@
         // Expose globally for other scripts (e.g., login-premium.js)
         window.ShopSense.trapFocus = trapFocus;
     }
+    // CSP-safe auto-submit for filter/sort select controls
+    document.addEventListener('change', function(e) {
+        const target = e.target;
+        if (target && target.matches && target.matches('[data-auto-submit="true"]') && target.form) {
+            target.form.submit();
+        }
+        if (target && target.matches && target.matches('input[name="address_id"][data-address-toggle]')) {
+            syncCheckoutAddressFields(target.getAttribute('data-address-toggle') === 'show');
+        }
+    });
+
+    function syncCheckoutAddressFields(showNew) {
+        const fieldsWrap = document.getElementById('new-address-fields');
+        if (!fieldsWrap) return;
+        fieldsWrap.style.display = showNew ? 'flex' : 'none';
+        const reqInputs = fieldsWrap.querySelectorAll('[data-address-required="true"]');
+        reqInputs.forEach(function(inp) {
+            inp.required = !!showNew;
+            inp.disabled = !showNew;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkedRadio = document.querySelector('input[name="address_id"]:checked[data-address-toggle]');
+        if (checkedRadio) {
+            syncCheckoutAddressFields(checkedRadio.getAttribute('data-address-toggle') === 'show');
+        } else if (document.getElementById('new-address-fields')) {
+            syncCheckoutAddressFields(true);
+        }
+    });
+
     window.ShopSense = {
         showToast,
         dismissToast,

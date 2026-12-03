@@ -37,7 +37,6 @@ from faker import Faker
 
 from vendors.models import VendorApplication, VendorProfile
 from catalog.models import Category, Product, ProductImage, Inventory
-from accounts.models import User
 from orders.models import Order, OrderItem, Payment
 
 

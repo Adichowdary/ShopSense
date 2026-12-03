@@ -27,9 +27,9 @@
     "COD": 24712
   },
   "benchmarks": {
-    "setup_seconds": 0.42,
-    "orders_generation_seconds": 37.0,
-    "total_seconds": 39.13,
-    "orders_per_second": 2702.86
+    "setup_seconds": 0.43,
+    "orders_generation_seconds": 46.56,
+    "total_seconds": 49.18,
+    "orders_per_second": 2147.54
   }
 }

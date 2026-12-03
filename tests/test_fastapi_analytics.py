@@ -217,8 +217,15 @@ class TestForecastingAPI:
 
     def test_forecast_accuracy(self, test_data):
         admin = test_data['admin']
-        res = get_forecast_accuracy(user=admin)
-        assert res.overall_accuracy >= 0.0
+        res_empty = get_forecast_accuracy(user=admin)
+        assert res_empty.overall_accuracy is None
+        assert res_empty.model_version == "unavailable"
+
+        # Train a real model and verify measured accuracy is returned
+        get_demand_forecast(product_id=test_data['product'].id, horizon_days=14, user=admin)
+        res_measured = get_forecast_accuracy(user=admin)
+        assert res_measured.overall_accuracy is not None
+        assert res_measured.overall_accuracy >= 0.0
 
     def test_replenishment_suggestions(self, test_data):
         admin = test_data['admin']

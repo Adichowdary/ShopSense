@@ -8,8 +8,6 @@ from django.urls import reverse
 from accounts.models import User
 from vendors.models import AuditLog, VendorApplication, VendorProfile
 
-User = User
-
 
 @pytest.mark.django_db
 class TestVendorApplicationModel:

@@ -9,7 +9,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, F, Q
 from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
@@ -120,8 +120,8 @@ class ProductListView(ProductPermissionMixin, ListView):
         elif stock == 'low_stock':
             queryset = queryset.filter(
                 inventory__quantity__gt=0,
-                inventory__quantity__lte=models.F('inventory__low_stock_threshold')
-            ) if hasattr(models, 'F') else queryset
+                inventory__quantity__lte=F('inventory__low_stock_threshold'),
+            )
         elif stock == 'out_of_stock':
             queryset = queryset.filter(inventory__quantity__lte=0)
 

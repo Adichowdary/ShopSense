@@ -50,6 +50,8 @@ services:
         value: "1"
       - key: AXES_LOCKOUT_TEMPLATE
         value: accounts/lockout.html
+      - key: ALLOW_DEV_USER_EMAIL_AUTH
+        value: "False"
 
   - type: web
     name: shopsense-api
@@ -64,7 +66,7 @@ services:
       - key: DEBUG
         value: "False"
       - key: SECRET_KEY
-        sync: false
+        generateValue: true
       - key: ALLOWED_HOSTS
         sync: false
       - key: DATABASE_URL
@@ -73,3 +75,11 @@ services:
         value: "True"
       - key: REDIS_URL
         sync: false
+      - key: FASTAPI_CORS_ORIGINS
+        sync: false
+      - key: FASTAPI_API_KEY
+        sync: false
+      - key: ALLOW_DEV_USER_EMAIL_AUTH
+        value: "False"
+      - key: API_TOKEN_TTL_SECONDS
+        value: "3600"

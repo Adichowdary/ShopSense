@@ -130,10 +130,14 @@ def get_vendor_inventory_summary(
     """Retrieve aggregated stock levels, reserved units, and low-stock indicators for vendor products."""
     vendor = resolve_target_vendor(user, vendor_id)
 
-    prods = Product.objects.filter(vendor=vendor).select_related('inventory')
-    total_on_hand = sum(p.inventory.quantity for p in prods if hasattr(p, 'inventory'))
-    low_stock = sum(1 for p in prods if hasattr(p, 'inventory') and 0 < p.inventory.quantity <= p.inventory.low_stock_threshold)
-    out_of_stock = sum(1 for p in prods if hasattr(p, 'inventory') and p.inventory.quantity <= 0)
+    inv_agg = Inventory.objects.filter(product__vendor=vendor).aggregate(
+        total_on_hand=Sum('quantity'),
+        low_stock=Count('id', filter=Q(quantity__gt=0, quantity__lte=F('low_stock_threshold'))),
+        out_of_stock=Count('id', filter=Q(quantity__lte=0)),
+    )
+    total_on_hand = int(inv_agg['total_on_hand'] or 0)
+    low_stock = int(inv_agg['low_stock'] or 0)
+    out_of_stock = int(inv_agg['out_of_stock'] or 0)
 
     # Calculate reserved stock from pending unfulfilled order items
     pending_items = OrderItem.objects.filter(

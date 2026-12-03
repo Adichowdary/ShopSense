@@ -43,6 +43,11 @@ AUTH_PASSWORD_VALIDATORS = [
 CSRF_COOKIE_SECURE = False
 SESSION_COOKIE_SECURE = False
 
+# Allow X-User-Email test header in isolated test suite only
+ALLOW_DEV_USER_EMAIL_AUTH = True
+FASTAPI_API_KEY = 'test-only-dedicated-api-key'
+DISABLE_ANALYTICS_CACHE = True
+
 # Use console email backend for tests
 EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
 

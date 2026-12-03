@@ -11,8 +11,9 @@
     </p>
 </div>
 
-<form action="{% url 'orders:place_order' %}" method="post" id="checkout-form">
+<form action="{% url 'orders:place_order' %}" method="post" id="checkout-form" data-checkout-form="true">
     {% csrf_token %}
+    <input type="hidden" name="checkout_token" value="{{ checkout_token }}">
 
     <div class="store-checkout-layout">
         <!-- Left: Address & Payment -->
@@ -32,7 +33,7 @@
                     <div style="display: flex; flex-direction: column; gap: var(--space-2);">
                         {% for addr in addresses %}
                         <label style="display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border-primary); border-radius: var(--radius-lg); cursor: pointer; background: var(--color-bg-secondary);">
-                            <input type="radio" name="address_id" value="{{ addr.pk }}" {% if addr == default_address %}checked{% endif %} style="margin-top: var(--space-0-5);" onchange="toggleNewAddressForm(false)">
+                            <input type="radio" name="address_id" value="{{ addr.pk }}" {% if addr == default_address %}checked{% endif %} style="margin-top: var(--space-0-5);" data-address-toggle="hide">
                             <div>
                                 <div style="font-weight: var(--font-weight-bold); font-size: var(--font-size-sm); color: var(--color-text-primary);">
                                     {{ addr.first_name }} {{ addr.last_name }}
@@ -49,10 +50,14 @@
                         {% endfor %}
 
                         <label style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2-5) var(--space-3); border: 1px dashed var(--color-border-primary); border-radius: var(--radius-lg); cursor: pointer; color: var(--color-primary-600); font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm);">
-                            <input type="radio" name="address_id" value="" {% if not default_address %}checked{% endif %} onchange="toggleNewAddressForm(true)">
+                            <input type="radio" name="address_id" value="" {% if not default_address %}checked{% endif %} data-address-toggle="show">
                             <span>+ {% trans "Enter a different delivery address" %}</span>
                         </label>
                     </div>
+                </div>
+                {% else %}
+                <div role="alert" style="padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); border-radius: var(--radius-lg); border: 1px solid var(--heritage-warning, #B54708); background: var(--heritage-warning-bg, #FEF3C7); color: var(--heritage-navy, #202C38); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">
+                    {% trans "Please add a delivery address before placing your order." %}
                 </div>
                 {% endif %}
 
@@ -62,37 +67,44 @@
 
                     <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
                         <div class="form-group">
-                            <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "First Name" %} *</label>
-                            <input type="text" name="shipping_first_name" class="form-input" value="{{ user.first_name }}" placeholder="{% trans 'First Name' %}">
+                            <label for="id_shipping_first_name" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "First Name" %} *</label>
+                            <input id="id_shipping_first_name" type="text" name="shipping_first_name" class="form-input" value="{{ user.first_name }}" placeholder="{% trans 'First Name' %}" data-address-required="true">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Last Name" %} *</label>
-                            <input type="text" name="shipping_last_name" class="form-input" value="{{ user.last_name }}" placeholder="{% trans 'Last Name' %}">
+                            <label for="id_shipping_last_name" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Last Name" %} *</label>
+                            <input id="id_shipping_last_name" type="text" name="shipping_last_name" class="form-input" value="{{ user.last_name }}" placeholder="{% trans 'Last Name' %}" data-address-required="true">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Contact Phone Number" %} *</label>
-                        <input type="tel" name="shipping_phone" class="form-input" value="{{ user.phone }}" placeholder="+91 98765 43210">
+                        <label for="id_shipping_phone" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Contact Phone Number" %} *</label>
+                        <input id="id_shipping_phone" type="tel" name="shipping_phone" class="form-input" value="{{ user.phone }}" placeholder="+91 98765 43210" data-address-required="true">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Street Address / House No." %} *</label>
-                        <input type="text" name="shipping_address" class="form-input" placeholder="{% trans 'Flat, House no., Building, Apartment, Street' %}">
+                        <label for="id_shipping_address" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Street Address / House No." %} *</label>
+                        <input id="id_shipping_address" type="text" name="shipping_address" class="form-input" placeholder="{% trans 'Flat, House no., Building, Apartment, Street' %}" data-address-required="true">
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
                         <div class="form-group">
-                            <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "City" %} *</label>
-                            <input type="text" name="shipping_city" class="form-input" placeholder="{% trans 'City' %}">
+                            <label for="id_shipping_city" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "City" %} *</label>
+                            <input id="id_shipping_city" type="text" name="shipping_city" class="form-input" placeholder="{% trans 'City' %}" data-address-required="true">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "State" %} *</label>
-                            <input type="text" name="shipping_state" class="form-input" placeholder="{% trans 'State' %}">
+                            <label for="id_shipping_state" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "State" %} *</label>
+                            <input id="id_shipping_state" type="text" name="shipping_state" class="form-input" placeholder="{% trans 'State' %}" data-address-required="true">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+                        <div class="form-group">
+                            <label for="id_shipping_postal_code" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Postal Code" %} *</label>
+                            <input id="id_shipping_postal_code" type="text" name="shipping_postal_code" class="form-input" placeholder="{% trans 'PIN / Postal' %}" data-address-required="true">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Postal Code" %} *</label>
-                            <input type="text" name="shipping_postal_code" class="form-input" placeholder="{% trans 'PIN / Postal' %}">
+                            <label for="id_shipping_country" class="form-label" style="font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);">{% trans "Country" %} *</label>
+                            <input id="id_shipping_country" type="text" name="shipping_country" class="form-input" value="India" placeholder="{% trans 'Country' %}" data-address-required="true">
                         </div>
                     </div>
 
@@ -224,12 +236,4 @@
     </div>
 </form>
 
-<script>
-function toggleNewAddressForm(show) {
-    var form = document.getElementById('new-address-fields');
-    if (form) {
-        form.style.display = show ? 'flex' : 'none';
-    }
-}
-</script>
 {% endblock %}

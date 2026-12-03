@@ -36,7 +36,6 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.text import slugify
 
-from accounts.models import User
 from catalog.models import Category, Inventory, Product, ProductImage
 from inventory.models import StockMovement, Warehouse, WarehouseStock
 from inventory.services import StockService

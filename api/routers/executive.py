@@ -91,12 +91,14 @@ def get_executive_kpis(user=Depends(require_admin)) -> Dict[str, Any]:
     low_stock = inv_qs.filter(quantity__gt=0, quantity__lte=F("low_stock_threshold")).count()
     healthy_stock = max(0, total_skus - out_of_stock - low_stock)
 
-    # Forecast accuracy summary
+    # Forecast accuracy summary (genuine evaluation only, never fabricated fallback)
     latest_forecast = ForecastModel.objects.filter(is_active=True).order_by("-created_at").first()
+    raw_accuracy = kpis.get("forecast_accuracy")
     forecast_summary = {
-        "model_type": latest_forecast.model_type if latest_forecast else "Holt-Winters",
-        "version": latest_forecast.version if latest_forecast else "N/A",
-        "accuracy_percent": float(kpis.get("forecast_accuracy", 85.0)),
+        "model_type": latest_forecast.model_type if latest_forecast else None,
+        "version": latest_forecast.version if latest_forecast else None,
+        "accuracy_percent": float(raw_accuracy) if raw_accuracy is not None else None,
+        "status": "measured" if raw_accuracy is not None else "unavailable",
     }
 
     return {

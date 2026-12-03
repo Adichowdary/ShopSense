@@ -51,6 +51,10 @@ env = environ.Env(
     CLOUDINARY_API_SECRET=(str, ''),
     CSRF_TRUSTED_ORIGINS=(list, ['http://localhost:8000', 'http://127.0.0.1:8000']),
     FASTAPI_PUBLIC_URL=(str, ''),
+    FASTAPI_API_KEY=(str, ''),
+    FASTAPI_CORS_ORIGINS=(list, ['http://localhost:8000', 'http://127.0.0.1:8000']),
+    ALLOW_DEV_USER_EMAIL_AUTH=(bool, False),
+    API_TOKEN_TTL_SECONDS=(int, 3600),
 )
 
 # Read .env file if it exists
@@ -322,6 +326,12 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
 CSRF_TRUSTED_ORIGINS = env('CSRF_TRUSTED_ORIGINS')
+
+# FastAPI Security Settings
+FASTAPI_API_KEY = env('FASTAPI_API_KEY')
+FASTAPI_CORS_ORIGINS = env('FASTAPI_CORS_ORIGINS')
+ALLOW_DEV_USER_EMAIL_AUTH = env('ALLOW_DEV_USER_EMAIL_AUTH')
+API_TOKEN_TTL_SECONDS = env('API_TOKEN_TTL_SECONDS')
 
 # Content Security Policy (django-csp 4.0+ format)
 FASTAPI_PUBLIC_URL = env('FASTAPI_PUBLIC_URL')

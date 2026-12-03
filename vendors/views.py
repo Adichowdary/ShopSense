@@ -315,7 +315,8 @@ class VendorDashboardView(VendorRequiredMixin, TemplateView):
         )
         total_orders = vendor_orders.count()
         pending_orders = Order.objects.filter(
-            items__vendor=vendor, items__status=OrderItem.Status.PENDING
+            items__vendor=vendor,
+            items__status__in=[OrderItem.Status.PENDING, OrderItem.Status.CONFIRMED, OrderItem.Status.PROCESSING],
         ).distinct().count()
         completed_orders = Order.objects.filter(
             items__vendor=vendor, items__status=OrderItem.Status.DELIVERED
@@ -334,6 +335,12 @@ class VendorDashboardView(VendorRequiredMixin, TemplateView):
             o.vendor_items_list = [i for i in o.items.all() if i.vendor_id == vendor.pk]
             o.vendor_subtotal = sum(i.total_price for i in o.vendor_items_list)
             o.vendor_items_count = sum(i.quantity for i in o.vendor_items_list)
+            if o.vendor_items_list:
+                o.vendor_item_status = o.vendor_items_list[0].status
+                o.vendor_item_status_display = o.vendor_items_list[0].get_status_display()
+            else:
+                o.vendor_item_status = o.status
+                o.vendor_item_status_display = o.get_status_display()
 
         # Best-selling products (top 5)
         bestsellers = list(

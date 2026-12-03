@@ -11,7 +11,6 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
 
-from accounts.models import User
 from vendors.models import VendorProfile
 from catalog.models import Category, Product, Inventory
 from inventory.models import Warehouse, WarehouseStock, StockMovement

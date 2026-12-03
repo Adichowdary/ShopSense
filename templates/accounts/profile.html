@@ -11,7 +11,7 @@
             </div>
             <div>
                 <h1 style="font-size: 22px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0; line-height: 1.2;">
-                    {% trans "Hello" %}, {{ user.get_full_name|default:user.get_short_name }}
+                    {% trans "Hello" %}, {{ user.get_full_name|default:user.first_name|default:user.get_username|default:user.email }}
                 </h1>
                 <p style="margin: 4px 0 0 0; color: var(--store-text-secondary, var(--heritage-slate)); font-size: 13px;">
                     {{ user.email }} • {% trans "Member since" %} {{ user.date_joined|date:"F Y" }}
