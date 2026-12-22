@@ -27,6 +27,13 @@ django-csp>=4.0
 # Image handling
 Pillow>=10.0.0
 
+# Analytics, ML & Report Exports
+numpy>=2.0.0
+scikit-learn>=1.5.0
+openpyxl>=3.1.0
+reportlab>=4.0.0
+psutil>=6.0.0
+
 # Development & Testing
 pytest>=7.4.0
 pytest-django>=4.14.0
