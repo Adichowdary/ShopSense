@@ -4,6 +4,16 @@ ShopSense is a multi-vendor e-commerce marketplace and Business Intelligence (BI
 
 ---
 
+## Live Staging Deployment (Render + Neon)
+
+- **Storefront & Portals:** https://shopsense-web.onrender.com/
+- **Login (Admin / Vendor / Customer):** https://shopsense-web.onrender.com/accounts/login/
+- **FastAPI Analytics Docs:** https://shopsense-api-s6w8.onrender.com/docs
+
+*(Hosted on Render Free tier — if idle for 15+ minutes, the first request may take ~30–50 seconds to wake up.)*
+
+---
+
 ## Key Features & User Roles
 
 - **Customer Storefront (`catalog`, `orders`, `accounts`):**
