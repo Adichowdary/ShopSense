@@ -1,0 +1,138 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static i18n %}
+
+{% block page_content %}
+<div class="grid gap-6" style="display: grid; gap: var(--space-6);">
+    <div class="data-table-card">
+        <div class="card-header">
+            <div class="flex items-center gap-3">
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}" style="width: 48px; height: 48px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--color-border-primary);">
+                {% endif %}
+                <div>
+                    <h2 class="card-title">{{ category.name }}</h2>
+                    <p class="text-xs text-muted" style="margin: 4px 0 0;"><code>{{ category.slug }}</code></p>
+                </div>
+            </div>
+            <div class="card-actions flex-wrap">
+                <a href="{% url 'dashboard:category_list' %}" class="btn btn-outline btn-sm">{% trans "All Categories" %}</a>
+                <a href="{% url 'dashboard:category_edit' category.pk %}" class="btn btn-primary btn-sm">{% trans "Edit Category" %}</a>
+                <form method="post" action="{% url 'dashboard:category_toggle_status' category.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline btn-sm">
+                        {% if category.is_active %}{% trans "Deactivate" %}{% else %}{% trans "Activate" %}{% endif %}
+                    </button>
+                </form>
+                <form method="post" action="{% url 'dashboard:category_delete' category.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline btn-sm" style="color: var(--color-error-600); border-color: var(--color-error-300);" {% if category.product_count > 0 or category.children_count > 0 %}title="{% trans 'Deactivate instead: category has linked products or subcategories' %}"{% endif %}>
+                        {% trans "Delete" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); margin: 0;">
+                <div>
+                    <dt class="text-xs text-muted">{% trans "Status" %}</dt>
+                    <dd style="margin: 4px 0 0;">
+                        <span class="badge {% if category.is_active %}badge-success{% else %}badge-neutral{% endif %} badge-dot">
+                            {% if category.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-muted">{% trans "Parent Category" %}</dt>
+                    <dd style="margin: 4px 0 0; font-weight: var(--font-weight-medium);">{{ category.parent.name|default:"None (Root)" }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-muted">{% trans "Linked Products" %}</dt>
+                    <dd style="margin: 4px 0 0; font-weight: var(--font-weight-semibold);">{{ category.product_count }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-muted">{% trans "Subcategories" %}</dt>
+                    <dd style="margin: 4px 0 0; font-weight: var(--font-weight-semibold);">{{ category.children_count }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-muted">{% trans "Sort Order" %}</dt>
+                    <dd style="margin: 4px 0 0;">{{ category.sort_order }}</dd>
+                </div>
+            </dl>
+
+            {% if category.description %}
+            <div style="margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border-primary);">
+                <h3 class="text-sm font-semibold" style="margin: 0 0 6px;">{% trans "Description" %}</h3>
+                <p class="text-sm text-muted" style="margin: 0;">{{ category.description }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if subcategories %}
+    <div class="data-table-card">
+        <div class="card-header">
+            <h3 class="card-title">{% trans "Subcategories" %}</h3>
+        </div>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Name" %}</th>
+                        <th>{% trans "Slug" %}</th>
+                        <th>{% trans "Products" %}</th>
+                        <th>{% trans "Status" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sub in subcategories %}
+                    <tr>
+                        <td><a href="{% url 'dashboard:category_detail' sub.pk %}" class="text-link">{{ sub.name }}</a></td>
+                        <td><code class="code">{{ sub.slug }}</code></td>
+                        <td>{{ sub.product_count }}</td>
+                        <td>{% if sub.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="data-table-card">
+        <div class="card-header">
+            <h3 class="card-title">{% trans "Linked Products (Latest 20)" %}</h3>
+        </div>
+        <div class="table-container">
+            {% if linked_products %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Product" %}</th>
+                        <th>{% trans "SKU" %}</th>
+                        <th>{% trans "Vendor" %}</th>
+                        <th>{% trans "Price" %}</th>
+                        <th>{% trans "Status" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in linked_products %}
+                    <tr>
+                        <td><a href="{% url 'dashboard:product_detail' product.pk %}" class="text-link">{{ product.name }}</a></td>
+                        <td><code class="code">{{ product.sku }}</code></td>
+                        <td>{{ product.vendor.business_name }}</td>
+                        <td>₹{{ product.price }}</td>
+                        <td>{{ product.get_status_display }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="card-body">
+                <p class="text-sm text-muted" style="margin: 0;">{% trans "No products are currently assigned to this category." %}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

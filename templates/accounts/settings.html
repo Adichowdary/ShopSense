@@ -1,0 +1,325 @@
+{% extends 'storefront/base_storefront.html' %}
+{% load static i18n %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/seasonal-3d.css' %}?v=20261222_s1">
+{% endblock %}
+
+{% block storefront_content %}
+<div class="customer-dashboard-container" style="max-width: 1100px; margin: 0 auto; padding-bottom: 48px;">
+    <!-- Header -->
+    <div style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: var(--store-shadow-sm); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+            <h1 style="font-size: 22px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0;">{% trans "Account Settings" %}</h1>
+            <p style="margin: 4px 0 0; color: var(--store-text-secondary, var(--heritage-slate)); font-size: 13px;">
+                {{ request.user.email }} • {% trans "Manage your profile, password, delivery addresses, notifications, and privacy." %}
+            </p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="{% url 'accounts:profile' %}" class="btn btn-outline" style="font-size: 13px; padding: 8px 16px; border-radius: 8px;">{% trans "Back to My Account" %}</a>
+            <a href="{% url 'orders:order_list' %}" class="btn btn-outline" style="font-size: 13px; padding: 8px 16px; border-radius: 8px;">{% trans "My Orders" %}</a>
+        </div>
+    </div>
+
+    <!-- Section Jump Pills -->
+    <nav aria-label="{% trans 'Account settings sections' %}" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;">
+        <a href="#section-profile" class="btn btn-outline" style="font-size: 13px; padding: 7px 14px; border-radius: 999px;">{% trans "My Profile" %}</a>
+        <a href="#section-security" class="btn btn-outline" style="font-size: 13px; padding: 7px 14px; border-radius: 999px;">{% trans "Security" %}</a>
+        <a href="#section-addresses" class="btn btn-outline" style="font-size: 13px; padding: 7px 14px; border-radius: 999px;">{% trans "My Addresses" %}</a>
+        <a href="#section-notifications" class="btn btn-outline" style="font-size: 13px; padding: 7px 14px; border-radius: 999px;">{% trans "Notifications" %}</a>
+        <a href="#section-appearance" class="btn btn-outline" style="font-size: 13px; padding: 7px 14px; border-radius: 999px;">{% trans "Appearance & Seasonal Experience" %}</a>
+        <a href="#section-privacy" class="btn btn-outline" style="font-size: 13px; padding: 7px 14px; border-radius: 999px;">{% trans "Privacy & Account" %}</a>
+    </nav>
+
+    <div style="display: grid; gap: 24px;">
+        <!-- 1. My Profile -->
+        <section id="section-profile" style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+            <h2 style="font-size: 17px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0 0 16px;">{% trans "My Profile" %}</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <input type="hidden" name="action" value="profile">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label for="{{ profile_form.first_name.id_for_label }}" class="form-label">{{ profile_form.first_name.label }} *</label>
+                        {{ profile_form.first_name }}
+                        {% for error in profile_form.first_name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ profile_form.last_name.id_for_label }}" class="form-label">{{ profile_form.last_name.label }} *</label>
+                        {{ profile_form.last_name }}
+                        {% for error in profile_form.last_name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ profile_form.email.id_for_label }}" class="form-label">{{ profile_form.email.label }} *</label>
+                        {{ profile_form.email }}
+                        {% for error in profile_form.email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ profile_form.phone.id_for_label }}" class="form-label">{{ profile_form.phone.label }}</label>
+                        {{ profile_form.phone }}
+                        {% for error in profile_form.phone.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+                <div style="margin-top: 16px;">
+                    <button type="submit" class="btn btn-primary btn-store-primary">{% trans "Save Profile" %}</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 2. Security -->
+        <section id="section-security" style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+            <h2 style="font-size: 17px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0 0 16px;">{% trans "Security & Password" %}</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <input type="hidden" name="action" value="password">
+                {% if password_form.non_field_errors %}
+                <div class="alert alert-error" style="margin-bottom: 12px;">
+                    {% for error in password_form.non_field_errors %}<p class="alert-message">{{ error }}</p>{% endfor %}
+                </div>
+                {% endif %}
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label for="{{ password_form.old_password.id_for_label }}" class="form-label">{{ password_form.old_password.label }} *</label>
+                        {{ password_form.old_password }}
+                        {% for error in password_form.old_password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ password_form.new_password1.id_for_label }}" class="form-label">{{ password_form.new_password1.label }} *</label>
+                        {{ password_form.new_password1 }}
+                        {% for error in password_form.new_password1.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ password_form.new_password2.id_for_label }}" class="form-label">{{ password_form.new_password2.label }} *</label>
+                        {{ password_form.new_password2 }}
+                        {% for error in password_form.new_password2.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+                <div style="margin-top: 16px;">
+                    <button type="submit" class="btn btn-primary btn-store-primary">{% trans "Update Password" %}</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. My Addresses -->
+        <section id="section-addresses" style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                <div>
+                    <h2 style="font-size: 17px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0;">{% trans "My Addresses" %}</h2>
+                    <p style="margin: 4px 0 0; font-size: 13px; color: var(--store-text-secondary, var(--heritage-slate));">{% trans "Saved delivery addresses validated for checkout." %}</p>
+                </div>
+                <a href="{% url 'accounts:address_create' %}" class="btn btn-primary btn-store-primary" style="font-size: 13px; padding: 8px 14px;">{% trans "Add New Address" %}</a>
+            </div>
+
+            {% if saved_addresses %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+                {% for addr in saved_addresses %}
+                <div style="border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+                            <strong style="color: var(--store-text, var(--heritage-navy));">{{ addr.first_name }} {{ addr.last_name }}</strong>
+                            {% if addr.is_default %}
+                            <span class="badge badge-success">{% trans "Default" %}</span>
+                            {% endif %}
+                        </div>
+                        <p style="margin: 0; font-size: 13px; color: var(--store-text-secondary, var(--heritage-slate));">
+                            {{ addr.street_address }}<br>
+                            {{ addr.city }}, {{ addr.state }} {{ addr.postal_code }}<br>
+                            {{ addr.country }}<br>
+                            {% trans "Phone:" %} {{ addr.phone }}
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="{% url 'accounts:address_edit' addr.pk %}" class="btn btn-outline btn-sm">{% trans "Edit" %}</a>
+                        {% if not addr.is_default %}
+                        <form method="post" action="{% url 'accounts:address_set_default' addr.pk %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline btn-sm">{% trans "Set Default" %}</button>
+                        </form>
+                        {% endif %}
+                        <form method="post" action="{% url 'accounts:address_delete' addr.pk %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline btn-sm" style="color: var(--color-error-600);">{% trans "Delete" %}</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="margin: 0; font-size: 14px; color: var(--store-text-secondary, var(--heritage-slate));">{% trans "No saved delivery addresses yet. Add one before checkout." %}</p>
+            {% endif %}
+        </section>
+
+        <!-- 4. Appearance & Experience -> Seasonal Experience -->
+        <section id="section-appearance" style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                <div>
+                    <h2 style="font-size: 17px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0;">{% trans "Appearance & Experience — Seasonal Experience" %}</h2>
+                    <p style="margin: 4px 0 0; font-size: 13px; color: var(--store-text-secondary, var(--heritage-slate));">
+                        {% trans "Currently active on your homepage:" %} <strong>{{ resolved_seasonal.emoji }} {{ resolved_seasonal.label }}</strong>
+                        ({% if resolved_seasonal.selection_mode == 'AUTO' %}{% trans "Automatic Indian Calendar" %}{% else %}{% trans "Manual Selection" %}{% endif %})
+                    </p>
+                </div>
+            </div>
+
+            <form method="post" novalidate id="seasonalSettingsForm">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="appearance">
+
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--store-border, var(--heritage-border));">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ appearance_form.animation_enabled }}
+                        <span class="text-sm font-semibold">{{ appearance_form.animation_enabled.label }}</span>
+                    </label>
+                    <div style="min-width: 240px;">
+                        <label for="{{ appearance_form.selection_mode.id_for_label }}" class="form-label" style="margin-bottom: 4px;">{{ appearance_form.selection_mode.label }}</label>
+                        {{ appearance_form.selection_mode }}
+                    </div>
+                    <div style="min-width: 240px;">
+                        <label for="{{ appearance_form.timezone.id_for_label }}" class="form-label" style="margin-bottom: 4px;">{{ appearance_form.timezone.label }}</label>
+                        {{ appearance_form.timezone }}
+                    </div>
+                </div>
+
+                <!-- Manual Mode Season Cards -->
+                <div id="manualSeasonCardsWrap" style="margin-bottom: 18px;">
+                    <div class="form-label" style="margin-bottom: 8px;">{% trans "Choose Season (Manual Mode)" %}</div>
+                    <div class="seasonal-cards-grid">
+                        {% for s in seasons_catalog %}
+                        <button type="button"
+                                class="seasonal-choice-card {% if account_settings.preferred_season == s.key %}is-selected{% endif %}"
+                                data-season="{{ s.key }}"
+                                data-effect="{{ s.effect }}"
+                                aria-pressed="{% if account_settings.preferred_season == s.key %}true{% else %}false{% endif %}">
+                            <span style="font-size: 20px;">{{ s.emoji }}</span>
+                            <span style="font-weight: 700; font-size: 13px;">{{ s.label }}</span>
+                            <span style="font-size: 11px; opacity: 0.75;">{{ s.tagline }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;">
+                    <div class="form-group">
+                        <label for="{{ appearance_form.preferred_season.id_for_label }}" class="form-label">{{ appearance_form.preferred_season.label }}</label>
+                        {{ appearance_form.preferred_season }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ appearance_form.preferred_effect.id_for_label }}" class="form-label">{{ appearance_form.preferred_effect.label }}</label>
+                        {{ appearance_form.preferred_effect }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ appearance_form.animation_intensity.id_for_label }}" class="form-label">{{ appearance_form.animation_intensity.label }}</label>
+                        {{ appearance_form.animation_intensity }}
+                    </div>
+                </div>
+
+                <!-- Live Preview Stage -->
+                <div class="seasonal-preview-stage" style="margin-top: 16px;">
+                    <canvas id="seasonalPreviewCanvas" class="seasonal-preview-canvas" aria-hidden="true"></canvas>
+                    <div class="seasonal-preview-label">
+                        <div style="font-size: 12px; opacity: 0.85;">{% trans "Live Seasonal Preview" %}</div>
+                        <div id="seasonalPreviewStatus" style="font-size: 14px; font-weight: 700; margin-top: 2px;">
+                            {{ resolved_seasonal.active_season }} • {{ resolved_seasonal.preferred_effect }} ({{ resolved_seasonal.animation_intensity }})
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                    <button type="button" id="previewSeasonalEffectBtn" class="btn btn-outline">{% trans "Preview Selected Effect" %}</button>
+                    <button type="submit" class="btn btn-primary btn-store-primary">{% trans "Save Settings" %}</button>
+                </div>
+            </form>
+
+            <form method="post" style="margin-top: 10px;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="appearance_reset">
+                <button type="submit" class="btn btn-outline btn-sm">{% trans "Reset to Default" %}</button>
+            </form>
+        </section>
+
+        <!-- 5. Notifications & 6. Privacy -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+            <section id="section-notifications" style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+                <h2 style="font-size: 17px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0 0 16px;">{% trans "Notifications" %}</h2>
+                <form method="post" novalidate style="display: flex; flex-direction: column; gap: 12px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="notifications">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ notification_form.notify_order_updates }}
+                        <span class="text-sm">{{ notification_form.notify_order_updates.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ notification_form.notify_promotions }}
+                        <span class="text-sm">{{ notification_form.notify_promotions.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ notification_form.notify_security_alerts }}
+                        <span class="text-sm">{{ notification_form.notify_security_alerts.label }}</span>
+                    </label>
+                    <div style="margin-top: 8px;">
+                        <button type="submit" class="btn btn-primary btn-store-primary">{% trans "Save Preferences" %}</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="section-privacy" style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+                <h2 style="font-size: 17px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0 0 16px;">{% trans "Privacy & Account" %}</h2>
+                <form method="post" novalidate style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--store-border, var(--heritage-border));">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="privacy">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ privacy_form.share_recommendations_activity }}
+                        <span class="text-sm">{{ privacy_form.share_recommendations_activity.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ privacy_form.marketing_consent }}
+                        <span class="text-sm">{{ privacy_form.marketing_consent.label }}</span>
+                    </label>
+                    <div style="margin-top: 8px;">
+                        <button type="submit" class="btn btn-outline">{% trans "Save Privacy Settings" %}</button>
+                    </div>
+                </form>
+
+                {% if account_settings.deletion_requested %}
+                <div class="alert alert-info">
+                    <p class="alert-message" style="margin: 0;">
+                        {% trans "Account deletion request submitted on" %} {{ account_settings.deletion_requested_at|date:"M d, Y H:i" }}.
+                        {% trans "Your historical order and payment records remain preserved." %}
+                    </p>
+                </div>
+                {% elif allow_deletion_requests %}
+                <h3 style="font-size: 15px; font-weight: 700; color: var(--color-error-600); margin: 0 0 8px;">{% trans "Request Account Deletion" %}</h3>
+                <p style="font-size: 13px; color: var(--store-text-secondary, var(--heritage-slate)); margin: 0 0 12px;">
+                    {% trans "Submitting a deletion request flags your account for review. Order and payment history required for business records is never immediately deleted." %}
+                </p>
+                <form method="post" novalidate style="display: flex; flex-direction: column; gap: 12px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="deletion_request">
+                    <div class="form-group">
+                        <label for="{{ deletion_form.current_password.id_for_label }}" class="form-label">{{ deletion_form.current_password.label }} *</label>
+                        {{ deletion_form.current_password }}
+                        {% for error in deletion_form.current_password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ deletion_form.deletion_reason.id_for_label }}" class="form-label">{{ deletion_form.deletion_reason.label }}</label>
+                        {{ deletion_form.deletion_reason }}
+                    </div>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ deletion_form.confirm_deletion }}
+                        <span class="text-xs">{{ deletion_form.confirm_deletion.label }}</span>
+                    </label>
+                    {% for error in deletion_form.confirm_deletion.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    <div>
+                        <button type="submit" class="btn btn-outline" style="color: var(--color-error-600); border-color: var(--color-error-300);">{% trans "Submit Deletion Request" %}</button>
+                    </div>
+                </form>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/seasonal-3d.js' %}?v=20261222_s1"></script>
+{% endblock %}

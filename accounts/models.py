@@ -138,3 +138,94 @@ class User(AbstractBaseUser, PermissionsMixin):
     def is_locked(self):
         """Check if account is locked."""
         return bool(self.locked_until and self.locked_until > timezone.now())
+
+
+class CustomerAccountSettings(models.Model):
+    """Per-user notification, privacy, deletion request, and seasonal 3D appearance preferences."""
+
+    class Season(models.TextChoices):
+        SPRING = 'SPRING', _('Spring')
+        SUMMER = 'SUMMER', _('Summer')
+        MONSOON = 'MONSOON', _('Monsoon')
+        AUTUMN = 'AUTUMN', _('Autumn')
+        WINTER = 'WINTER', _('Winter')
+        FESTIVE = 'FESTIVE', _('Festive Collection')
+
+    class AnimationEffect(models.TextChoices):
+        PETALS = 'PETALS', _('Floating Flower Petals')
+        SUNLIGHT = 'SUNLIGHT', _('Warm Sunlight & Glow')
+        RAINDROPS = 'RAINDROPS', _('Monsoon Raindrops & Ripples')
+        LEAVES = 'LEAVES', _('Falling Autumn Leaves')
+        SNOWFALL = 'SNOWFALL', _('Winter Snowfall & Frost')
+        FESTIVE_LIGHTS = 'FESTIVE_LIGHTS', _('Festive Sparkles & Lights')
+
+    class SelectionMode(models.TextChoices):
+        AUTO = 'AUTO', _('Automatic (By Date)')
+        MANUAL = 'MANUAL', _('Manual Selection')
+
+    class AnimationIntensity(models.TextChoices):
+        LOW = 'LOW', _('Low')
+        MEDIUM = 'MEDIUM', _('Medium')
+        HIGH = 'HIGH', _('High')
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='account_settings',
+        verbose_name=_('user'),
+    )
+    notify_order_updates = models.BooleanField(_('order status email updates'), default=True)
+    notify_promotions = models.BooleanField(_('promotional offers and updates'), default=False)
+    notify_security_alerts = models.BooleanField(_('security and sign-in alerts'), default=True)
+    share_recommendations_activity = models.BooleanField(
+        _('use browsing and order activity for personalized recommendations'),
+        default=True,
+    )
+    marketing_consent = models.BooleanField(_('marketing communication consent'), default=False)
+    deletion_requested = models.BooleanField(_('account deletion requested'), default=False)
+    deletion_requested_at = models.DateTimeField(_('deletion requested at'), null=True, blank=True)
+    deletion_reason = models.TextField(_('deletion request reason'), blank=True)
+    selection_mode = models.CharField(
+        _('season selection mode'),
+        max_length=10,
+        choices=SelectionMode.choices,
+        default=SelectionMode.AUTO,
+    )
+    preferred_season = models.CharField(
+        _('preferred season'),
+        max_length=20,
+        choices=Season.choices,
+        default=Season.WINTER,
+    )
+    preferred_effect = models.CharField(
+        _('preferred animation effect'),
+        max_length=24,
+        choices=AnimationEffect.choices,
+        default=AnimationEffect.SNOWFALL,
+    )
+    animation_enabled = models.BooleanField(_('enable seasonal animations'), default=True)
+    animation_intensity = models.CharField(
+        _('animation intensity'),
+        max_length=10,
+        choices=AnimationIntensity.choices,
+        default=AnimationIntensity.MEDIUM,
+    )
+    timezone = models.CharField(
+        _('seasonal timezone'),
+        max_length=64,
+        default='Asia/Kolkata',
+    )
+    created_at = models.DateTimeField(_('created at'), auto_now_add=False, null=True, blank=True)
+    updated_at = models.DateTimeField(_('updated at'), auto_now=True)
+
+    class Meta:
+        verbose_name = _('customer account settings')
+        verbose_name_plural = _('customer account settings')
+
+    def __str__(self):
+        return f'Account settings for {self.user.email}'
+
+    @classmethod
+    def get_for_user(cls, user):
+        obj, _created = cls.objects.get_or_create(user=user)
+        return obj

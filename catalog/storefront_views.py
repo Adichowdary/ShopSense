@@ -17,6 +17,57 @@ class StorefrontHomeView(TemplateView):
 
     template_name = 'storefront/home.html'
 
+    SEASONS_CATALOG = [
+        {
+            'key': 'SPRING',
+            'label': _('Spring'),
+            'effect': 'PETALS',
+            'icon': 'flower-2',
+            'tagline': _('Spring Blossom Edit'),
+            'headline': _('Fresh Botanicals, Pastels & Spring Craftsmanship'),
+        },
+        {
+            'key': 'SUMMER',
+            'label': _('Summer'),
+            'effect': 'SUNLIGHT',
+            'icon': 'sun',
+            'tagline': _('Golden Summer Edit'),
+            'headline': _('Sun-Drenched Linen, Breathable Weaves & Outdoor Living'),
+        },
+        {
+            'key': 'MONSOON',
+            'label': _('Monsoon'),
+            'effect': 'RAINDROPS',
+            'icon': 'cloud-rain',
+            'tagline': _('Monsoon Sanctuary Edit'),
+            'headline': _('Cozy Aromas, Weatherproof Essentials & Warm Brews'),
+        },
+        {
+            'key': 'AUTUMN',
+            'label': _('Autumn'),
+            'effect': 'LEAVES',
+            'icon': 'leaf',
+            'tagline': _('Autumn Harvest Edit'),
+            'headline': _('Earthy Terracotta, Handwoven Textures & Warm Accents'),
+        },
+        {
+            'key': 'WINTER',
+            'label': _('Winter'),
+            'effect': 'SNOWFALL',
+            'icon': 'snowflake',
+            'tagline': _('Autumn / Winter Curated Edit'),
+            'headline': _('Refined Aesthetics for Fashion, Living & Home'),
+        },
+        {
+            'key': 'FESTIVE',
+            'label': _('Festive Collection'),
+            'effect': 'FESTIVE_LIGHTS',
+            'icon': 'sparkles',
+            'tagline': _('Festive Celebration Edit'),
+            'headline': _('Illuminated Heritage Brass, Silks & Gifting Collections'),
+        },
+    ]
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         active_products = (
@@ -25,8 +76,13 @@ class StorefrontHomeView(TemplateView):
             .prefetch_related('images')
         )
 
+        from accounts.seasonal_service import resolve_customer_seasonal_experience
+
+        seasonal_prefs = resolve_customer_seasonal_experience(self.request.user)
+
         context.update({
             'page_title': _('ShopSense - Discover, Shop & Save Online'),
+            'seasonal_prefs': seasonal_prefs,
             'categories': (
                 Category.objects.filter(is_active=True)
                 .annotate(

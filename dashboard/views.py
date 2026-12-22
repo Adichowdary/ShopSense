@@ -124,14 +124,41 @@ class AdminDashboardView(LoginRequiredMixin, AdminRequiredMixin, TemplateView):
 
 
 class AdminSettingsView(LoginRequiredMixin, AdminRequiredMixin, TemplateView):
-    """Admin settings view."""
+    """Admin settings view with persistent marketplace, store, customer, and notification settings."""
 
     template_name = 'dashboard/settings.html'
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['page_title'] = _('Settings')
-        return context
+    def _build_context(self, form=None, site_settings=None):
+        from .forms import SiteSettingsForm
+        from .models import SiteSettings
+
+        site_settings = site_settings or SiteSettings.get_solo()
+        form = form or SiteSettingsForm(instance=site_settings)
+        return {
+            'page_title': _('Settings'),
+            'site_settings': site_settings,
+            'form': form,
+        }
+
+    def get(self, request, *args, **kwargs):
+        return self.render_to_response(self._build_context())
+
+    def post(self, request, *args, **kwargs):
+        from django.contrib import messages
+        from django.shortcuts import redirect
+        from .forms import SiteSettingsForm
+        from .models import SiteSettings
+
+        site_settings = SiteSettings.get_solo()
+        form = SiteSettingsForm(request.POST, request.FILES, instance=site_settings)
+        if form.is_valid():
+            saved = form.save(commit=False)
+            saved.updated_by = request.user
+            saved.save()
+            messages.success(request, _('Admin settings saved successfully.'))
+            return redirect('dashboard:admin_settings')
+        messages.error(request, _('Please correct the errors below before saving settings.'))
+        return self.render_to_response(self._build_context(form=form, site_settings=site_settings))
 
 
 class AdminReportsView(LoginRequiredMixin, AdminRequiredMixin, TemplateView):

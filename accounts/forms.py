@@ -265,3 +265,174 @@ class ProfileUpdateForm(forms.ModelForm):
                 'placeholder': 'Phone number',
             }),
         }
+
+
+class CustomerProfileSettingsForm(forms.ModelForm):
+    """Customer profile settings form supporting verified email and phone updates."""
+
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email', 'phone']
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-input', 'placeholder': _('First name')}),
+            'last_name': forms.TextInput(attrs={'class': 'form-input', 'placeholder': _('Last name')}),
+            'email': forms.EmailInput(attrs={'class': 'form-input', 'placeholder': _('Email address')}),
+            'phone': forms.TextInput(attrs={'class': 'form-input', 'placeholder': _('Phone number')}),
+        }
+
+    def clean_email(self):
+        email = (self.cleaned_data.get('email') or '').strip().lower()
+        if not email:
+            raise forms.ValidationError(_('Email address is required.'))
+        qs = User.objects.filter(email__iexact=email)
+        if self.instance and self.instance.pk:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise forms.ValidationError(_('This email address is already registered to another account.'))
+        return email
+
+
+class CustomerNotificationSettingsForm(forms.ModelForm):
+    """Form for customer email and order notification preferences."""
+
+    class Meta:
+        from .models import CustomerAccountSettings
+
+        model = CustomerAccountSettings
+        fields = ['notify_order_updates', 'notify_promotions', 'notify_security_alerts']
+        widgets = {
+            'notify_order_updates': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+            'notify_promotions': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+            'notify_security_alerts': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+        }
+
+
+class CustomerPrivacySettingsForm(forms.ModelForm):
+    """Form for customer privacy and personalization preferences."""
+
+    class Meta:
+        from .models import CustomerAccountSettings
+
+        model = CustomerAccountSettings
+        fields = ['share_recommendations_activity', 'marketing_consent']
+        widgets = {
+            'share_recommendations_activity': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+            'marketing_consent': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+        }
+
+
+class CustomerAppearanceSettingsForm(forms.ModelForm):
+    """Form for customer 3D seasonal homepage experience and animation preferences."""
+
+    TIMEZONE_CHOICES = [
+        ('Asia/Kolkata', 'Asia/Kolkata (IST - India)'),
+        ('UTC', 'UTC'),
+        ('Asia/Dubai', 'Asia/Dubai (GST)'),
+        ('Europe/London', 'Europe/London'),
+        ('America/New_York', 'America/New_York'),
+    ]
+
+    timezone = forms.ChoiceField(
+        label=_('Timezone (Automatic Season Calendar)'),
+        choices=TIMEZONE_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-select'}),
+    )
+
+    class Meta:
+        from .models import CustomerAccountSettings
+
+        model = CustomerAccountSettings
+        fields = [
+            'selection_mode',
+            'animation_enabled',
+            'preferred_season',
+            'preferred_effect',
+            'animation_intensity',
+            'timezone',
+        ]
+        widgets = {
+            'selection_mode': forms.Select(attrs={'class': 'form-select'}),
+            'animation_enabled': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+            'preferred_season': forms.Select(attrs={'class': 'form-select'}),
+            'preferred_effect': forms.Select(attrs={'class': 'form-select'}),
+            'animation_intensity': forms.Select(attrs={'class': 'form-select'}),
+        }
+
+
+class AccountDeletionRequestForm(forms.Form):
+    """Confirmation form for submitting an account deletion request without purging order history."""
+
+    current_password = forms.CharField(
+        label=_('Current Password'),
+        strip=False,
+        widget=forms.PasswordInput(attrs={'class': 'form-input', 'autocomplete': 'current-password'}),
+    )
+    deletion_reason = forms.CharField(
+        label=_('Reason (optional)'),
+        required=False,
+        widget=forms.Textarea(attrs={'class': 'form-textarea', 'rows': 2, 'placeholder': _('Optional reason for leaving...')}),
+    )
+    confirm_deletion = forms.BooleanField(
+        label=_('I understand that my account deletion request will be reviewed and historical order/payment records will be retained for compliance.'),
+        required=True,
+        widget=forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_current_password(self):
+        password = self.cleaned_data.get('current_password') or ''
+        if not self.user.check_password(password):
+            raise forms.ValidationError(_('Your current password was entered incorrectly.'))
+        return password
+
+
+class CustomerAddressForm(forms.ModelForm):
+    """Saved delivery address form preserving ShopSense checkout address validation."""
+
+    class Meta:
+        from orders.models import Address
+
+        model = Address
+        fields = [
+            'first_name',
+            'last_name',
+            'phone',
+            'street_address',
+            'city',
+            'state',
+            'postal_code',
+            'country',
+            'is_default',
+        ]
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-input'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-input'}),
+            'phone': forms.TextInput(attrs={'class': 'form-input'}),
+            'street_address': forms.Textarea(attrs={'class': 'form-textarea', 'rows': 2}),
+            'city': forms.TextInput(attrs={'class': 'form-input'}),
+            'state': forms.TextInput(attrs={'class': 'form-input'}),
+            'postal_code': forms.TextInput(attrs={'class': 'form-input'}),
+            'country': forms.TextInput(attrs={'class': 'form-input'}),
+            'is_default': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
+        }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        from orders.views import validate_shipping_address_data
+
+        errors = validate_shipping_address_data(
+            first_name=(cleaned_data.get('first_name') or '').strip(),
+            last_name=(cleaned_data.get('last_name') or '').strip(),
+            phone=(cleaned_data.get('phone') or '').strip(),
+            street_address=(cleaned_data.get('street_address') or '').strip(),
+            city=(cleaned_data.get('city') or '').strip(),
+            state=(cleaned_data.get('state') or '').strip(),
+            postal_code=(cleaned_data.get('postal_code') or '').strip(),
+            country=(cleaned_data.get('country') or '').strip(),
+        )
+        for msg in errors:
+            self.add_error(None, msg)
+        return cleaned_data

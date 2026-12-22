@@ -4,22 +4,41 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/hero-3d.css' %}?v=20261129_3d1">
 <link rel="stylesheet" href="{% static 'css/snowstorm.css' %}?v=20261129_snow1">
+<link rel="stylesheet" href="{% static 'css/seasonal-3d.css' %}?v=20261222_s1">
 {% endblock %}
 
 {% block storefront_content %}
-<canvas id="shopsenseSnowCanvas" class="shopsense-snow-canvas" aria-hidden="true"></canvas>
-<!-- Autumn / Winter Curated Edit: Premium 3D Hero -->
-<section class="hero-3d-section" id="hero3dSection" aria-label="{% trans 'Autumn / Winter Curated Edit' %}">
+<canvas id="shopsenseSnowCanvas" class="shopsense-seasonal-canvas" aria-hidden="true"></canvas>
+
+<div id="seasonalExperienceRoot"
+     data-mode="{{ seasonal_prefs.selection_mode|default:'AUTO' }}"
+     data-season="{{ seasonal_prefs.active_season|default:'WINTER' }}"
+     data-effect="{{ seasonal_prefs.preferred_effect|default:'SNOWFALL' }}"
+     data-enabled="{% if seasonal_prefs.animation_enabled %}true{% else %}false{% endif %}"
+     data-intensity="{{ seasonal_prefs.animation_intensity|default:'MEDIUM' }}">
+
+<!-- Seasonal Curated Edit: Premium 3D Hero -->
+<section class="hero-3d-section" id="hero3dSection" data-season="{{ seasonal_prefs.active_season|default:'WINTER' }}" aria-label="{% trans 'Seasonal Curated Edit' %}">
     <div class="hero-3d-backdrop-layer" aria-hidden="true"></div>
     <div class="hero-3d-grid">
         <!-- Left Column: Editorial Copy & CTAs -->
         <div class="hero-3d-copy">
-            <span class="hero-3d-label">
-                <span class="hero-3d-label-dot" aria-hidden="true"></span>
-                {% trans "Autumn / Winter Curated Edit" %}
-            </span>
-            <h1 class="hero-3d-title">
-                {% trans "Refined Aesthetics for Fashion, Living & Home" %}
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span class="hero-3d-label">
+                    <span class="hero-3d-label-dot" aria-hidden="true"></span>
+                    <span id="heroSeasonalTagline">{{ seasonal_prefs.tagline|default:"Winter Curated Edit" }}</span>
+                </span>
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:customer_settings' %}#section-appearance"
+                   class="hero-seasonal-pill"
+                   title="{% trans 'Customize seasonal experience in Account Settings' %}">
+                    <span>{{ seasonal_prefs.emoji }} {{ seasonal_prefs.label }} · {% if seasonal_prefs.selection_mode == 'AUTO' %}{% trans "Auto" %}{% else %}{% trans "Manual" %}{% endif %}</span>
+                    <i data-lucide="sliders-horizontal" style="width: 12px; height: 12px;" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+            </div>
+            <h1 class="hero-3d-title" id="heroSeasonalTitle">
+                {{ seasonal_prefs.headline|default:"Refined Aesthetics for Fashion, Living & Home" }}
             </h1>
             <p class="hero-3d-desc">
                 {% trans "Explore 300 verified marketplace pieces across 30 authentic makers. Minimalist craftsmanship, sustainable materials, and complimentary express delivery." %}
@@ -141,9 +160,10 @@
     %}
     {% endif %}
 </section>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/hero-3d.js' %}?v=20261129_snow1"></script>
-<script src="{% static 'js/snowstorm.js' %}?v=20261129_snow1"></script>
+<script src="{% static 'js/seasonal-3d.js' %}?v=20261222_s1"></script>
 {% endblock %}

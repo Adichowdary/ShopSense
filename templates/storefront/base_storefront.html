@@ -53,6 +53,10 @@
                 <span class="nav-action-sub">{% trans "Hello" %}, {{ user.first_name|default:user.get_full_name|default:user.get_username|default:user.email }}</span>
                 <span class="nav-action-main">{% trans "My Account" %}</span>
             </a>
+            <a href="{% url 'accounts:customer_settings' %}" class="nav-action-link" aria-label="{% trans 'Account Settings' %}">
+                <span class="nav-action-sub">{% trans "Account" %}</span>
+                <span class="nav-action-main">{% trans "Settings" %}</span>
+            </a>
             <a href="{% url 'orders:order_list' %}" class="nav-action-link" aria-label="{% trans 'Your Orders' %}">
                 <span class="nav-action-sub">{% trans "Returns" %}</span>
                 <span class="nav-action-main">& {% trans "Orders" %}</span>

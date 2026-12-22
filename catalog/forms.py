@@ -163,7 +163,14 @@ class ProductForm(forms.ModelForm):
         self.user = user
 
         # Active categories only
-        self.fields['category'].queryset = Category.objects.filter(is_active=True)
+        # Keep active categories, plus the existing product's category if it was deactivated
+        if self.instance and self.instance.pk and self.instance.category_id:
+            from django.db.models import Q
+            self.fields['category'].queryset = Category.objects.filter(
+                Q(is_active=True) | Q(pk=self.instance.category_id)
+            )
+        else:
+            self.fields['category'].queryset = Category.objects.filter(is_active=True)
         self.fields['category'].empty_label = _('Select a category...')
         self.fields['slug'].required = False
 
@@ -298,7 +305,7 @@ class ProductImageForm(forms.ModelForm):
 
 
 class CategoryForm(forms.ModelForm):
-    """Form for managing category hierarchy with circular reference validation."""
+    """Form for managing category hierarchy with slug, image, duplicate, and cycle validation."""
 
     class Meta:
         model = Category
@@ -313,19 +320,67 @@ class CategoryForm(forms.ModelForm):
         ]
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-input', 'placeholder': _('Category Name')}),
-            'slug': forms.TextInput(attrs={'class': 'form-input', 'placeholder': _('category-slug')}),
+            'slug': forms.TextInput(attrs={'class': 'form-input', 'placeholder': _('Auto-generated if left blank')}),
             'parent': forms.Select(attrs={'class': 'form-select'}),
-            'description': forms.Textarea(attrs={'class': 'form-textarea', 'rows': 3}),
+            'description': forms.Textarea(attrs={'class': 'form-textarea', 'rows': 3, 'placeholder': _('Describe what products belong in this category...')}),
+            'image': forms.ClearableFileInput(attrs={'class': 'form-input', 'accept': 'image/jpeg,image/png,image/webp,image/gif'}),
             'is_active': forms.CheckboxInput(attrs={'class': 'form-checkbox'}),
             'sort_order': forms.NumberInput(attrs={'class': 'form-input', 'min': '0'}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['slug'].required = False
+        self.fields['parent'].empty_label = _('None (Top-level category)')
         if self.instance and self.instance.pk:
             # Prevent picking self or descendants in dropdown
             descendant_ids = [d.pk for d in self.instance.get_descendants(include_self=True)]
             self.fields['parent'].queryset = Category.objects.exclude(pk__in=descendant_ids)
+
+    def clean_name(self):
+        name = (self.cleaned_data.get('name') or '').strip()
+        if not name:
+            raise forms.ValidationError(_('Category name is required.'))
+        qs = Category.objects.filter(name__iexact=name)
+        if self.instance and self.instance.pk:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise forms.ValidationError(_('A category with this name already exists.'))
+        return name
+
+    def clean_slug(self):
+        from django.utils.text import slugify
+        raw_slug = (self.cleaned_data.get('slug') or '').strip()
+        name = (self.data.get('name') or '').strip()
+        slug = slugify(raw_slug or name)
+        if not slug:
+            raise forms.ValidationError(_('A valid slug could not be generated. Please enter a slug.'))
+        qs = Category.objects.filter(slug__iexact=slug)
+        if self.instance and self.instance.pk:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise forms.ValidationError(_('A category with this slug already exists.'))
+        return slug
+
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        if not image or not hasattr(image, 'size'):
+            return image
+        if image.size > MAX_IMAGE_SIZE_BYTES:
+            raise forms.ValidationError(
+                _('Category image must be %(max_mb)s MB or smaller.') % {'max_mb': MAX_IMAGE_SIZE_MB}
+            )
+        ext = image.name.rsplit('.', 1)[-1].lower() if '.' in image.name else ''
+        if ext not in ALLOWED_IMAGE_EXTENSIONS:
+            raise forms.ValidationError(
+                _('Unsupported image format. Allowed formats: %(exts)s.') % {
+                    'exts': ', '.join(sorted(ALLOWED_IMAGE_EXTENSIONS))
+                }
+            )
+        content_type = getattr(image, 'content_type', '')
+        if content_type and not content_type.startswith('image/'):
+            raise forms.ValidationError(_('Uploaded file must be a valid image.'))
+        return image
 
     def clean(self):
         cleaned_data = super().clean()

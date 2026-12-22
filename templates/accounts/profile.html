@@ -23,6 +23,10 @@
                 <i data-lucide="edit" style="width: 15px; height: 15px; margin-right: 6px;"></i>
                 {% trans "Edit Profile" %}
             </a>
+            <a href="{% url 'accounts:customer_settings' %}" class="btn btn-outline" style="font-size: 13px; padding: 8px 16px; border-radius: 8px;">
+                <i data-lucide="settings" style="width: 15px; height: 15px; margin-right: 6px;"></i>
+                {% trans "Settings" %}
+            </a>
             <a href="{% url 'accounts:password_change' %}" class="btn btn-outline" style="font-size: 13px; padding: 8px 16px; border-radius: 8px;">
                 <i data-lucide="key" style="width: 15px; height: 15px; margin-right: 6px;"></i>
                 {% trans "Change Password" %}

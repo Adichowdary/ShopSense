@@ -2,21 +2,287 @@
 {% load static i18n %}
 
 {% block page_content %}
-<div class="data-table-card">
-    <div class="card-header">
-        <h2 class="card-title">{% trans "Settings" %}</h2>
-    </div>
-    <div class="card-body">
-        <div class="alert alert-info">
-            <svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <div class="alert-content">
-                <p class="alert-message">{% trans "Settings page is under development. Configuration options will be available here soon." %}</p>
-            </div>
+<form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div class="alert alert-error" style="margin-bottom: var(--space-5);">
+        <div class="alert-content">
+            {% for error in form.non_field_errors %}
+            <p class="alert-message">{{ error }}</p>
+            {% endfor %}
         </div>
     </div>
-</div>
+    {% endif %}
+
+    <div class="grid gap-6" style="display: grid; gap: var(--space-6);">
+        <!-- 1. General Settings -->
+        <div class="data-table-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">{% trans "General Settings" %}</h2>
+                    <p class="text-xs text-muted" style="margin: 4px 0 0;">{% trans "Storefront identity, contact information, and brand logo." %}</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4);">
+                    <div class="form-group">
+                        <label for="{{ form.store_name.id_for_label }}" class="form-label">{{ form.store_name.label }} *</label>
+                        {{ form.store_name }}
+                        {% for error in form.store_name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.contact_email.id_for_label }}" class="form-label">{{ form.contact_email.label }}</label>
+                        {{ form.contact_email }}
+                        {% for error in form.contact_email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.contact_phone.id_for_label }}" class="form-label">{{ form.contact_phone.label }}</label>
+                        {{ form.contact_phone }}
+                        {% for error in form.contact_phone.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.store_logo.id_for_label }}" class="form-label">{{ form.store_logo.label }}</label>
+                        {% if site_settings.store_logo %}
+                        <div style="margin-bottom: var(--space-2);">
+                            <img src="{{ site_settings.store_logo.url }}" alt="{{ site_settings.store_name }}" style="height: 44px; border-radius: var(--radius-md); border: 1px solid var(--color-border-primary);">
+                        </div>
+                        {% endif %}
+                        {{ form.store_logo }}
+                        {% for error in form.store_logo.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: var(--space-4);">
+                    <label for="{{ form.store_description.id_for_label }}" class="form-label">{{ form.store_description.label }}</label>
+                    {{ form.store_description }}
+                    {% for error in form.store_description.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Store Settings -->
+        <div class="data-table-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">{% trans "Store, Order & Inventory Settings" %}</h2>
+                    <p class="text-xs text-muted" style="margin: 4px 0 0;">{% trans "Currency, tax, shipping thresholds, order lifecycle, and inventory defaults." %}</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
+                    <div class="form-group">
+                        <label for="{{ form.default_currency.id_for_label }}" class="form-label">{{ form.default_currency.label }}</label>
+                        {{ form.default_currency }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.tax_rate_percent.id_for_label }}" class="form-label">{{ form.tax_rate_percent.label }}</label>
+                        {{ form.tax_rate_percent }}
+                        {% for error in form.tax_rate_percent.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.shipping_flat_rate.id_for_label }}" class="form-label">{{ form.shipping_flat_rate.label }}</label>
+                        {{ form.shipping_flat_rate }}
+                        {% for error in form.shipping_flat_rate.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.free_shipping_threshold.id_for_label }}" class="form-label">{{ form.free_shipping_threshold.label }}</label>
+                        {{ form.free_shipping_threshold }}
+                        {% for error in form.free_shipping_threshold.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.low_stock_threshold.id_for_label }}" class="form-label">{{ form.low_stock_threshold.label }}</label>
+                        {{ form.low_stock_threshold }}
+                        {% for error in form.low_stock_threshold.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); margin-top: var(--space-4);">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.auto_confirm_orders }}
+                        <span class="text-sm">{{ form.auto_confirm_orders.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.allow_order_cancellation }}
+                        <span class="text-sm">{{ form.allow_order_cancellation.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.allow_backorders }}
+                        <span class="text-sm">{{ form.allow_backorders.label }}</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Customer & Notification Settings -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-6);">
+            <div class="data-table-card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">{% trans "Customer Settings" %}</h2>
+                        <p class="text-xs text-muted" style="margin: 4px 0 0;">{% trans "Registration and checkout account policies." %}</p>
+                    </div>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.allow_customer_registration }}
+                        <span class="text-sm">{{ form.allow_customer_registration.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.require_delivery_address_checkout }}
+                        <span class="text-sm">{{ form.require_delivery_address_checkout.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.allow_account_deletion_requests }}
+                        <span class="text-sm">{{ form.allow_account_deletion_requests.label }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="data-table-card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">{% trans "Notification Settings" %}</h2>
+                        <p class="text-xs text-muted" style="margin: 4px 0 0;">{% trans "Order and low-stock alert delivery controls." %}</p>
+                    </div>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.enable_email_notifications }}
+                        <span class="text-sm">{{ form.enable_email_notifications.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.notify_admin_new_order }}
+                        <span class="text-sm">{{ form.notify_admin_new_order.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.notify_vendor_new_order }}
+                        <span class="text-sm">{{ form.notify_vendor_new_order.label }}</span>
+                    </label>
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.notify_low_stock_alerts }}
+                        <span class="text-sm">{{ form.notify_low_stock_alerts.label }}</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Seasonal Calendar Configuration -->
+        <div class="data-table-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">{% trans "Seasonal Experience & Indian Calendar (IST)" %}</h2>
+                    <p class="text-xs text-muted" style="margin: 4px 0 0;">{% trans "Configure global seasonal experience availability, defaults, and approximate MM-DD calendar periods." %}</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div style="margin-bottom: var(--space-4);">
+                    <label class="flex items-center gap-2" style="cursor: pointer;">
+                        {{ form.seasonal_experience_enabled }}
+                        <span class="text-sm font-semibold">{{ form.seasonal_experience_enabled.label }}</span>
+                    </label>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4);">
+                    <div class="form-group">
+                        <label for="{{ form.default_season.id_for_label }}" class="form-label">{{ form.default_season.label }}</label>
+                        {{ form.default_season }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.default_animation_effect.id_for_label }}" class="form-label">{{ form.default_animation_effect.label }}</label>
+                        {{ form.default_animation_effect }}
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
+                    <div class="form-group">
+                        <label for="{{ form.spring_start.id_for_label }}" class="form-label">{{ form.spring_start.label }}</label>
+                        {{ form.spring_start }}
+                        {% for error in form.spring_start.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.spring_end.id_for_label }}" class="form-label">{{ form.spring_end.label }}</label>
+                        {{ form.spring_end }}
+                        {% for error in form.spring_end.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.summer_start.id_for_label }}" class="form-label">{{ form.summer_start.label }}</label>
+                        {{ form.summer_start }}
+                        {% for error in form.summer_start.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.summer_end.id_for_label }}" class="form-label">{{ form.summer_end.label }}</label>
+                        {{ form.summer_end }}
+                        {% for error in form.summer_end.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.monsoon_start.id_for_label }}" class="form-label">{{ form.monsoon_start.label }}</label>
+                        {{ form.monsoon_start }}
+                        {% for error in form.monsoon_start.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.monsoon_end.id_for_label }}" class="form-label">{{ form.monsoon_end.label }}</label>
+                        {{ form.monsoon_end }}
+                        {% for error in form.monsoon_end.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.autumn_start.id_for_label }}" class="form-label">{{ form.autumn_start.label }}</label>
+                        {{ form.autumn_start }}
+                        {% for error in form.autumn_start.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.autumn_end.id_for_label }}" class="form-label">{{ form.autumn_end.label }}</label>
+                        {{ form.autumn_end }}
+                        {% for error in form.autumn_end.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.winter_start.id_for_label }}" class="form-label">{{ form.winter_start.label }}</label>
+                        {{ form.winter_start }}
+                        {% for error in form.winter_start.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.winter_end.id_for_label }}" class="form-label">{{ form.winter_end.label }}</label>
+                        {{ form.winter_end }}
+                        {% for error in form.winter_end.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Admin Account Settings -->
+        <div class="data-table-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">{% trans "Admin Account & Security" %}</h2>
+                    <p class="text-xs text-muted" style="margin: 4px 0 0;">{% trans "Manage your administrator credentials. Environment secrets and gateway keys are intentionally hidden." %}</p>
+                </div>
+                <div class="card-actions flex-wrap">
+                    <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline btn-sm">{% trans "Edit Admin Profile" %}</a>
+                    <a href="{% url 'accounts:password_change' %}" class="btn btn-outline btn-sm">{% trans "Change Password" %}</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
+                    <div>
+                        <div class="text-xs text-muted">{% trans "Signed-in Administrator" %}</div>
+                        <div class="text-sm font-semibold" style="margin-top: 4px;">{{ request.user.get_full_name|default:request.user.email }}</div>
+                        <div class="text-xs text-muted">{{ request.user.email }}</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-muted">{% trans "Security Posture" %}</div>
+                        <div class="flex flex-wrap gap-2" style="margin-top: 6px;">
+                            <span class="badge badge-success">{% trans "CSRF Protected" %}</span>
+                            <span class="badge badge-success">{% trans "Brute-Force Lockout" %}</span>
+                            <span class="badge badge-neutral">{% trans "Secrets Isolated" %}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-muted">{% trans "Last Updated" %}</div>
+                        <div class="text-sm" style="margin-top: 4px;">{{ site_settings.updated_at|date:"M d, Y H:i" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3">
+            <button type="submit" class="btn btn-primary">{% trans "Save Settings" %}</button>
+        </div>
+    </div>
+</form>
 {% endblock %}

@@ -69,13 +69,14 @@
                         <span class="nav-text">{% trans "Products" %}</span>
                     </a>
                 </li>
+                {% if user.can_access_admin_dashboard %}
                 <li class="nav-item">
-                    <a href="#" class="nav-link disabled" aria-disabled="true">
+                    <a href="{% url 'dashboard:category_list' %}" class="nav-link {% if 'category' in request.resolver_match.url_name %}active{% endif %}">
                         <i data-lucide="tag" class="nav-icon" aria-hidden="true"></i>
                         <span class="nav-text">{% trans "Categories" %}</span>
-                        <i data-lucide="lock" class="nav-icon" style="margin-left: auto; width: 14px; height: 14px;" aria-hidden="true"></i>
                     </a>
                 </li>
+                {% endif %}
             </ul>
         </div>
 

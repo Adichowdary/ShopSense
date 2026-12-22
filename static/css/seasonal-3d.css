@@ -1,0 +1,463 @@
+/* ==========================================================================
+   ShopSense – Premium 3D Seasonal Experience & Left-Side Season Navigation
+   ========================================================================== */
+
+.shopsense-seasonal-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 35;
+}
+
+/* Non-intrusive Hero Seasonal Pill */
+.hero-seasonal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--store-text, #1E293B);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.14));
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-seasonal-pill:hover {
+    transform: translateY(-1px);
+    border-color: var(--season-accent, #2563EB);
+}
+
+[data-theme="dark"] .hero-seasonal-pill {
+    background: rgba(17, 24, 39, 0.75);
+    color: #F8FAFC;
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Settings Manual Season Selection Cards */
+.seasonal-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.seasonal-choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.14));
+    background: transparent;
+    color: var(--store-text, #1E293B);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.seasonal-choice-card:hover {
+    transform: translateY(-2px);
+    border-color: #2563EB;
+}
+
+.seasonal-choice-card.is-selected {
+    border-color: #2563EB;
+    background: rgba(37, 99, 235, 0.09);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+}
+
+[data-theme="dark"] .seasonal-choice-card {
+    color: #F8FAFC;
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+.seasonal-home-shell {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+}
+
+.seasonal-home-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Left-Side Vertical Season Dock */
+.seasonal-nav-dock {
+    position: sticky;
+    top: 84px;
+    width: 210px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.12));
+    border-radius: 16px;
+    padding: 14px 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    z-index: 20;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+[data-theme="dark"] .seasonal-nav-dock {
+    background: rgba(17, 24, 39, 0.82);
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.seasonal-dock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--store-border, rgba(32, 44, 56, 0.1));
+}
+
+.seasonal-dock-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--store-text-secondary, #475569);
+}
+
+.seasonal-dock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.seasonal-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--store-text, #1E293B);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seasonal-nav-btn:hover {
+    transform: translateX(3px) perspective(600px) translateZ(4px);
+    background: rgba(37, 99, 235, 0.07);
+}
+
+.seasonal-nav-btn:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+}
+
+.seasonal-nav-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(148, 163, 184, 0.14);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.seasonal-nav-btn.is-active {
+    background: var(--season-accent-soft, rgba(37, 99, 235, 0.12));
+    border-color: var(--season-accent, #2563EB);
+    color: var(--season-text-active, #0F172A);
+    box-shadow: 0 4px 14px var(--season-glow, rgba(37, 99, 235, 0.18));
+}
+
+[data-theme="dark"] .seasonal-nav-btn.is-active {
+    color: #F8FAFC;
+}
+
+.seasonal-nav-btn.is-active .seasonal-nav-icon {
+    background: var(--season-accent, #2563EB);
+    color: #FFFFFF;
+    transform: scale(1.06);
+}
+
+.seasonal-dock-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--store-border, rgba(32, 44, 56, 0.1));
+}
+
+.seasonal-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.14));
+    background: transparent;
+    color: var(--store-text, #1E293B);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.seasonal-toggle-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #10B981;
+    color: #FFFFFF;
+}
+
+.seasonal-toggle-pill.is-off {
+    background: #64748B;
+}
+
+.seasonal-customize-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #2563EB;
+    background: rgba(37, 99, 235, 0.08);
+    transition: background-color 0.2s ease;
+}
+
+.seasonal-customize-link:hover {
+    background: rgba(37, 99, 235, 0.15);
+}
+
+/* Season-Specific Palettes & Hero Atmosphere Transitions */
+.hero-3d-section {
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+[data-season="SPRING"] {
+    --season-accent: #EC4899;
+    --season-accent-soft: rgba(236, 72, 153, 0.12);
+    --season-glow: rgba(16, 185, 129, 0.2);
+}
+
+[data-season="SUMMER"] {
+    --season-accent: #F59E0B;
+    --season-accent-soft: rgba(245, 158, 11, 0.14);
+    --season-glow: rgba(245, 158, 11, 0.24);
+}
+
+[data-season="MONSOON"] {
+    --season-accent: #0284C7;
+    --season-accent-soft: rgba(2, 132, 199, 0.13);
+    --season-glow: rgba(56, 189, 248, 0.22);
+}
+
+[data-season="AUTUMN"] {
+    --season-accent: #EA580C;
+    --season-accent-soft: rgba(234, 88, 12, 0.14);
+    --season-glow: rgba(234, 88, 12, 0.22);
+}
+
+[data-season="WINTER"] {
+    --season-accent: #3B82F6;
+    --season-accent-soft: rgba(59, 130, 246, 0.12);
+    --season-glow: rgba(147, 197, 253, 0.25);
+}
+
+[data-season="FESTIVE"] {
+    --season-accent: #D97706;
+    --season-accent-soft: rgba(217, 119, 6, 0.14);
+    --season-glow: rgba(251, 191, 36, 0.26);
+}
+
+/* Season-aware Hero Accent Tint */
+.hero-3d-section[data-season="SPRING"] .hero-3d-backdrop-layer {
+    background: radial-gradient(circle at 20% 30%, rgba(236, 72, 153, 0.24), transparent 55%),
+                radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.22), transparent 55%);
+}
+
+.hero-3d-section[data-season="SUMMER"] .hero-3d-backdrop-layer {
+    background: radial-gradient(circle at 78% 22%, rgba(251, 191, 36, 0.32), transparent 52%),
+                radial-gradient(circle at 18% 80%, rgba(245, 158, 11, 0.2), transparent 55%);
+}
+
+.hero-3d-section[data-season="MONSOON"] .hero-3d-backdrop-layer {
+    background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.24), transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(71, 85, 105, 0.28), transparent 55%);
+}
+
+.hero-3d-section[data-season="AUTUMN"] .hero-3d-backdrop-layer {
+    background: radial-gradient(circle at 25% 30%, rgba(234, 88, 12, 0.26), transparent 55%),
+                radial-gradient(circle at 78% 72%, rgba(217, 119, 6, 0.22), transparent 55%);
+}
+
+.hero-3d-section[data-season="FESTIVE"] .hero-3d-backdrop-layer {
+    background: radial-gradient(circle at 22% 28%, rgba(245, 158, 11, 0.28), transparent 52%),
+                radial-gradient(circle at 78% 70%, rgba(16, 185, 129, 0.22), transparent 55%);
+}
+
+/* Settings Live Preview Stage */
+.seasonal-preview-stage {
+    position: relative;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.14));
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F8FAFC;
+}
+
+.seasonal-preview-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.seasonal-preview-label {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(8px);
+}
+
+/* Responsive: Mobile / Tablet Horizontal Scrollable Season Bar */
+@media (max-width: 960px) {
+    /* Non-intrusive Hero Seasonal Pill */
+.hero-seasonal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--store-text, #1E293B);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.14));
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-seasonal-pill:hover {
+    transform: translateY(-1px);
+    border-color: var(--season-accent, #2563EB);
+}
+
+[data-theme="dark"] .hero-seasonal-pill {
+    background: rgba(17, 24, 39, 0.75);
+    color: #F8FAFC;
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Settings Manual Season Selection Cards */
+.seasonal-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.seasonal-choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--store-border, rgba(32, 44, 56, 0.14));
+    background: transparent;
+    color: var(--store-text, #1E293B);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.seasonal-choice-card:hover {
+    transform: translateY(-2px);
+    border-color: #2563EB;
+}
+
+.seasonal-choice-card.is-selected {
+    border-color: #2563EB;
+    background: rgba(37, 99, 235, 0.09);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+}
+
+[data-theme="dark"] .seasonal-choice-card {
+    color: #F8FAFC;
+    border-color: rgba(148, 163, 184, 0.22);
+}
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .seasonal-nav-dock {
+        position: static;
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    .seasonal-dock-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+    }
+
+    .seasonal-nav-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 7px 12px;
+    }
+
+    .seasonal-nav-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .seasonal-dock-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+
+    .seasonal-toggle-btn {
+        width: auto;
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-nav-btn,
+    .hero-3d-section {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,76 @@
+{% extends 'storefront/base_storefront.html' %}
+{% load static i18n %}
+
+{% block storefront_content %}
+<div class="customer-dashboard-container" style="max-width: 720px; margin: 0 auto; padding-bottom: 48px;">
+    <div style="background: var(--store-card-bg, var(--heritage-white)); border: 1px solid var(--store-border, var(--heritage-border)); border-radius: 12px; padding: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1 style="font-size: 20px; font-weight: 700; color: var(--store-text, var(--heritage-navy)); margin: 0;">
+                {% if is_edit %}{% trans "Edit Delivery Address" %}{% else %}{% trans "Add Delivery Address" %}{% endif %}
+            </h1>
+            <a href="{% url 'accounts:customer_settings' %}#section-addresses" class="btn btn-outline btn-sm">{% trans "Back to Settings" %}</a>
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}" class="form-label">{{ form.first_name.label }} *</label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}" class="form-label">{{ form.last_name.label }} *</label>
+                    {{ form.last_name }}
+                    {% for error in form.last_name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }} *</label>
+                    {{ form.phone }}
+                    {% for error in form.phone.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.country.id_for_label }}" class="form-label">{{ form.country.label }} *</label>
+                    {{ form.country }}
+                    {% for error in form.country.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.city.id_for_label }}" class="form-label">{{ form.city.label }} *</label>
+                    {{ form.city }}
+                    {% for error in form.city.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.state.id_for_label }}" class="form-label">{{ form.state.label }} *</label>
+                    {{ form.state }}
+                    {% for error in form.state.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.postal_code.id_for_label }}" class="form-label">{{ form.postal_code.label }} *</label>
+                    {{ form.postal_code }}
+                    {% for error in form.postal_code.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label for="{{ form.street_address.id_for_label }}" class="form-label">{{ form.street_address.label }} *</label>
+                {{ form.street_address }}
+                {% for error in form.street_address.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+            </div>
+
+            <div style="margin-top: 16px;">
+                <label class="flex items-center gap-2" style="cursor: pointer;">
+                    {{ form.is_default }}
+                    <span class="text-sm">{{ form.is_default.label }}</span>
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary btn-store-primary">
+                    {% if is_edit %}{% trans "Save Address" %}{% else %}{% trans "Add Address" %}{% endif %}
+                </button>
+                <a href="{% url 'accounts:customer_settings' %}#section-addresses" class="btn btn-outline">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

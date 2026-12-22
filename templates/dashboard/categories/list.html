@@ -1,0 +1,147 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load static i18n %}
+
+{% block page_content %}
+<div class="data-table-card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">{% trans "Category Management" %}</h2>
+            <p class="text-xs text-muted" style="margin: 4px 0 0;">
+                {{ active_categories }} {% trans "active" %} / {{ total_categories }} {% trans "total categories" %}
+            </p>
+        </div>
+        <div class="card-actions">
+            <a href="{% url 'dashboard:category_create' %}" class="btn btn-primary">
+                <i data-lucide="plus" class="btn-icon" aria-hidden="true"></i>
+                {% trans "Add Category" %}
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body" style="padding-top: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-primary);">
+        <form method="get" class="flex flex-wrap gap-3" style="align-items: flex-end;">
+            <div style="flex: 1 1 240px; min-width: 220px;">
+                <label for="id_search" class="form-label visually-hidden">{% trans "Search categories" %}</label>
+                <div class="input-group">
+                    <span class="input-group-text" aria-hidden="true">
+                        <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+                    </span>
+                    <input type="search" name="search" id="id_search" class="form-input" placeholder="{% trans 'Search by name, slug, or description...' %}" value="{{ search_query }}" autocomplete="off">
+                </div>
+            </div>
+            <div style="flex: 0 1 160px; min-width: 140px;">
+                <label for="id_status" class="form-label visually-hidden">{% trans "Filter by status" %}</label>
+                <select name="status" id="id_status" class="form-select">
+                    <option value="">{% trans "All Statuses" %}</option>
+                    <option value="active" {% if current_status == 'active' %}selected{% endif %}>{% trans "Active" %}</option>
+                    <option value="inactive" {% if current_status == 'inactive' %}selected{% endif %}>{% trans "Inactive" %}</option>
+                </select>
+            </div>
+            <div style="flex: 0 1 200px; min-width: 170px;">
+                <label for="id_parent" class="form-label visually-hidden">{% trans "Filter by parent" %}</label>
+                <select name="parent" id="id_parent" class="form-select">
+                    <option value="">{% trans "All Hierarchy Levels" %}</option>
+                    <option value="root" {% if current_parent == 'root' %}selected{% endif %}>{% trans "Top-Level Only" %}</option>
+                    {% for parent in parent_categories %}
+                    <option value="{{ parent.pk }}" {% if current_parent == parent.pk|stringformat:"s" %}selected{% endif %}>
+                        {% trans "Under:" %} {{ parent.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="display: flex; gap: var(--space-2);">
+                <button type="submit" class="btn btn-primary">{% trans "Filter" %}</button>
+                {% if search_query or current_status or current_parent %}
+                <a href="{% url 'dashboard:category_list' %}" class="btn btn-outline">{% trans "Clear" %}</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div class="table-container">
+        {% if categories %}
+        <table class="table" role="table">
+            <thead>
+                <tr>
+                    <th scope="col">{% trans "Category" %}</th>
+                    <th scope="col">{% trans "Slug" %}</th>
+                    <th scope="col">{% trans "Parent" %}</th>
+                    <th scope="col">{% trans "Products" %}</th>
+                    <th scope="col">{% trans "Status" %}</th>
+                    <th scope="col">{% trans "Order" %}</th>
+                    <th scope="col">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            {% if cat.image %}
+                            <img src="{{ cat.image.url }}" alt="{{ cat.name }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--color-border-primary);">
+                            {% else %}
+                            <div style="width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-bg-tertiary); display: flex; align-items: center; justify-content: center; color: var(--color-text-tertiary);">
+                                <i data-lucide="tag" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+                            </div>
+                            {% endif %}
+                            <div>
+                                <a href="{% url 'dashboard:category_detail' cat.pk %}" class="text-link" style="font-weight: var(--font-weight-semibold);">{{ cat.name }}</a>
+                                {% if cat.description %}
+                                <div class="text-xs text-muted truncate" style="max-width: 240px;">{{ cat.description|truncatewords:10 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </td>
+                    <td><code class="code">{{ cat.slug }}</code></td>
+                    <td>{{ cat.parent.name|default:"—" }}</td>
+                    <td>
+                        <span class="badge badge-neutral">{{ cat.product_count }}</span>
+                    </td>
+                    <td>
+                        <span class="badge {% if cat.is_active %}badge-success{% else %}badge-neutral{% endif %} badge-dot">
+                            {% if cat.is_active %}{% trans "Active" %}{% else %}{% trans "Inactive" %}{% endif %}
+                        </span>
+                    </td>
+                    <td>{{ cat.sort_order }}</td>
+                    <td>
+                        <div class="flex items-center gap-2">
+                            <a href="{% url 'dashboard:category_detail' cat.pk %}" class="btn btn-outline btn-sm">{% trans "View" %}</a>
+                            <a href="{% url 'dashboard:category_edit' cat.pk %}" class="btn btn-outline btn-sm">{% trans "Edit" %}</a>
+                            <form method="post" action="{% url 'dashboard:category_toggle_status' cat.pk %}" style="display: inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button type="submit" class="btn btn-outline btn-sm">
+                                    {% if cat.is_active %}{% trans "Deactivate" %}{% else %}{% trans "Activate" %}{% endif %}
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="card-body" style="text-align: center; padding: var(--space-10);">
+            <p class="text-muted" style="margin-bottom: var(--space-4);">{% trans "No categories matched your filters." %}</p>
+            <a href="{% url 'dashboard:category_create' %}" class="btn btn-primary">{% trans "Add First Category" %}</a>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="card-body" style="border-top: 1px solid var(--color-border-primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3);">
+        <span class="text-sm text-muted">
+            {% trans "Page" %} {{ page_obj.number }} {% trans "of" %} {{ page_obj.paginator.num_pages }}
+        </span>
+        <div class="flex gap-2">
+            {% if page_obj.has_previous %}
+            <a class="btn btn-outline btn-sm" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}{% if current_status %}&status={{ current_status }}{% endif %}{% if current_parent %}&parent={{ current_parent }}{% endif %}">{% trans "Previous" %}</a>
+            {% endif %}
+            {% if page_obj.has_next %}
+            <a class="btn btn-outline btn-sm" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}{% if current_status %}&status={{ current_status }}{% endif %}{% if current_parent %}&parent={{ current_parent }}{% endif %}">{% trans "Next" %}</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

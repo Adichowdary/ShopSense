@@ -4,6 +4,7 @@ URL configuration for ShopSense Dashboard app.
 
 from django.urls import path
 
+from catalog import category_views as category_views
 from catalog import views as catalog_views
 from orders import admin_views as order_admin_views
 from vendors import views as vendor_views
@@ -32,6 +33,14 @@ urlpatterns = [
     path('vendors/applications/<int:pk>/action/', vendor_views.VendorApplicationActionView.as_view(), name='vendor_application_action'),
     path('vendors/', vendor_views.VendorListView.as_view(), name='vendor_list'),
     path('vendors/<int:pk>/', vendor_views.VendorDetailView.as_view(), name='vendor_detail'),
+
+    # Category management URLs
+    path('categories/', category_views.AdminCategoryListView.as_view(), name='category_list'),
+    path('categories/create/', category_views.AdminCategoryCreateView.as_view(), name='category_create'),
+    path('categories/<int:pk>/', category_views.AdminCategoryDetailView.as_view(), name='category_detail'),
+    path('categories/<int:pk>/edit/', category_views.AdminCategoryUpdateView.as_view(), name='category_edit'),
+    path('categories/<int:pk>/toggle/', category_views.AdminCategoryToggleStatusView.as_view(), name='category_toggle_status'),
+    path('categories/<int:pk>/delete/', category_views.AdminCategoryDeleteView.as_view(), name='category_delete'),
 
     # Product management URLs
     path('products/', catalog_views.ProductListView.as_view(), name='product_list'),
