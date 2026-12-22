@@ -29,6 +29,13 @@ from django.contrib.auth import authenticate
 from django.db import connection
 
 from api.auth import create_api_token
+from api.security import (
+    build_django_auth_request,
+    clear_auth_failures,
+    check_rate_limit,
+    extract_client_ip,
+    record_auth_failure,
+)
 
 from api.routers import (
     vendor,
@@ -89,15 +96,36 @@ class TokenRequest(BaseModel):
 
 for _auth_prefix in ("/api/v1/auth", "/api/auth"):
     @app.post(f"{_auth_prefix}/token", tags=["Authentication"])
-    def issue_token(credentials: TokenRequest):
-        """Authenticate using Django credentials and issue a signed Bearer token."""
-        user = authenticate(username=credentials.email, password=credentials.password)
+    def issue_token(request: Request, credentials: TokenRequest):
+        """Authenticate using Django credentials (with Axes & rate limiting) and issue a signed Bearer token."""
+        email = (credentials.email or "").strip()
+        password = credentials.password or ""
+        if not email or not password:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email and password are required.",
+            )
+
+        client_ip = extract_client_ip(request)
+        is_limited, retry_after = check_rate_limit(client_ip)
+        if is_limited:
+            return JSONResponse(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                content={"detail": "Too many failed authentication attempts. Please retry later."},
+                headers={"Retry-After": str(retry_after)},
+            )
+
+        django_req = build_django_auth_request(request, client_ip)
+        user = authenticate(request=django_req, username=email, password=password)
         if not user or not user.is_active:
+            record_auth_failure(client_ip)
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid email or password.",
                 headers={"WWW-Authenticate": "Bearer"},
             )
+
+        clear_auth_failures(client_ip)
         ttl = int(getattr(settings, "API_TOKEN_TTL_SECONDS", 3600))
         return {
             "access_token": create_api_token(user, expires_in=ttl),
