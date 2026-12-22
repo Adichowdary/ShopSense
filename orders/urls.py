@@ -20,6 +20,7 @@ urlpatterns = [
     path('checkout/', views.CheckoutView.as_view(), name='checkout'),
     path('checkout/place/', views.PlaceOrderView.as_view(), name='place_order'),
     path('order/confirmed/<str:order_number>/', views.OrderConfirmationView.as_view(), name='order_confirmation'),
+    path('payments/webhook/', views.PaymentWebhookView.as_view(), name='payment_webhook'),
 
     # Order History & Details
     path('my-orders/', views.OrderListView.as_view(), name='order_list'),

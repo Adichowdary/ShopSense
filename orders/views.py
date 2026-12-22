@@ -15,7 +15,9 @@ from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
+from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import DetailView, ListView, TemplateView, View
 
 from catalog.models import Inventory, Product
@@ -489,14 +491,20 @@ class PlaceOrderView(LoginRequiredMixin, View):
                     except Exception as stock_err:
                         logger.warning(f"Could not sync warehouse stock movement for {product.sku}: {stock_err}")
 
-                # Record Payment
+                # Record Payment (online payments remain PENDING until verified by provider webhook)
+                gateway_meta = (
+                    {'mode': 'cash_on_delivery'}
+                    if payment_method == Payment.Method.COD
+                    else {'mode': 'pending_gateway_verification', 'provider': 'unconfigured'}
+                )
                 Payment.objects.create(
                     order=order,
                     payment_id=f'PAY-{order.order_number}',
                     method=payment_method,
-                    status=Payment.Status.COMPLETED if payment_method != Payment.Method.COD else Payment.Status.PENDING,
+                    status=Payment.Status.PENDING,
                     amount=order.total,
                     currency='INR',
+                    gateway_response=gateway_meta,
                 )
 
                 # Clear shopping cart & consume checkout token
@@ -517,6 +525,30 @@ class PlaceOrderView(LoginRequiredMixin, View):
             logger.exception('Failed to process checkout transaction')
             messages.error(request, _('An error occurred while placing your order. Please try again.'))
             return redirect('orders:checkout')
+
+
+@method_decorator(csrf_exempt, name='dispatch')
+class PaymentWebhookView(View):
+    """HMAC-SHA256 verified webhook endpoint for payment and refund confirmations."""
+
+    def post(self, request, *args, **kwargs):
+        from .payment_service import (
+            PaymentProviderUnavailableError,
+            WebhookSignatureError,
+            process_payment_webhook,
+        )
+
+        signature = request.META.get('HTTP_X_PAYMENT_SIGNATURE', '')
+        timestamp = request.META.get('HTTP_X_PAYMENT_TIMESTAMP', '')
+        try:
+            result = process_payment_webhook(request.body, signature, timestamp)
+            return JsonResponse(result, status=200)
+        except PaymentProviderUnavailableError as exc:
+            return JsonResponse({'detail': str(exc)}, status=503)
+        except WebhookSignatureError as exc:
+            return JsonResponse({'detail': str(exc)}, status=401)
+        except ValidationError as exc:
+            return JsonResponse({'detail': exc.message if hasattr(exc, 'message') else str(exc)}, status=400)
 
 
 class OrderConfirmationView(LoginRequiredMixin, DetailView):

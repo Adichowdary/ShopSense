@@ -266,6 +266,7 @@ class Payment(models.Model):
         PROCESSING = 'PROCESSING', _('Processing')
         COMPLETED = 'COMPLETED', _('Completed')
         FAILED = 'FAILED', _('Failed')
+        REFUND_PENDING = 'REFUND_PENDING', _('Refund Pending')
         REFUNDED = 'REFUNDED', _('Refunded')
 
     class Method(models.TextChoices):

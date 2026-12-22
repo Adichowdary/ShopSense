@@ -99,7 +99,7 @@ def test_checkout_out_of_stock_and_cancel_restoration_e2e(client, integration_en
 
     order = Order.objects.filter(user=cust).latest("created_at")
     payment = Payment.objects.get(order=order)
-    assert payment.status == Payment.Status.COMPLETED
+    assert payment.status == Payment.Status.PENDING
     assert payment.amount == order.total
 
     # Cancel order and verify stock restoration + OUT_OF_STOCK -> ACTIVE reactivation

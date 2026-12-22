@@ -74,6 +74,15 @@ def update_order_status(order, new_status, performed_by=None, notes='', ip_addre
             }
         )
 
+    if new_status == Order.Status.REFUNDED:
+        unconfirmed = order.payments.filter(
+            status__in=[Payment.Status.COMPLETED, Payment.Status.REFUND_PENDING]
+        ).exists()
+        if unconfirmed:
+            raise ValidationError(
+                _("Refund must be confirmed by the payment provider before marking the order REFUNDED.")
+            )
+
     now = timezone.now()
     order.status = new_status
     update_fields = ['status', 'updated_at']
