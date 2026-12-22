@@ -79,8 +79,8 @@ class CustomLoginView(LoginView):
     def form_valid(self, form):
         """Log the user in and reset failed attempts."""
         user = form.get_user()
-        user.reset_failed_login()
-        login(self.request, user)
+        if user.failed_login_attempts or user.locked_until is not None:
+            user.reset_failed_login()
         logger.info(f'User {user.email} logged in successfully from IP {self.get_client_ip()}')
         messages.success(self.request, _('Welcome back, %(name)s!') % {'name': user.get_short_name()})
         return super().form_valid(form)

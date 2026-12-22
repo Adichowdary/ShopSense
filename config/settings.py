@@ -266,12 +266,21 @@ STORAGES = {
 # Redis / Cache Configuration (Upstash TLS via rediss://)
 REDIS_URL = env('REDIS_URL')
 if REDIS_URL.startswith(('redis://', 'rediss://')):
+    import ssl
+
+    _pool_kwargs = {
+        'retry_on_timeout': False,
+        'health_check_interval': 30,
+    }
+    if REDIS_URL.startswith('rediss://'):
+        _pool_kwargs['ssl_cert_reqs'] = ssl.CERT_REQUIRED
     _redis_options = {
         'CLIENT_CLASS': 'django_redis.client.DefaultClient',
         'IGNORE_EXCEPTIONS': True,
+        'SOCKET_CONNECT_TIMEOUT': 2,
+        'SOCKET_TIMEOUT': 2,
+        'CONNECTION_POOL_KWARGS': _pool_kwargs,
     }
-    if REDIS_URL.startswith('rediss://'):
-        _redis_options['CONNECTION_POOL_KWARGS'] = {'ssl_cert_reqs': None}
     CACHES = {
         'default': {
             'BACKEND': 'django_redis.cache.RedisCache',
