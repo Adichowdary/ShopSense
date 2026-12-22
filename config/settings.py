@@ -43,6 +43,7 @@ env = environ.Env(
     SECURE_HSTS_PRELOAD=(bool, False),
     AXES_FAILURE_LIMIT=(int, 5),
     AXES_COOLOFF_TIME=(int, 1),
+    AXES_LOCKOUT_TEMPLATE=(str, 'accounts/lockout.html'),
     DATABASE_URL=(str, ''),
     DB_SSLMODE_REQUIRE=(bool, False),
     REDIS_URL=(str, ''),

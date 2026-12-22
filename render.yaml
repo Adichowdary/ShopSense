@@ -83,3 +83,5 @@ services:
         value: "False"
       - key: API_TOKEN_TTL_SECONDS
         value: "3600"
+      - key: AXES_LOCKOUT_TEMPLATE
+        value: accounts/lockout.html
