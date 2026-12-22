@@ -58,7 +58,7 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
-    dockerCommand: sh -c "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8001} --workers 1"
+    dockerCommand: python -m api.start
     healthCheckPath: /api/health
     envVars:
       - key: ENVIRONMENT
